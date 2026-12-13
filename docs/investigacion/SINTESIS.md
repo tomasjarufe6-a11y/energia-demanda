@@ -83,8 +83,8 @@ pronóstico con `descargado_el`. Buscar `Nod_Load.csv` en `programa.coordinador.
 ### D6. Particiones (esquema A; fijado hoy, antes de descargar demanda)
 | Tramo | Fechas | Uso |
 |---|---|---|
-| Ajuste | 2018-01-01 → 2024-03-13 | Entrenar, prototipar; números "clima perfecto" |
-| Validación-selección | 2024-03-14 → 2025-03-31 (383 d) | Walk-forward con Single Runs; aquí se elige todo |
+| Ajuste | 2018-01-01 → 2024-03-14 | Entrenar, prototipar; números "clima perfecto" |
+| Validación-selección | 2024-03-15 → 2025-03-31 (382 d; la corrida 00z del 2024-03-13 no está archivada) | Walk-forward con Single Runs; aquí se elige todo |
 | Ensayo general | 2025-04-01 → 2025-09-30 (183 d) | Una mirada por candidato; protocolo completo |
 | Embargo | 2025-10-01 → 2025-11-30 | Quiebre SAE; no se puntúa; estados en línea se asientan |
 | **Prueba final** | **2025-12-01 → 2026-11-30 (365 d)** | Una definición (sin SAE); una mirada por versión |

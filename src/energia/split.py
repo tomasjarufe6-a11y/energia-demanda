@@ -2,8 +2,8 @@
 
 Esquema A de `docs/investigacion/SINTESIS.md` (fijado el 2026-12-13, antes de descargar demanda):
 
-- Ajuste: 2018-01-01 → 2024-03-13 (entrenar y prototipar; "clima perfecto").
-- Validación-selección: 2024-03-14 → 2025-03-31 (walk-forward con Single Runs; se elige todo).
+- Ajuste: 2018-01-01 → 2024-03-14 (entrenar y prototipar; "clima perfecto").
+- Validación-selección: 2024-03-15 → 2025-03-31 (walk-forward con Single Runs; se elige todo).
 - Ensayo general: 2025-04-01 → 2025-09-30 (una mirada por candidato).
 - Embargo: 2025-10-01 → 2025-11-30 (quiebre de definición SAE; no se puntúa).
 - Prueba final: 2025-12-01 → 2026-11-30 (intocable; una mirada por versión).
@@ -19,8 +19,8 @@ import os
 from datetime import date
 
 FIT_START = date(2018, 1, 1)
-FIT_END = date(2024, 3, 13)
-VAL_START = date(2024, 3, 14)
+FIT_END = date(2024, 3, 14)
+VAL_START = date(2024, 3, 15)
 VAL_END = date(2025, 3, 31)
 REHEARSAL_START = date(2025, 4, 1)
 REHEARSAL_END = date(2025, 9, 30)
