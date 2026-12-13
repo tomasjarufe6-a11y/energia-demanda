@@ -8,6 +8,20 @@
 
 ## Registro
 
+### 2026-12-13 (tarde) — Baterías resueltas en los datos; ritmo de descarga
+- **Hallazgo:** en `generacion-real`, la carga de baterías viene como filas BESS "Retiro" con signo
+  positivo, y `gen_bruta_mwh` de `demanda-neta` es la suma de todo (incluye esa carga). Generación
+  total − Retiro a las 13 h del 10-06-2026 = 14.158, igual al récord oficial informado (14.157,5).
+  Así: demanda con SAE = generación sin Retiro; demanda sin SAE = la anterior − carga de baterías.
+  El máximo de invierno de `gen_bruta` pasó de las 19 h (2022–2024) al mediodía (2025–2026).
+- El XLSX público de generación horaria del CEN solo trae el total (sin baterías): no basta.
+- Tomás descargó a mano de la app Qlik la demanda sistémica real oficial del 24 al 30-09-2026 (167 h),
+  para validar la reconstrucción (G-recon).
+- **Decisión de Tomás:** bajar `generacion-real` y el pronóstico a ritmo rápido (≈ una llamada cada
+  4 s) en vez del límite documentado de 60/h, asumiendo el riesgo frente a los términos del CEN
+  (que prohíben la extracción masiva sin autorización). Sigue pendiente enviar la solicitud al CEN.
+- Agregué `openpyxl`.
+
 ### 2026-12-13 — Síntesis de la investigación y PLAN v4.0
 - Llegaron los 11 informes y la revisión independiente (`REVISION.md`, "acepta con reservas").
 - Escribí `SINTESIS.md` con 16 decisiones. Las que más pesan: dos series de demanda por el quiebre
