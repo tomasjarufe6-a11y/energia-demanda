@@ -146,9 +146,16 @@ en macrozonas, con pesos de retiros regulados cuando estén disponibles (y pobla
 tanto); Santiago (Quinta Normal, la estación que nombra el oficial) como referencia.
 Corrección del pronóstico de temperatura con su error pasado (H2b).
 
-### D10. Versiones provisorias
-Backtest sin datos de menos de 48 h antes de la compuerta (no se usa la madrugada de D−1).
-H7 (nowcast) se evalúa solo en vivo. Se mide la revisión provisorio → final durante 60 días.
+### D10. Versiones provisorias y disponibilidad de la demanda pasada
+Regla fijada por la sesión principal el 2026-12-13 (precisa la recomendación de la revisión):
+- **Backtest:** la demanda de la hora t (día local d) tiene `disponible_desde` = 08:00 local del
+  día d+1, es decir, el día D−2 completo está disponible en la compuerta de D (con ≥ 8 h de margen)
+  y **nada de D−1** (no se usa la madrugada de D−1). Es la misma información que tiene el oficial.
+- El backtest usa la versión final de D−2 (no hay provisorias históricas): sesgo optimista a mi
+  favor, acotado y medido en vivo: se registra la revisión provisorio → final durante 60 días y, si
+  el MAE de la revisión de D−2 supera el 10 % del MAE del oficial, se repite el backtest con ese
+  ruido inyectado como análisis de sensibilidad pre-declarado.
+- H7 (nowcast con la madrugada de D−1) se evalúa solo en vivo.
 
 ### D11. Diseño informado por la prueba (declaración)
 H6, H10 y la hipótesis del mediodía nacieron de reportes de 2025–2026. Queda escrito en cada
