@@ -1,0 +1,14 @@
+{
+  "descripcion": "Registro de cada mirada a tramos protegidos (ensayo general, prueba final). Se agrega una entrada y se hace commit + push ANTES de calcular cualquier métrica.",
+  "miradas": [
+    {
+      "id": "R1",
+      "tipo": "mirada R (solo rival)",
+      "fecha_utc": "2026-12-13",
+      "tramos": ["rehearsal", "embargo", "test"],
+      "que": "Descarga del pronóstico oficial (pronosticos-demanda-corto-plazo v4) y de las series candidatas de demanda real, y cálculo del MAPE del OFICIAL para reproducir los reportes publicados (Bronce 1) y resolver qué serie es cuál (SINTESIS D3-D5).",
+      "no_incluye": "Ninguna predicción propia ni métrica de modelos propios. Ninguna decisión de modelado se toma con estos datos.",
+      "congelar": "Las series construidas quedan congeladas con SHA antes de B5."
+    }
+  ]
+}
