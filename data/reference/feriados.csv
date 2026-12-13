@@ -1,0 +1,202 @@
+fecha,nombre,tipo,irrenunciable,fuente,estado
+2018-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-03-30,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-03-31,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2018-07-02,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2018-09-17,Fiestas Patrias,interferiado,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-10-15,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-11-02,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2018-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-04-19,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-04-20,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2019-06-29,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2019-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-09-20,Fiestas Patrias,interferiado,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-10-12,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2019-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-04-10,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-04-11,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2020-06-29,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2020-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-10-12,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-10-25,Plebiscito nacional,eleccion,desconocido,informe 05 §5.3,no_verificado
+2020-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2020-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-04-02,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-04-03,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-05-15,"Megaelección día 1 (constituyentes, municipales, gobernadores)",eleccion,si,"Ley 21.341, D.O. 2021-05-12; informe 05 §5.3",verificado
+2021-05-16,"Megaelección día 2 (constituyentes, municipales, gobernadores)",eleccion,si,"Ley 21.341, D.O. 2021-05-12; informe 05 §5.3",verificado
+2021-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2021-06-13,Segunda vuelta de gobernadores,eleccion,desconocido,informe 05 §5.3,no_verificado
+2021-06-21,Día Nacional de los Pueblos Indígenas,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-06-28,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-07-18,Primarias presidenciales,eleccion,desconocido,informe 05 §5.3,no_verificado
+2021-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2021-09-17,Fiestas Patrias,interferiado,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-10-11,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-11-21,Elección presidencial y parlamentaria,eleccion,desconocido,informe 05 §5.3,no_verificado
+2021-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2021-12-19,Segunda vuelta presidencial,eleccion,desconocido,informe 05 §5.3,no_verificado
+2021-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-04-15,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-04-16,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2022-06-21,Día Nacional de los Pueblos Indígenas,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-06-27,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2022-09-04,Plebiscito de salida,eleccion,desconocido,informe 05 §5.3; tzdb (D. 224/2022),verificado
+2022-09-16,Feriado nacional,interferiado,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2022-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-10-10,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2022-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-01-02,Feriado nacional,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2023-04-07,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-04-08,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-05-07,Elección de consejeros constitucionales,eleccion,desconocido,informe 05 §5.3,no_verificado
+2023-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2023-06-21,Día Nacional de los Pueblos Indígenas,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-06-26,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2023-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-10-09,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-10-27,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2023-12-17,Plebiscito constitucional,eleccion,desconocido,informe 05 §5.3,no_verificado
+2023-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-03-29,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-03-30,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2024-06-09,Primarias municipales,eleccion,desconocido,informe 05 §5.3,no_verificado
+2024-06-20,Día Nacional de los Pueblos Indígenas,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-06-29,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2024-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-09-20,Fiestas Patrias,interferiado,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-10-12,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-10-26,"Elecciones municipales y regionales día 1 (feriado legal, comercio abierto)",eleccion,no,"CNC, Funcionamiento comercio elecciones oct-2024 (leído 2026-12-13); informe 05 §5.3",verificado
+2024-10-27,Elecciones municipales y regionales día 2 (irrenunciable en malls),eleccion,si,"CNC, Funcionamiento comercio elecciones oct-2024 (leído 2026-12-13); informe 05 §5.3",verificado
+2024-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-11-24,Segunda vuelta de gobernadores,eleccion,desconocido,informe 05 §5.3,no_verificado
+2024-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2024-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-04-18,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-04-19,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2025-06-20,Día Nacional de los Pueblos Indígenas,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-06-29,Primarias presidenciales,eleccion,desconocido,informe 05 §5.3,no_verificado
+2025-06-29,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2025-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-10-12,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-11-16,Elección presidencial y parlamentaria,eleccion,desconocido,informe 05 §5.3,no_verificado
+2025-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2025-12-14,Segunda vuelta presidencial,eleccion,desconocido,informe 05 §5.3,no_verificado
+2025-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,calculado_por_reglas
+2026-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-04-03,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-04-04,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2026-06-21,Día Nacional de los Pueblos Indígenas,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-06-29,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2026-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-10-12,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2026-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-01-01,Año Nuevo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-03-26,Viernes Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-03-27,Sábado Santo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-05-01,Día Nacional del Trabajo,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-05-21,Día de las Glorias Navales,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-06-07,Asalto y Toma del Morro de Arica (Arica y Parinacota),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Ley 20.663,verificado
+2027-06-21,Día Nacional de los Pueblos Indígenas,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-06-28,San Pedro y San Pablo,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-07-16,Virgen del Carmen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-08-15,Asunción de la Virgen,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-08-20,Nacimiento del Prócer (Chillán y Chillán Viejo),regional_relevante,no,holidays 0.110 (CL) + informe 05 §5.2; Leyes 16.535 y 20.768,verificado
+2027-09-17,Fiestas Patrias,interferiado,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-09-18,Día de la Independencia,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-09-19,Día de las Glorias del Ejército,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-10-11,Día del Encuentro de dos Mundos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-11-01,Día de Todos los Santos,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-12-08,La Inmaculada Concepción,nacional,no,holidays 0.110 (CL) + informe 05 §5.2,verificado
+2027-12-25,Navidad,irrenunciable,si,holidays 0.110 (CL) + informe 05 §5.2,verificado

@@ -135,7 +135,7 @@ el error de tipo I queda acotado en 2,5 % y nada depende de una lectura elegida 
 Pérdida diaria; bloques circulares de 7/14/28 días; B = 10.000; DM con HAC L = 7 (se elimina "HAC
 horario ≥ 24"); Holm dentro de las familias de 24 horas y 3 bloques; desgloses por mes, tipo de día
 y zona solo descriptivos; potencia (MDE = 2,8·SE) medida en ajuste y anotada antes de cruzar.
-Los días de 23 y 25 horas son **domingos** (05); regla para la hora fantasma de la API en la ingesta.
+Días de cambio de hora (corregido al implementar el calendario, 2026-12-13): el día de **23 h es el domingo** de septiembre y el de **25 h es el sábado** de abril (se repiten las 23:00 locales); el 05 y la revisión decían "domingos" para ambos. Regla para la hora fantasma de la API en la ingesta.
 
 ### D9. Clima
 Única fuente que decide en backtest: **Single Runs, ECMWF IFS 00z de D−1** (desde 2024-03-14),

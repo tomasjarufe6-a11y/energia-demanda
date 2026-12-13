@@ -1,0 +1,25 @@
+fecha_local,sentido,instante_utc,offset_antes,offset_despues,horas_dia,domingo_decreto,fuente
+2018-05-12,atrasa,2018-05-13T03:00Z,-03:00,-04:00,25,2018-05-13,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2018-08-12,adelanta,2018-08-12T04:00Z,-04:00,-03:00,23,2018-08-12,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2019-04-06,atrasa,2019-04-07T03:00Z,-03:00,-04:00,25,2019-04-07,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2019-09-08,adelanta,2019-09-08T04:00Z,-04:00,-03:00,23,2019-09-08,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2020-04-04,atrasa,2020-04-05T03:00Z,-03:00,-04:00,25,2020-04-05,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2020-09-06,adelanta,2020-09-06T04:00Z,-04:00,-03:00,23,2020-09-06,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2021-04-03,atrasa,2021-04-04T03:00Z,-03:00,-04:00,25,2021-04-04,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2021-09-05,adelanta,2021-09-05T04:00Z,-04:00,-03:00,23,2021-09-05,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2022-04-02,atrasa,2022-04-03T03:00Z,-03:00,-04:00,25,2022-04-03,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2022-09-11,adelanta,2022-09-11T04:00Z,-04:00,-03:00,23,2022-09-11,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2023-04-01,atrasa,2023-04-02T03:00Z,-03:00,-04:00,25,2023-04-02,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2023-09-03,adelanta,2023-09-03T04:00Z,-04:00,-03:00,23,2023-09-03,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2024-04-06,atrasa,2024-04-07T03:00Z,-03:00,-04:00,25,2024-04-07,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2024-09-08,adelanta,2024-09-08T04:00Z,-04:00,-03:00,23,2024-09-08,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2025-04-05,atrasa,2025-04-06T03:00Z,-03:00,-04:00,25,2025-04-06,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2025-09-07,adelanta,2025-09-07T04:00Z,-04:00,-03:00,23,2025-09-07,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2026-04-04,atrasa,2026-04-05T03:00Z,-03:00,-04:00,25,2026-04-05,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2026-09-06,adelanta,2026-09-06T04:00Z,-04:00,-03:00,23,2026-09-06,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2027-04-03,atrasa,2027-04-04T03:00Z,-03:00,-04:00,25,2027-04-04,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2027-09-05,adelanta,2027-09-05T04:00Z,-04:00,-03:00,23,2027-09-05,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2028-04-01,atrasa,2028-04-02T03:00Z,-03:00,-04:00,25,2028-04-02,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2028-09-03,adelanta,2028-09-03T04:00Z,-04:00,-03:00,23,2028-09-03,tzdata (zoneinfo America/Santiago); verificado contra informe 05 §4
+2029-04-07,atrasa,2029-04-08T03:00Z,-03:00,-04:00,25,2029-04-08,tzdata (zoneinfo America/Santiago); domingo verificado contra informe 05 §4; el día de 25 h es el sábado (se repite 23:00)
+2029-09-02,adelanta,2029-09-02T04:00Z,-04:00,-03:00,23,2029-09-02,tzdata proyecta la regla; el D. 98/2026 rige solo hasta abril de 2029 (informe 05 §4): no verificado

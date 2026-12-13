@@ -1,0 +1,15 @@
+anio,version,tipo,inicio,fin,hora_inicio,hora_fin,anunciado_el,anunciado_el_es_supuesto,fuente,estado
+2018,2018-ordinaria,ordinaria,2018-04-01,2018-09-30,18,22,2018-04-01,si,"Regla histórica abr–sep 18–22 h (CNE); informe 05 §3.2",no_verificado
+2019,2019-ordinaria,ordinaria,2019-04-01,2019-09-30,18,22,2019-04-01,si,"Regla histórica abr–sep 18–22 h (CNE); informe 05 §3.2",no_verificado
+2020,2020-ordinaria,ordinaria,2020-04-01,2020-09-30,18,22,2020-04-01,si,"DS 2T/2020; informe 05 §3.2",no_verificado
+2020,2020-mod-1,modificacion,2020-06-01,2020-09-30,18,22,2020-04-08,no,"DS 104/2020 excluye abril y mayo (anuncio 08-04-2020, energia.gob.cl/node/20356)",verificado
+2020,2020-mod-2,modificacion,2020-06-01,2020-07-31,18,22,2020-07-31,no,"Ministerio elimina agosto y septiembre (anuncio 31-07-2020, cne.cl prensa 2020-07)",verificado
+2021,2021-ordinaria,ordinaria,2021-04-01,2021-09-30,18,22,2021-01-01,si,"Decreto PNCP 2021 (fecha supuesta para que preceda a la suspensión); informe 05 §3.2",no_verificado
+2021,2021-mod-1,modificacion,2021-06-01,2021-07-31,18,22,2021-03-09,no,"Suspensión de abr, may, ago y sep (anuncio 09-03-2021, energia.gob.cl/node/21385)",verificado
+2022,2022-ordinaria,ordinaria,2022-04-01,2022-09-30,18,22,2022-04-01,si,"Informe 05 §3.2 (ninguna excepción encontrada)",no_verificado
+2023,2023-ordinaria,ordinaria,2023-04-01,2023-09-30,18,22,2023-04-01,si,"Informe 05 §3.2 (Ohmio simula 2023 abr–sep)",no_verificado
+2024,2024-ordinaria,ordinaria,2024-04-01,2024-09-30,18,22,2024-04-01,si,"Res. Ex. CNE 399/2024 (Ohmio p. 16)",verificado
+2025,2025-ordinaria,ordinaria,2025-04-01,2025-09-30,18,22,2025-04-01,si,"DS 1T/2025 (Ohmio p. 15)",verificado
+2026,2026-ordinaria,ordinaria,2026-04-01,2026-09-30,18,22,2026-04-01,si,"DS 4T/2026",verificado
+2026,2026-mod-1,modificacion,2026-04-01,2026-08-31,18,22,2026-09-05,no,"DS 13T/2026 (19-08-2026; D.O. 05-09-2026) excluye septiembre; anunciado en prensa el 18-08-2026 (Res. Ex. CNE 436/2026)",verificado
+2027,2027-por-definir,por_definir,,,18,22,,si,"Informe 05 §3.3: escenarios abr–sep, may–sep o may–ago; revisar ITD PNCP ene-2027",pendiente
