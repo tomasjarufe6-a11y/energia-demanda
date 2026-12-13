@@ -8,6 +8,21 @@
 
 ## Registro
 
+### 2026-12-13 (noche) — Calibración contra la demanda oficial (Qlik, jul–sep 2026)
+- Tomás exportó a mano la demanda sistémica real oficial del 01-07 al 30-09-2026 (lo único que la app
+  ofrece; revisé con Chrome que no deja elegir fechas anteriores).
+- **La exportación de la app viene en hora fija UTC−4 todo el año** (sin cambio de hora): después del
+  06-09-2026 calza desplazada una hora. Verificado con el centroide solar de `generacion-real`, que no
+  salta (nuestra conversión a UTC es la correcta).
+- Reconstrucción (generación por central, sin carga de baterías, descuento por tecnología ajustado en
+  jul–ago): en septiembre (fuera del ajuste) MAE horario 0,95 %, sesgo −0,28 %, peor sesgo por hora
+  1,3 %. **No cumple G-recon** (≤ 0,30 % y ≤ 0,10 %): la definición oficial resta flujos en
+  subestaciones que no se publican. Según D4, la reconstrucción solo opera; el dato que decide es la
+  serie oficial, hoy disponible solo para jul–sep 2026 (dentro de la prueba final).
+- El pronóstico oficial (v4) tiene historia desde el 2023-10-01; ya están los meses de control.
+- `demanda-neta` vs suma de `generacion-real`: difieren ~2 % en jul–sep 2026 (por investigar:
+  versiones provisorias vs finales).
+
 ### 2026-12-13 (tarde) — Baterías resueltas en los datos; ritmo de descarga
 - **Hallazgo:** en `generacion-real`, la carga de baterías viene como filas BESS "Retiro" con signo
   positivo, y `gen_bruta_mwh` de `demanda-neta` es la suma de todo (incluye esa carga). Generación
