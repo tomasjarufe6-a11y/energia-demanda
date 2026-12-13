@@ -2,13 +2,11 @@
 
 Esquema A de `docs/investigacion/SINTESIS.md` (fijado el 2026-12-13, antes de descargar demanda):
 
-| Tramo                | Días locales              | Uso                                              |
-|----------------------|---------------------------|--------------------------------------------------|
-| Ajuste               | 2018-01-01 → 2024-03-13   | Entrenar y prototipar ("clima perfecto")         |
-| Validación-selección | 2024-03-14 → 2025-03-31   | Walk-forward con clima Single Runs; se elige todo |
-| Ensayo general       | 2025-04-01 → 2025-09-30   | Una mirada por candidato (pseudo-prueba)         |
-| Embargo              | 2025-10-01 → 2025-11-30   | Quiebre de definición (SAE): no se puntúa         |
-| Prueba final         | 2025-12-01 → 2026-11-30   | Intocable; una mirada por versión                |
+- Ajuste: 2018-01-01 → 2024-03-13 (entrenar y prototipar; "clima perfecto").
+- Validación-selección: 2024-03-14 → 2025-03-31 (walk-forward con Single Runs; se elige todo).
+- Ensayo general: 2025-04-01 → 2025-09-30 (una mirada por candidato).
+- Embargo: 2025-10-01 → 2025-11-30 (quiebre de definición SAE; no se puntúa).
+- Prueba final: 2025-12-01 → 2026-11-30 (intocable; una mirada por versión).
 
 Toda carga y predicción de desarrollo pasa por `dev_limit()`. El ensayo general se abre con
 `ENERGIA_REHEARSAL` y la prueba final con `ENERGIA_FINAL_TEST`, cada una con su frase.
