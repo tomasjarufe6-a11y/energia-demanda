@@ -24,7 +24,15 @@ def test_days_have_23_24_or_25_hours(year):
 
 def test_final_test_guard(monkeypatch):
     monkeypatch.delenv("ENERGIA_FINAL_TEST", raising=False)
-    assert dev_limit() == date(2024, 12, 31)
-    check_target_day(date(2024, 12, 31))
+    monkeypatch.delenv("ENERGIA_REHEARSAL", raising=False)
+    assert dev_limit() == date(2025, 3, 31)
+    check_target_day(date(2025, 3, 31))
+    for d in (date(2025, 4, 1), date(2025, 10, 15), date(2025, 12, 1), date(2026, 11, 30)):
+        with pytest.raises(FinalTestLocked):
+            check_target_day(d)
+    monkeypatch.setenv("ENERGIA_REHEARSAL", "ENSAYO GENERAL UNA MIRADA")
+    check_target_day(date(2025, 9, 30))
     with pytest.raises(FinalTestLocked):
-        check_target_day(date(2025, 1, 1))
+        check_target_day(date(2025, 12, 1))
+    with pytest.raises(FinalTestLocked):  # el embargo nunca se puntúa
+        check_target_day(date(2025, 10, 15))

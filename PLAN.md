@@ -2,7 +2,7 @@ Hecho por Tomás Jarufe · tjarufe@usm.cl
 
 # PLAN MAESTRO — Predicción de fútbol y de demanda eléctrica
 
-Versión 3.3 · 10 de diciembre de 2026 (verificada contra las fuentes, sección 0.1; decisiones cerradas, sección 0.2; skills, sección 3.1)
+Versión 4.0 · 13 de diciembre de 2026 (Proyecto B corregido por la investigación inicial: ver B.0.1 y `docs/investigacion/SINTESIS.md`) · versión anterior 3.3 · 10 de diciembre de 2026 (verificada contra las fuentes, sección 0.1; decisiones cerradas, sección 0.2; skills, sección 3.1)
 
 > **Instrucción para Claude Code (leer primero).**
 > Este archivo es la fuente de verdad de mis dos proyectos. Al iniciar una sesión nueva:
@@ -354,6 +354,45 @@ Nota sobre A8: un LLM no se puede validar con partidos pasados porque puede cono
 
 ---
 
+## B.0.1 Correcciones de la investigación inicial (v4.0, 13-12-2026) — mandan sobre el resto del Proyecto B
+
+Once informes (`docs/investigacion/01`–`11`) y una revisión independiente (`REVISION.md`). Las
+decisiones completas están en `docs/investigacion/SINTESIS.md`; donde este plan diga otra cosa,
+manda la síntesis. Resumen:
+
+1. **Vara:** MAPE mensual oficial de 1,3 % a 4,3 % (2020–2026); ~2,2 % anual en 2020–2024 y 2,66 % en
+   2025 (no "1,9–3,8 %" ni "~2,5 %").
+2. **Baterías:** la demanda real incluía la carga de SAE hasta el 6-10-2025 y la excluye desde el
+   7-10-2025 (reporte de oct-2025). Se construyen dos series (con y sin SAE) y se puntúa con la
+   definición vigente en cada fecha.
+3. **API:** v1/v2 congeladas desde mayo de 2026; lo vivo es v3/v4. La demanda real agregada no está
+   en la API viva: se reconstruye desde `generacion-real` y decide la serie oficial definitiva
+   (compuerta G-recon).
+4. **Términos:** el sitio del Coordinador prohíbe la extracción automatizada masiva sin autorización.
+   Se pide autorización (`docs/solicitud_cen.md`) y mientras tanto rigen los límites de SINTESIS D2.
+5. **Clima:** solo Single Runs ECMWF 00z de D−1 (desde 2024-03-14) decide en backtest; Historical
+   Forecast y `previous_day1` filtran.
+6. **Particiones (reemplazan B.8 "Esquema temporal"):** ajuste 2018-01-01→2024-03-13; validación
+   2024-03-14→2025-03-31; ensayo general 2025-04-01→2025-09-30; embargo oct–nov 2025; **prueba final
+   2025-12-01→2026-11-30**; vivo después. Implementado en `src/energia/split.py`.
+7. **Criterios de éxito (reemplazan B.10):** SINTESIS D7 (Plata = no inferioridad con margen 7,5 % +
+   intervalos honestos; Oro = IC del skill > 0 y skill ≥ 5 %, con mención "Oro 10"; el híbrido debe
+   ganarle al corrector simple). Se congelan en B3 tras medir el SE, sin tocar los umbrales.
+8. **Protocolo (corrige SESION_ENERGIA 4.2):** pérdida diaria; bloques de 7/14/28 días; B = 10.000;
+   DM con HAC L = 7; Holm por familia.
+9. **Modelos (corrige B.7 y 0.2):** `opera` no tiene versión Python (BOA/ML-Poly propios); `pygam` fuera
+   de producción (base de splines propia); Kalman sobre 10–20 pesos de efectos congelados; lasso por
+   horizonte y corrector simple del oficial como baselines; TimesFM y TabPFN-TS descartados;
+   Chronos-3 existe (sin ajuste fino).
+10. **Comparación final (nueva, pedido de Tomás):** contra el oficial, el repo chileno con y sin
+    compuerta, réplicas del ganador IEEE post-COVID y de Ziel, el corrector simple y el ingenuo; métrica
+    común internacional = mejora relativa frente al ingenuo semanal (SINTESIS D14).
+11. **Correcciones de hechos:** horas punta 2020 solo jun–jul y 2026 abr–ago; el repo Crisvela67 usa
+    temperatura observada de la misma hora y test de 365 días; covariables en fundacionales −13 % a +4 %;
+    arXiv 2302.11017 es de Möbius et al.
+
+---
+
 ## B.1 Cómo funciona el problema real (lo que hay que entender antes de modelar)
 
 ### B.1.1 Qué hace el Coordinador
@@ -633,7 +672,7 @@ Los componentes se aprenden del histórico de retiros por barra y cliente (que l
 
 ## B.8 Validación
 
-**Esquema temporal**
+**Esquema temporal** *(reemplazado por B.0.1 punto 6, v4.0)*
 - Entrenamiento inicial: 2018–2022.
 - Validación walk-forward día a día, con actualización en línea: 2023–2024.
 - **Prueba final intocable: 2025 y 2026.**
@@ -700,6 +739,8 @@ Clima perfecto vs. pronosticado (H2) · total directo vs. componentes (H3) · es
 ---
 
 ## B.10 Criterios de éxito
+
+> **Reemplazado por SINTESIS D7 (v4.0).** Se conserva el texto original como referencia histórica.
 
 Referencia: el oficial ronda 2,5 % de MAPE anual, con ~2 % en verano y 3–3,8 % en invierno (B.1.5).
 
