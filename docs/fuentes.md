@@ -45,3 +45,34 @@ Fuente: https://www.coordinador.cl/terminos-y-condiciones/ (sitio web; para la A
 - No hay licencia formal (ni CC ni similar).
 
 Consecuencias para este repo (lectura mía, no asesoría legal): uso académico con cita "Fuente: Coordinador Eléctrico Nacional"; no commitear series crudas (`data/raw/` está en `.gitignore`); publicar solo derivados propios; no automatizar la app Qlik; pedir autorización escrita al CEN antes de activar una descarga diaria automática o una carga masiva de retiros. El cliente limita el ritmo a una llamada cada 3,5 s y la clave solo viaja en la solicitud (nunca en caché, meta, nombres de archivo ni excepciones).
+
+## Carga histórica
+
+Script: `uv run python -m energia.ingest.load_history {demanda-neta|pronostico|todo|normalizar}` (reanudable; caché por archivo en `data/raw/coordinador/<recurso>/`; log de llamadas en `data/raw/coordinador/_llamadas.log`, una línea por llamada real). Normalizado en `data/interim/coordinador/` (`demanda_neta.parquet`, `pronostico_barra.parquet`, `pronostico_sistema.parquet`). Límite aplicado: ventana deslizante de 56 llamadas/hora y ≥ 4,2 s entre llamadas.
+
+**Estado al 2026-12-13 16:30 (actualizar al terminar la corrida):**
+
+- `demanda-neta/v4`: 2018-01-01 → 2026-12-12 en rangos mensuales (108 llamadas, 1 página cada una). 75.861 filas normalizadas.
+- `pronosticos-demanda-corto-plazo/v4`: en curso. Llevo 3 sondas de bisección (limit=1) del primer día con datos; el resultado queda en `data/raw/coordinador/_primer_dia_pronostico.txt` cuando termina. Orden: bisección, 7 meses prioritarios (2024-12, 2025-06, 2025-08, 2025-09, 2025-12, 2026-03, 2026-06), luego el resto por cercanía a esos meses. 2 días por llamada (≈ 6.700 filas, una página).
+- Llamadas reales hasta ahora: 112 (ver `_llamadas.log`; el total final queda ahí).
+- Días incompletos del pronóstico: se detectan con `n_barras` en `pronostico_sistema.parquet` (pendiente de medir al terminar).
+- Los pronósticos descargados son "la versión vigente al descargar", no necesariamente la emitida en D−1.
+
+**Convención horaria inferida (datos crudos de abril y septiembre de 2024):**
+
+- `fecha_hora` es la hora local (America/Santiago) de inicio de la hora; `hora` = 1..24 (hora 1 = 00:00 local). `ts_utc` es el inicio de la hora en UTC; `fecha_local` y `hora_cen` se guardan crudos.
+- Día de 25 horas (2024-04-06): el CEN publica `hora` 1..25; la 25 llega con `fecha_hora` 00:00 (mal sellada). La trato como la última hora cronológica del día. Esta lectura es una inferencia mía, no verificada con el CEN. `dst_ambiguo = True`.
+- Día de 23 horas (2024-09-08): el CEN publica 24 filas, y la `hora` 1 (00:00 local, inexistente) trae `demanda_neta_mwh = 0.0`. El crudo la conserva; en el parquet normalizado la excluyo (no tiene instante UTC y `load_target` exige `ts_utc` único), así ese día queda con 23 filas. `dst_ambiguo = True`.
+- Duplicados: se deja la fila de `descargado_el` más reciente por (`fecha_local`, `hora_cen`[, `barra`]).
+
+## Generación por central y baterías
+
+Código: `src/energia/ingest/generacion.py` (`python -m energia.ingest.generacion descargar|consolidar|qc`). Recurso `generacion-real/v3`, un día por consulta (`pageSize=10000`, ≈4 páginas, ≈36.000 filas/día en 2026), caché por página en `data/raw/coordinador/generacion-real/`. Reanudable.
+
+**Convención (medida 2026-06-10).** Las filas `tipo_tecnologia='BESS'`, `subtipo_tecnologia='Retiro'` son la CARGA de las baterías, con signo positivo en `gen_real_mw`; la suma de todas las filas es `gen_bruta_mwh` de demanda-neta (2026-06-10: Σ diaria 289.936 vs 289.984 MWh, −0,017 %). Entonces `demanda_con_sae = gen_total − carga_bess` (a las 13 h del 2026-06-10: 14.157,4, igual al récord oficial 14.157,5), `demanda_sin_sae = demanda_con_sae − carga_bess`, `descarga_bess = Σ BESS 'Inyección'`. Los textos vienen con codificación rota (`Inyecci�n`, `E�lica`); se normalizan (sin tildes ni `�`, minúsculas) antes de clasificar. Geotérmica y otras quedan solo en `gen_total`.
+
+**Salidas** (`data/interim/coordinador/`): `generacion_agregada/AAAA-MM.parquet` (horario; columnas `ts_utc, fecha_local, hora_cen, dst_ambiguo, gen_total, carga_bess, descarga_bess, gen_solar, gen_eolica, gen_hidro, gen_termica, n_filas, descargado_el`; hora con la convención de `load_history.cen_to_utc`, la hora fantasma del día de 23 h se descarta), `AAAA-MM_tecnologia.parquet` (suma horaria por tipo y subtipo normalizados, formato largo), `AAAA-MM_negativos.parquet` (las 200 filas más negativas de cada día, con central y coordinado), `generacion_horaria.parquet` (consolidado con `demanda_con_sae`, `demanda_sin_sae`) y `_qc_vs_demanda_neta.csv` (Σ diaria `gen_total` vs `gen_bruta_mwh`, tolerancia ±0,5 %).
+
+**Decisiones.** No se deduplican filas idénticas: en 2026-06-10 hay 79 pares idénticos (p. ej. HE ANTUCO hora 11) que son unidades distintas bajo una misma central; deduplicar empeora el cuadre con demanda-neta (Σ 0,9974 vs 0,9998). Ritmo: una llamada cada 4,2 s (decisión de Tomás), registro en `data/raw/coordinador/_llamadas_generacion.log`; no impongo el tope de 60/h de la SINTESIS (el proceso de pronóstico lleva su propio registro). Orden: 2026-07-01..09-30 (calibración), meses de control (2024-12, 2025-06, 2025-08, 2025-09, 2025-12, 2026-03, 2026-06), 2026-09-24..30, 2023-01-01→ayer, 2018–2022.
+
+**Estado y discrepancias:** ver la sección siguiente, actualizada al cerrar cada corrida (ver `_qc_vs_demanda_neta.csv` para el detalle por día). Al 2026-12-13 16:40 la corrida inicial iba en 2026-07 con respuestas 504 frecuentes del API (cada reintento espera hasta 2 min), lo que baja el rendimiento a ≈3 días cada 10 min.

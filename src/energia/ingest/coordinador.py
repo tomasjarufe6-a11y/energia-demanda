@@ -44,13 +44,19 @@ def _total_pages(payload: Any) -> int | None:
     return None
 
 
+def page_cache_path(resource: str, version: str, start: date, end: date, page: int,
+                    limit: int, cache_dir: Path, size_param: str = "limit") -> Path:
+    name = f"{resource}_{version}_{start}_{end}_p{page}_{size_param}{limit}.json"
+    return Path(cache_dir) / name
+
+
 def fetch_page(resource: str, version: str, start: date, end: date, page: int,
                limit: int, cache_dir: Path, min_interval_s: float = 3.5,
                size_param: str = "limit") -> Any:
     url = f"{BASE_URL}/{resource}/{version}/findByDate"
     params = {"startDate": str(start), "endDate": str(end), "page": page, size_param: limit}
-    name = f"{resource}_{version}_{start}_{end}_p{page}_{size_param}{limit}.json"
-    return fetch(url, params, Path(cache_dir) / name, min_interval_s)
+    path = page_cache_path(resource, version, start, end, page, limit, cache_dir, size_param)
+    return fetch(url, params, path, min_interval_s)
 
 
 def fetch_range(
