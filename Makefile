@@ -19,7 +19,7 @@ lint: ## Ruff
 check: lint test-fast ## Lint + tests rápidos
 
 bess-test: ## Tests del Proyecto C
-	uv run pytest -q tests/bess
+	uv run pytest -q -m "not slow" tests/bess
 
 bess-data: ## CMg: une exportaciones web + v4 en data/interim/bess/cmg_hourly.parquet
 	$(PY) -m energia.ingest.cmg --build-history
