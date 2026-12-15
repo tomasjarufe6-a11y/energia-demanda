@@ -1,0 +1,278 @@
+---
+// C7 (PLAN C.9): interfaz en lenguaje natural al optimizador. No es un agente: traduce una pregunta a los
+// parámetros del simulador (con el proxy de Claude si PUBLIC_C7_PROXY_URL está configurado; si no, con el
+// traductor por reglas), los muestra como chips editables y el texto lo rellena el navegador con los números
+// del simulador. Muestra la exactitud medida en las evals (src/lib/evals/results-*.json).
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pct } from '../lib/format';
+import type { BessIndex } from '../lib/bess-contracts';
+
+interface Props { cfg: Pick<BessIndex, 'buses' | 'periods' | 'default_bus' | 'default_period' | 'defaults'> }
+const { cfg } = Astro.props;
+
+interface EvalResult { n: number; exactitud_pregunta: number; exactitud_campos: number; exactitud_tipo: number; generado: string; nota?: string;
+  modelo?: string | null; latencia_ms?: { mediana?: number | null; p95?: number | null }; costo_usd?: { por_consulta?: number | null } }
+function readResult(name: string): EvalResult | null {
+  try { return JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'evals', name), 'utf8')) as EvalResult; } catch { return null; }
+}
+const rules = readResult('results-rules.json');
+const llm = readResult('results-llm.json');
+const proxyUrl = (import.meta.env.PUBLIC_C7_PROXY_URL as string | undefined) ?? '';
+const example = '¿Cuánto margen tendría una batería de 5 MW y 2 horas con 90 % de eficiencia en la barra del norte?';
+const catalog = { buses: cfg.buses, periods: cfg.periods, default_bus: cfg.default_bus, default_period: cfg.default_period, defaults: cfg.defaults };
+const ms = (x: number | null | undefined) => (x == null ? '—' : `${(x / 1000).toFixed(1).replace('.', ',')} s`);
+---
+<div class="mt-14 border-t border-line pt-8" data-ask data-state="idle" data-catalog={JSON.stringify(catalog)} data-proxy={proxyUrl}>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <div class="min-w-0">
+      <p class="eyebrow">Interfaz en lenguaje natural al optimizador</p>
+      <h3 class="mt-2 text-xl">Pregúntale al simulador</h3>
+      <p class="mt-2 max-w-[60ch] text-muted">
+        Escribe la batería que quieres probar. La pregunta se traduce a los parámetros del simulador, que ves abajo y puedes
+        corregir; el texto de la respuesta lo rellena tu navegador con los números del simulador, así que ninguna cifra sale del modelo de lenguaje.
+      </p>
+      <form class="mt-5" data-ask-form novalidate>
+        <label class="block">
+          <span class="field-label">Pregunta (máx. 300 caracteres)</span>
+          <textarea class="input min-h-24 w-full resize-y" name="q" maxlength="300" rows="3" data-ask-input placeholder={example}></textarea>
+        </label>
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <button type="submit" class="btn-quiet" data-ask-submit>Preguntar</button>
+          <button type="button" class="btn-quiet" data-ask-example data-example={example}>Usar el ejemplo</button>
+          <span class="num text-xs text-muted" data-ask-engine>{proxyUrl ? 'Motor: Claude Haiku 5.5 vía proxy (respaldo: reglas)' : 'Motor: traductor por reglas, sin modelo de lenguaje'}</span>
+        </div>
+      </form>
+
+      <div class="mt-6 hidden rounded-sm border border-line bg-raised p-4 md:p-5" data-ask-out aria-live="polite">
+        <p class="text-sm" data-ask-status></p>
+        <div class="mt-3" data-ask-chips-wrap>
+          <p class="field-label">Parámetros interpretados (puedes editarlos)</p>
+          <div class="flex flex-wrap gap-2" data-ask-chips></div>
+        </div>
+        <ul class="mt-3 space-y-1 text-sm text-accent" data-ask-warnings></ul>
+        <p class="mt-4 leading-relaxed" data-ask-text></p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button type="button" class="link text-sm" data-ask-open>Abrir en el simulador</button>
+          <span class="num text-xs text-muted" data-ask-meta></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="min-w-0 self-start rounded-sm border border-line p-4 text-sm" data-ask-evals>
+      <p class="eyebrow">Evals publicadas</p>
+      <p class="mt-2 text-muted">{rules ? `${rules.n} preguntas escritas a mano` : 'Sin evals'}: simples, compuestas, ambiguas, fuera de dominio, unidades raras y fuera de rango.</p>
+      <table class="data-table mt-3">
+        <thead><tr><th>Traductor</th><th class="r">Por pregunta</th><th class="r">Por campo</th></tr></thead>
+        <tbody>
+          <tr data-eval="rules"><td>Reglas (sin LLM)</td><td class="r num">{rules ? pct(rules.exactitud_pregunta, 1) : '—'}</td><td class="r num">{rules ? pct(rules.exactitud_campos, 1) : '—'}</td></tr>
+          <tr data-eval="llm"><td>{llm?.modelo ?? 'Claude Haiku 5.5'}</td><td class="r num">{llm ? pct(llm.exactitud_pregunta, 1) : 'sin medir'}</td><td class="r num">{llm ? pct(llm.exactitud_campos, 1) : 'sin medir'}</td></tr>
+        </tbody>
+      </table>
+      {llm ? (
+        <p class="num mt-2 text-xs text-muted">LLM: latencia mediana {ms(llm.latencia_ms?.mediana)}, p95 {ms(llm.latencia_ms?.p95)}; costo por consulta US$ {llm.costo_usd?.por_consulta?.toFixed(5).replace('.', ',') ?? '—'}.</p>
+      ) : (
+        <p class="mt-2 text-xs text-muted">El LLM todavía no está medido: el proxy no está desplegado.</p>
+      )}
+      {rules?.nota && <p class="mt-2 text-xs leading-relaxed text-muted">{rules.nota}</p>}
+    </aside>
+  </div>
+</div>
+
+<script>
+  import { translateRules, MAX_QUESTION_CHARS } from '../lib/rule-translator.ts';
+  import { FIELDS, FIELD_LABEL, LIMITS, normalizeScenario, validateScenario, type Catalog, type Field, type Scenario, type Warning } from '../lib/scenario.ts';
+  import { explanation, type MarkerValues } from '../lib/markers.ts';
+
+  type Cfg = Catalog & { default_bus: string; default_period: string; defaults: { power_mw: number; duration_h: number; rte: number; wear_usd_mwh: number; capex_usd_kwh: number } };
+  type Answer = { kind: 'ok' | 'aclarar' | 'rechazar'; scenario: Scenario; warnings: Warning[]; text: string; reason: string; engine: string; meta: string };
+
+  const root = document.querySelector<HTMLElement>('[data-ask]');
+  if (root) mount(root);
+
+  function mount(root: HTMLElement): void {
+    const cfg = JSON.parse(root.dataset.catalog ?? '{}') as Cfg;
+    const proxy = root.dataset.proxy ?? '';
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const form = q<HTMLFormElement>('[data-ask-form]');
+    const input = q<HTMLTextAreaElement>('[data-ask-input]');
+    const out = q<HTMLElement>('[data-ask-out]');
+    const status = q<HTMLElement>('[data-ask-status]');
+    const chips = q<HTMLElement>('[data-ask-chips]');
+    const chipsWrap = q<HTMLElement>('[data-ask-chips-wrap]');
+    const warns = q<HTMLElement>('[data-ask-warnings]');
+    const textEl = q<HTMLElement>('[data-ask-text]');
+    const meta = q<HTMLElement>('[data-ask-meta]');
+    const openBtn = q<HTMLButtonElement>('[data-ask-open]');
+    const sim = () => document.querySelector<HTMLFormElement>('[data-sim]');
+    const d = cfg.defaults;
+    const base: Required<Scenario> = {
+      power_mw: d.power_mw, duration_h: d.duration_h, rte_pct: Math.round(d.rte * 100), wear_usd_mwh: d.wear_usd_mwh,
+      bus: cfg.default_bus, period: cfg.default_period, capex_usd_kwh: d.capex_usd_kwh,
+    };
+    let current: Answer | null = null;
+    let run = 0;
+
+    // ——— Traducción: proxy si está configurado, si no reglas ———
+    function fromRules(question: string, note = ''): Answer {
+      const r = translateRules(question, cfg);
+      const engine = 'reglas';
+      if (r.kind === 'rechazar') return { kind: 'rechazar', scenario: {}, warnings: [], text: '', reason: r.reason, engine, meta: note };
+      return { kind: r.kind, scenario: r.scenario, warnings: r.warnings, text: '', reason: r.kind === 'aclarar' ? r.reason : '', engine, meta: note };
+    }
+
+    async function fromProxy(question: string): Promise<Answer> {
+      const ctl = new AbortController();
+      const timer = window.setTimeout(() => ctl.abort(), 20_000);
+      try {
+        const res = await fetch(proxy, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+          body: JSON.stringify({ question, catalog: { buses: cfg.buses, periods: cfg.periods } }),
+        });
+        const j = await res.json() as { kind?: Answer['kind']; scenario?: unknown; warnings?: Warning[]; text?: string; reason?: string; error?: string; cost_usd?: number; latency_ms?: number };
+        if (!res.ok || !j.kind) return fromRules(question, `El proxy no respondió (${j.error ?? res.status}); usé el traductor por reglas.`);
+        // El navegador vuelve a normalizar: no confía en lo que llega por la red.
+        const n = normalizeScenario((j.scenario ?? {}) as Partial<Record<Field, unknown>>, cfg);
+        const cost = j.cost_usd != null ? `${(j.cost_usd * 100).toFixed(3).replace('.', ',')} ¢` : '';
+        const lat = j.latency_ms != null ? `${(j.latency_ms / 1000).toFixed(1).replace('.', ',')} s` : '';
+        return { kind: j.kind, scenario: n.scenario, warnings: [...(j.warnings ?? []), ...n.warnings], text: j.text ?? '', reason: j.reason ?? n.errors.join(' '),
+          engine: 'Claude Haiku 5.5', meta: [cost, lat].filter(Boolean).join(' · ') };
+      } catch {
+        return fromRules(question, 'El proxy no respondió; usé el traductor por reglas.');
+      } finally { window.clearTimeout(timer); }
+    }
+
+    // ——— Simulador: poner los valores y esperar el cálculo exacto ———
+    function applyToSimulator(s: Scenario): HTMLFormElement | null {
+      const f = sim();
+      if (!f) return null;
+      const full = { ...base, ...s };
+      const set = (name: string, v: string | number) => { const el = f.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null; if (el) el.value = String(v); };
+      set('power', full.power_mw); set('duration', full.duration_h); set('rte', full.rte_pct); set('wear', full.wear_usd_mwh);
+      set('bus', full.bus); set('period', full.period); set('capex', full.capex_usd_kwh);
+      f.dataset.mode = 'pending';
+      f.dispatchEvent(new Event('input', { bubbles: true }));
+      return f;
+    }
+
+    function waitExact(f: HTMLFormElement, timeoutMs = 20_000): Promise<boolean> {
+      return new Promise((resolve) => {
+        if (f.dataset.mode === 'exact') { resolve(true); return; }
+        const obs = new MutationObserver(() => { if (f.dataset.mode === 'exact') { obs.disconnect(); window.clearTimeout(t); resolve(true); } });
+        const t = window.setTimeout(() => { obs.disconnect(); resolve(false); }, timeoutMs);
+        obs.observe(f, { attributes: true, attributeFilter: ['data-mode'] });
+      });
+    }
+
+    function readValues(f: HTMLFormElement): MarkerValues {
+      const txt = (sel: string) => { const v = f.querySelector(sel)?.textContent?.trim() ?? ''; return v && v !== '—' ? v : null; };
+      const opt = (name: string) => { const el = f.elements.namedItem(name) as HTMLSelectElement | null; return el?.selectedOptions[0]?.textContent?.replace(/ · confirmatoria$/, '').trim() ?? null; };
+      const capex = (f.elements.namedItem('capex') as HTMLInputElement | null)?.value;
+      return {
+        margen_anual: txt('[data-res="margin"]'), margen_mw: txt('[data-res="margin-mw"]'), techo_mw: txt('[data-res="ceiling-mw"]'),
+        captura: txt('[data-res="capture"]'), ciclos: txt('[data-res="cycles"]'), energia: txt('[data-out="energy"]'),
+        recuperacion: txt('[data-res="payback"]'), potencia: txt('[data-out="power"]'), duracion: txt('[data-out="duration"]'),
+        eficiencia: txt('[data-out="rte"]'), desgaste: txt('[data-out="wear"]'), barra: opt('bus'), periodo: opt('period'),
+        inversion: capex ? `${capex} US$/kWh` : null,
+      };
+    }
+
+    // ——— Pintar ———
+    function renderChips(a: Answer): void {
+      chips.replaceChildren();
+      const full = { ...base, ...a.scenario };
+      for (const f of FIELDS) {
+        const given = a.scenario[f] != null;
+        const chip = document.createElement('label');
+        chip.className = `inline-flex items-center gap-2 rounded-sm border px-2 py-1 text-sm ${given ? 'border-accent' : 'border-dashed border-line-strong text-muted'}`;
+        chip.title = given ? 'Lo pediste en la pregunta' : 'Valor por defecto (no lo mencionaste)';
+        const name = document.createElement('span');
+        name.textContent = FIELD_LABEL[f];
+        chip.append(name);
+        let ctl: HTMLInputElement | HTMLSelectElement;
+        if (f === 'bus' || f === 'period') {
+          ctl = document.createElement('select');
+          const list = f === 'bus' ? cfg.buses.map((b) => [b.id, b.name]) : cfg.periods.map((p) => [p.id, p.label]);
+          for (const [id, label] of list) { const o = document.createElement('option'); o.value = id!; o.textContent = label!; ctl.append(o); }
+          ctl.className = 'num bg-transparent';
+        } else {
+          const L = LIMITS[f];
+          ctl = document.createElement('input');
+          ctl.type = 'number'; ctl.min = String(L.min); ctl.max = String(L.max); ctl.step = '1'; ctl.inputMode = 'numeric';
+          ctl.className = 'num w-16 bg-transparent';
+          const u = document.createElement('span'); u.className = 'num text-xs text-muted'; u.textContent = L.unit;
+          chip.append(ctl, u);
+        }
+        ctl.value = String(full[f]);
+        ctl.dataset.chip = f;
+        ctl.setAttribute('aria-label', FIELD_LABEL[f]);
+        if (f === 'bus' || f === 'period') chip.append(ctl);
+        ctl.addEventListener('change', () => onChipEdit(f, ctl.value, chip));
+        chips.append(chip);
+      }
+    }
+
+    function onChipEdit(f: Field, value: string, chip: HTMLElement): void {
+      if (!current) return;
+      const next: Scenario = { ...current.scenario, [f]: f === 'bus' || f === 'period' ? value : Number(value) };
+      const v = validateScenario(next, cfg);
+      if (!v.ok) { status.textContent = v.errors.join(' '); chip.classList.add('border-accent'); return; }
+      current = { ...current, kind: 'ok', scenario: v.scenario, warnings: current.warnings.filter((w) => w.field !== f), reason: '' };
+      chip.className = chip.className.replace('border-dashed border-line-strong text-muted', 'border-accent');
+      void show(current);
+    }
+
+    async function show(a: Answer): Promise<void> {
+      const my = ++run;
+      current = a;
+      out.classList.remove('hidden');
+      root.dataset.kind = a.kind;
+      warns.replaceChildren(...a.warnings.map((w) => { const li = document.createElement('li'); li.textContent = w.message; li.dataset.warning = w.field; return li; }));
+      meta.textContent = [a.engine === 'reglas' ? 'traductor por reglas' : a.engine, a.meta].filter(Boolean).join(' · ');
+      if (a.kind === 'rechazar') {
+        status.textContent = `No lo puedo responder con el simulador. ${a.reason}`;
+        chipsWrap.hidden = true; openBtn.hidden = true; textEl.textContent = '';
+        root.dataset.state = 'done';
+        return;
+      }
+      chipsWrap.hidden = false; openBtn.hidden = false;
+      renderChips(a);
+      if (a.kind === 'aclarar') {
+        status.textContent = a.reason || '¿Puedes precisar la pregunta?';
+        textEl.textContent = 'Corrige los parámetros de arriba o reformula la pregunta; con "Abrir en el simulador" pruebas lo que entendí.';
+        root.dataset.state = 'done';
+        return;
+      }
+      status.textContent = 'Entendí esto:';
+      textEl.textContent = 'Calculando con el simulador…';
+      const f = applyToSimulator(a.scenario);
+      if (!f) { textEl.textContent = 'El simulador no está disponible en esta página.'; root.dataset.state = 'done'; return; }
+      const exact = await waitExact(f);
+      if (my !== run) return; // llegó otra pregunta
+      const e = explanation(a.text, readValues(f));
+      textEl.textContent = (exact ? '' : 'Valor aproximado: ') + e.text;
+      textEl.dataset.source = e.source;
+      root.dataset.state = 'done';
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const question = input.value.trim().slice(0, MAX_QUESTION_CHARS);
+      if (!question) { input.focus(); return; }
+      root.dataset.state = 'working';
+      out.classList.remove('hidden');
+      status.textContent = 'Traduciendo la pregunta…';
+      const a = proxy ? await fromProxy(question) : fromRules(question);
+      await show(a);
+    });
+    q<HTMLButtonElement>('[data-ask-example]').addEventListener('click', (e) => {
+      input.value = (e.currentTarget as HTMLButtonElement).dataset.example ?? '';
+      form.requestSubmit();
+    });
+    openBtn.addEventListener('click', () => {
+      if (!current) return;
+      applyToSimulator(current.scenario);
+      sim()?.scrollIntoView({ block: 'start' });
+    });
+  }
+</script>

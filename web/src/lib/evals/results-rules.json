@@ -1,0 +1,73 @@
+{
+  "metodo": "reglas",
+  "generado": "2026-12-15T22:39:44.958Z",
+  "evals": "src/lib/evals/c7-evals.json",
+  "n": 80,
+  "exactitud_pregunta": 1,
+  "exactitud_tipo": 1,
+  "exactitud_campos": 1,
+  "advertencias_correctas": 1,
+  "por_campo": {
+    "power_mw": 1,
+    "duration_h": 1,
+    "rte_pct": 1,
+    "wear_usd_mwh": 1,
+    "bus": 1,
+    "period": 1,
+    "capex_usd_kwh": 1
+  },
+  "por_categoria": {
+    "simple": {
+      "n": 20,
+      "exactas": 20,
+      "exactitud": 1
+    },
+    "compuesto": {
+      "n": 18,
+      "exactas": 18,
+      "exactitud": 1
+    },
+    "unidades": {
+      "n": 10,
+      "exactas": 10,
+      "exactitud": 1
+    },
+    "fuera_de_rango": {
+      "n": 10,
+      "exactas": 10,
+      "exactitud": 1
+    },
+    "ambiguo": {
+      "n": 10,
+      "exactas": 10,
+      "exactitud": 1
+    },
+    "fuera_de_dominio": {
+      "n": 12,
+      "exactas": 12,
+      "exactitud": 1
+    }
+  },
+  "confusion_tipo": {
+    "ok": {
+      "ok": 58
+    },
+    "aclarar": {
+      "aclarar": 10
+    },
+    "rechazar": {
+      "rechazar": 12
+    }
+  },
+  "modelo": null,
+  "nota": "Las preguntas y las reglas las escribió el mismo autor el 2026-12-15, así que esta exactitud está inflada. La primera corrida dio 97,5 % por pregunta; se corrigió un error real de las reglas (la palabra clave más cercana decide entre desgaste e inversión: c10 y c17). Frases fuera de lo previsto, como \"una batería grande\" o \"que dure toda la noche\", las reglas las ignoran sin avisar. Para comparar con el LLM hace falta un set ciego escrito por otra persona.",
+  "latencia_ms": {
+    "total": 25.18,
+    "por_consulta": 0.315
+  },
+  "costo_usd": {
+    "total": 0,
+    "por_consulta": 0
+  },
+  "fallos": []
+}

@@ -4,6 +4,7 @@ import Hole from '../components/Hole.astro';
 import Section from '../components/Section.astro';
 import Seal from '../components/Seal.astro';
 import Term from '../components/Term.astro';
+import AskBattery from '../components/AskBattery.astro';
 import { CONFIRMATORY, MAX_SELF_DISPATCH_MW, isConfirmatoryBus } from '../lib/bess-confirm';
 import { loadBess } from '../lib/bess-data';
 import { ci, dayLabel, hourLabel, longDate, pct, unit, usd } from '../lib/format';
@@ -181,6 +182,7 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
   <!-- 3. Simulador -->
   <Section title="Prueba tu propia batería" id="simulador" note="Al mover una barra la respuesta sale al instante de una grilla precalculada; luego tu navegador resuelve el valor exacto.">
     {simCfg ? (
+      <>
       <form data-sim data-cfg={JSON.stringify(simCfg)} class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" novalidate>
         <fieldset class="space-y-5">
           <legend class="sr-only">Parámetros de la batería</legend>
@@ -255,6 +257,8 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
           <p class="mt-auto pt-6 text-xs text-muted" data-res="mode">Cargando la grilla…</p>
         </div>
       </form>
+      <AskBattery cfg={simCfg} />
+      </>
     ) : (
       <p class="rounded-sm border border-dashed border-line-strong p-6 text-muted">El simulador necesita <code>data/bess/index.json</code> ({index.reason}).</p>
     )}

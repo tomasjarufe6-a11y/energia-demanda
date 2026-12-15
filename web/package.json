@@ -10,7 +10,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "e2e": "node tests/e2e.mjs"
+    "e2e": "node tests/e2e.mjs",
+    "eval:rules": "node src/lib/evals/run-rules.ts",
+    "eval:llm": "node src/lib/evals/run-llm.ts"
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^5.3.1",

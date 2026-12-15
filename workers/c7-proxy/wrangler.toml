@@ -1,0 +1,21 @@
+# Proxy de C7 (PLAN C.9). NO está desplegado. Pasos en README.md.
+name = "c7-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Solo el sitio de GitHub Pages puede llamar al proxy (CORS). Para un dominio propio, agregarlo separado por coma.
+ALLOWED_ORIGINS = "https://tomasjarufe6-a11y.github.io"
+INDEX_URL = "https://tomasjarufe6-a11y.github.io/energia-demanda/data/bess/index.json"
+DAILY_CAP = "500"
+
+# Rate limit por IP: 5 preguntas por 60 s (aproximado y por ubicación de Cloudflare; requiere Wrangler >= 4.36).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# La clave NO va aquí: `npx wrangler secret put ANTHROPIC_API_KEY`.
