@@ -110,7 +110,7 @@ def fetch(
                 except ValueError:
                     raise FetchError(f"Respuesta no JSON en {url}", status) from None
                 cache_path.parent.mkdir(parents=True, exist_ok=True)
-                # La API v2 repite la query (con la clave) en `next`/`previous`: se enmascara antes de guardar.
+                # v2 repite la query (con la clave) en `next`/`previous`: se enmascara.
                 cache_path.write_text(mask(json.dumps(data), key), encoding="utf-8")
                 meta = {
                     "descargado_el": datetime.now(UTC).isoformat(),
