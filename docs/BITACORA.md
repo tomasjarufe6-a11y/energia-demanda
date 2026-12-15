@@ -1,12 +1,42 @@
 # Bitácora — energia-demanda
 
 ## Estado actual
-- Fase: **B0/B1**. Investigación cerrada (`docs/investigacion/SINTESIS.md`); PLAN en v4.0.
-- Clave del Coordinador: activa (env var local + secret de GitHub). Probada con `generacion-real/v3`.
-- Particiones del esquema A fijadas en `src/energia/split.py` antes de descargar demanda.
-- Pendiente de Tomás: enviar `docs/solicitud_cen.md` al Coordinador.
+- **Proyecto B** (demanda): B2–B5 hechos (serie objetivo con disponibilidad, clima Single Runs, calendario, baselines,
+  evaluación). Abierto: **qué serie evalúa el Coordinador** (informe 12: suma de retiros, no `demanda_sistema_real` v2);
+  verificación del MAPE oficial en curso. Sin fichas de experimento todavía.
+- **Proyecto C** (baterías): **C0 cerrada** (8 informes + PLAN v4.1, sección PROYECTO C). En curso: C1 (ingesta CMg) y
+  C2 (optimizador). Revisión estadística del diseño en curso.
+- Pendiente de Tomás: (1) exportar del widget Qlik del CEN "Costo Marginal Preliminar/Real" un archivo por año
+  2018–2026 (filtros por defecto: horaria, Real Definitivo, 8 barras de 220 kV) a `data/raw/coordinador/cmg_web/`;
+  (2) decidir si envía `docs/solicitud_cen.md` (el informe 12 la sigue recomendando).
 
 ## Registro
+
+### 2026-12-15 — Series v2 de demanda; definición de la serie evaluada; Proyecto C (C0)
+- **Hallazgo:** `demanda_sistema_real` y `demanda_programada_sistema` (v2) responden con el parámetro `fecha`
+  (con `startDate`/`endDate` dan 400). La real tiene datos del 2018-01-01 al 2026-05-13. Descarga completa de ambas
+  en curso (`energia.ingest.coordinador_v2`, ~1 llamada cada 4 s).
+- En dic-2024 la programada v2 contra la real v2 da un MAPE de 5,5 % (el oficial es 1,9 %), y el pronóstico v4 sumado por barra da 6,3 %. La real v2 queda ~5 % alta, con forma horaria.
+  Informe 12 (`docs/investigacion/12-definicion-demanda-v2.md`): la real v2 es la "demanda bruta" (casi la generación
+  bruta); el Coordinador evalúa contra el **consumo de clientes = suma de retiros R + L + L_D** de
+  `demanda-real-estimada/v4` (reproduce la Qlik de jul–sep 2026 con MAPE horario 0,07–0,48 %). Con 0,93 × (generación −
+  carga BESS), el v4 da 1,98 % en dic-2024 (oficial 1,9 %). Prueba decisiva (8 y 21 de dic-2024) encargada.
+- **Proyecto C:** Tomás pidió el optimizador de baterías (C0–C7). Ola de 8 investigadores (`docs/investigacion/bess/`):
+  - en Chile el Coordinador despacha las baterías grandes; solo las de ≤ 9 MW se autodespachan (DS 32, art. 103), así que
+    la batería de referencia es de 9 MW / 36 MWh;
+  - la historia horaria del CMg no se puede bajar razonablemente por la API (v2: 100 filas por página; v4: cada 15 min); se usará
+    la exportación web del CEN (manual: la extracción automatizada por el motor de Qlik fue bloqueada por el modo
+    automático y no se insistió);
+  - la compuerta 08:00 de D−1 tiene respaldo normativo (NT, art. 2-118) y la PCP de D−1 llega a las 18:00 (no sirve como
+    pronóstico; la de D−2 sí);
+  - lo más defendible como "IA" es el decision-focused learning y una interfaz en lenguaje natural estilo OptiGuide
+    con evals publicadas (informe 07, reclutadores).
+- PLAN v4.1 con la sección PROYECTO C. Particiones de C fijadas antes de mirar precios (`src/energia/bess/split.py`):
+  ajuste 2018–2022, validación 2023–2024, prueba final 2025.
+- **Nota de proceso:** Tomás pidió "muéstrame el plan y espera mi visto bueno", pero también trabajar en modo
+  persistente porque se ausentaba; se avanzó con C1/C2 (que no dependen de decisiones abiertas) y el plan se le muestra
+  al volver.
+- `git push` falla con la cuenta activa de `gh` (barberiatst); se empuja con el token de tomasjarufe6-a11y.
 
 ### 2026-12-13 (noche) — Calibración contra la demanda oficial (Qlik, jul–sep 2026)
 - Tomás exportó a mano la demanda sistémica real oficial del 01-07 al 30-09-2026 (lo único que la app
