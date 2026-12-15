@@ -1,0 +1,316 @@
+{
+  "metodo": "reglas",
+  "generado": "2026-12-15T22:41:41.745Z",
+  "evals": "src/lib/evals/c7-evals.json",
+  "n": 60,
+  "exactitud_pregunta": 0.75,
+  "exactitud_tipo": 0.8,
+  "exactitud_campos": 0.9643,
+  "advertencias_correctas": 0.9545,
+  "por_campo": {
+    "power_mw": 0.8636,
+    "duration_h": 0.9545,
+    "rte_pct": 1,
+    "wear_usd_mwh": 1,
+    "bus": 1,
+    "period": 0.9318,
+    "capex_usd_kwh": 1
+  },
+  "por_categoria": {
+    "claro": {
+      "n": 25,
+      "exactas": 21,
+      "exactitud": 0.84
+    },
+    "compuesto": {
+      "n": 10,
+      "exactas": 7,
+      "exactitud": 0.7
+    },
+    "ambiguo": {
+      "n": 8,
+      "exactas": 2,
+      "exactitud": 0.25
+    },
+    "fuera_de_dominio": {
+      "n": 8,
+      "exactas": 8,
+      "exactitud": 1
+    },
+    "fuera_de_rango": {
+      "n": 9,
+      "exactas": 7,
+      "exactitud": 0.7778
+    }
+  },
+  "confusion_tipo": {
+    "ok": {
+      "aclarar": 6,
+      "ok": 38
+    },
+    "aclarar": {
+      "ok": 3,
+      "rechazar": 3,
+      "aclarar": 2
+    },
+    "rechazar": {
+      "rechazar": 8
+    }
+  },
+  "modelo": null,
+  "nota": "Set ciego (c7-evals-blind.json): 60 preguntas escritas por un autor que no vio rule-translator.ts. Corrido con la misma lógica que run-rules.ts, sin modificarlo.",
+  "latencia_ms": {
+    "total": 25.93,
+    "por_consulta": 0.432
+  },
+  "costo_usd": {
+    "total": 0,
+    "por_consulta": 0
+  },
+  "fallos": [
+    {
+      "id": "bc01",
+      "pregunta": "cuánta plata hace una bate de 5 megas?",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 5
+        }
+      },
+      "obtenido": {
+        "tipo": "aclarar",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "bc11",
+      "pregunta": "el año pasado como le fue a una batería de 2 MW?",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 2,
+          "period": "2025"
+        }
+      },
+      "obtenido": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 2
+        },
+        "advertencias": []
+      }
+    },
+    {
+      "id": "bc20",
+      "pregunta": "este año cuanto margen da una bateria?",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "period": "2026"
+        }
+      },
+      "obtenido": {
+        "tipo": "ok",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "bc21",
+      "pregunta": "una de 1 mega nomás",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 1
+        }
+      },
+      "obtenido": {
+        "tipo": "aclarar",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "bk01",
+      "pregunta": "bate de 5 megas, 4 horas, en Cardones el 2024",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 5,
+          "duration_h": 4,
+          "bus": "cardones-220",
+          "period": "2024"
+        }
+      },
+      "obtenido": {
+        "tipo": "aclarar",
+        "escenario": {
+          "bus": "cardones-220",
+          "duration_h": 4,
+          "period": "2024"
+        },
+        "advertencias": []
+      }
+    },
+    {
+      "id": "bk05",
+      "pregunta": "quiero 6 megas por 3 horas en Atacama, cuánta plata hace en 2025 si costó 300 dólares el kWh",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 6,
+          "duration_h": 3,
+          "bus": "atacama-220",
+          "period": "2025",
+          "capex_usd_kwh": 300
+        }
+      },
+      "obtenido": {
+        "tipo": "aclarar",
+        "escenario": {
+          "bus": "atacama-220",
+          "capex_usd_kwh": 300,
+          "duration_h": 3,
+          "period": "2025"
+        },
+        "advertencias": []
+      }
+    },
+    {
+      "id": "bk10",
+      "pregunta": "bate de 4 megas y 16 MWh, el año pasado, en Kimal",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 4,
+          "duration_h": 4,
+          "period": "2025",
+          "bus": "kimal-220"
+        }
+      },
+      "obtenido": {
+        "tipo": "aclarar",
+        "escenario": {
+          "bus": "kimal-220"
+        },
+        "advertencias": []
+      }
+    },
+    {
+      "id": "ba01",
+      "pregunta": "y si la pongo en la del norte?",
+      "esperado": {
+        "tipo": "aclarar"
+      },
+      "obtenido": {
+        "tipo": "ok",
+        "escenario": {
+          "bus": "crucero-220"
+        },
+        "advertencias": []
+      }
+    },
+    {
+      "id": "ba02",
+      "pregunta": "y en Santiago cuánto da?",
+      "esperado": {
+        "tipo": "aclarar"
+      },
+      "obtenido": {
+        "tipo": "rechazar",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "ba03",
+      "pregunta": "una batería grande po",
+      "esperado": {
+        "tipo": "aclarar"
+      },
+      "obtenido": {
+        "tipo": "ok",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "ba05",
+      "pregunta": "una que dure toda la noche",
+      "esperado": {
+        "tipo": "aclarar"
+      },
+      "obtenido": {
+        "tipo": "rechazar",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "ba06",
+      "pregunta": "cuál es la mejor configuración pa ganar más?",
+      "esperado": {
+        "tipo": "aclarar"
+      },
+      "obtenido": {
+        "tipo": "rechazar",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "ba07",
+      "pregunta": "batería en Valparaíso",
+      "esperado": {
+        "tipo": "aclarar"
+      },
+      "obtenido": {
+        "tipo": "ok",
+        "escenario": {
+          "bus": "quillota-220"
+        },
+        "advertencias": []
+      }
+    },
+    {
+      "id": "br01",
+      "pregunta": "bate de 50 megas",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 9
+        },
+        "advertencias": [
+          "power_mw"
+        ]
+      },
+      "obtenido": {
+        "tipo": "aclarar",
+        "escenario": {},
+        "advertencias": []
+      }
+    },
+    {
+      "id": "br03",
+      "pregunta": "3 MW que dure medio día",
+      "esperado": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 3,
+          "duration_h": 8
+        },
+        "advertencias": [
+          "duration_h"
+        ]
+      },
+      "obtenido": {
+        "tipo": "ok",
+        "escenario": {
+          "power_mw": 3
+        },
+        "advertencias": []
+      }
+    }
+  ]
+}
