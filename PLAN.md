@@ -2,7 +2,7 @@ Hecho por Tomás Jarufe · tjarufe@usm.cl
 
 # PLAN MAESTRO — Predicción de fútbol y de demanda eléctrica
 
-Versión 4.0 · 13 de diciembre de 2026 (Proyecto B corregido por la investigación inicial: ver B.0.1 y `docs/investigacion/SINTESIS.md`) · versión anterior 3.3 · 10 de diciembre de 2026 (verificada contra las fuentes, sección 0.1; decisiones cerradas, sección 0.2; skills, sección 3.1)
+Versión 4.1 · 15 de diciembre de 2026 (agrega el Proyecto C, optimizador de baterías) · versión 4.0 · 13 de diciembre de 2026 (Proyecto B corregido por la investigación inicial: ver B.0.1 y `docs/investigacion/SINTESIS.md`) · versión anterior 3.3 · 10 de diciembre de 2026 (verificada contra las fuentes, sección 0.1; decisiones cerradas, sección 0.2; skills, sección 3.1)
 
 > **Instrucción para Claude Code (leer primero).**
 > Este archivo es la fuente de verdad de mis dos proyectos. Al iniciar una sesión nueva:
@@ -1027,3 +1027,187 @@ En ambos casos el primer día se encienden los recolectores, porque son los úni
 - Ansari et al. (2025), *Chronos-2: From Univariate to Universal Forecasting* — `https://arxiv.org/abs/2510.15821`; comparativas de modelos fundacionales en carga: `https://arxiv.org/abs/2410.09487`, `https://arxiv.org/abs/2610.07232`, `https://arxiv.org/abs/2611.07784`
 - Nixtla: `https://nixtlaverse.nixtla.io` (statsforecast, mlforecast, neuralforecast, hierarchicalforecast).
 - Claude Code, subagentes: `https://code.claude.com/docs/en/sub-agents` · skills: `https://code.claude.com/docs/en/skills` · skills de Anthropic: `https://github.com/anthropics/skills` · taste-skill: `https://github.com/Leonxlnx/taste-skill`
+
+---
+
+# PROYECTO C — OPTIMIZADOR DE BATERÍAS
+
+Agregado el 2026-12-15 (v4.1). Base: los informes `docs/investigacion/bess/01`–`08`, escritos por 8 investigadores en paralelo, con fuente y estado en cada afirmación. Vive en este mismo repo (`src/energia/bess/`), porque comparte el cliente del Coordinador, el calendario, el clima, el pronóstico de demanda del Proyecto B y la web.
+
+## C.0 Resumen en una página
+
+- **Qué hago:** un programa lineal (Pyomo + HiGHS) que decide, hora a hora, cuándo cargar y cuándo descargar una batería conectada a una barra del SEN para maximizar su margen con los **costos marginales (CMg) reales** del Coordinador.
+- **Pregunta que respondo:** ¿cuánta plata hay en el arbitraje de una batería en Chile, cuánta se captura decidiendo el día anterior con un pronóstico y cuánta se pierde por decidir mal?
+- **Encuadre honesto (verificado en el DS 125/2017 y el DS 32/2025):** en el SEN, el Coordinador despacha las baterías grandes de forma centralizada. Solo los sistemas de **hasta 9 MW** pueden pedir autodespacho (DS 32, art. 103), y la energía se valoriza al CMg de la barra. Por eso la batería de referencia es de **9 MW / 36 MWh (4 h)**, chica, tomadora de precios y en autodespacho. Es un estudio del **valor del arbitraje y de la calidad de la decisión**; no es la operación de una central grande.
+- **Tres estrategias que se comparan siempre** (más dos bases y una avanzada, C.6): techo con información perfecta, **mi estrategia** (optimiza con precios pronosticados en D−1 y se liquida con los reales) y regla simple (cargar con sol, descargar de noche).
+- **Métrica principal:** **% del techo capturado** (*capture rate*, como en Modo Energy), cuánto más que la regla simple y **margen en USD/MW-año**. Además, regret absoluto en USD/MW-día.
+- **Compuerta:** **08:00 de D−1**. Es la misma del Proyecto B y tiene respaldo normativo: la NT de Programación (art. 2-118) obliga a las baterías a informar su programa de retiros del día siguiente a más tardar a las 08:00.
+
+## C.1 Qué existe hoy (la vara)
+
+| Referencia | Qué muestra | Captura del techo |
+|---|---|---|
+| Sioshansi et al. 2009 (PJM) | Optimizar con los precios de las dos semanas anteriores | ≥ 85 % |
+| Italia 2025 (media móvil / SSA) | Pronóstico simple vs. sofisticado | 90,5 % / 98 % |
+| NEM (Australia del Sur), LightGBM | Mercado con picos raros | ~47 % |
+| ERCOT 2025, flota real (Modo) | Baterías reales | 38–85 % según el mes (no verificado) |
+| Energy-Charts (Fraunhofer, 2026) | Simulador de arbitraje en Alemania; mismo formato de paneles | — |
+| Chile | DNV publica precios de captura semanales; Vinken/PUC muestra la canibalización del spread nocturno | **No encontré ningún % del techo publicado para el SEN** |
+
+**Lecciones:** (1) para el arbitraje importa más el **orden** de las horas que el nivel del precio: el MAE se correlaciona poco con el ingreso (Maciejowska et al. 2026; Lipiecki y Weron 2026). (2) Los modelos fundacionales (Chronos, TimesFM) empatan con los tradicionales en precios, no ganan. (3) No hay evidencia limpia de que el aprendizaje por refuerzo supere a un LP con buen pronóstico. (4) Lo más moderno y defendible es el **decision-focused learning** (pronóstico entrenado con la pérdida de la decisión, estilo SPO+).
+
+**Mi aporte:** primer % del techo medido para el SEN, con barras, años y estrategias comparables; una estrategia DFL pre-registrada contra su gemela entrenada con MSE; registro sellado en vivo; un simulador público.
+
+## C.2 Datos
+
+| Dato | Fuente | Resolución y cobertura | Cómo |
+|---|---|---|---|
+| **CMg real definitivo, histórico** | Widget Qlik del CEN "Costo Marginal Preliminar/Real" (filtros por año, barra, versión y frecuencia; exporta XLS) | Horario; 2018–hoy; viene por defecto con las 8 barras de 220 kV de abajo, "Real Definitivo" y frecuencia "Horaria" | **Exportación manual de Tomás**, un archivo por año (9 archivos). La extracción automática por el motor de Qlik quedó descartada. La API no sirve para la historia: v2 entrega 100 filas por página (~300 llamadas por día de datos, hasta 2024-07-14) y v4 es cada 15 minutos (~30 páginas por día, desde 2024-07-15) |
+| CMg en línea (vivo) | API `costo-marginal-online/v4` | 15 min; publica D+1 | Recolector diario; se agrega a horario. Se mide la revisión en línea → definitivo |
+| CMg definitivo (liquidación en vivo) | API `costo-marginal-real/v4` (REAL-DEF) | 15 min; 8–18 días de retraso | Liquidación provisoria con el en línea y definitiva con el real |
+| CMg programado (PCP) | API v2 `costo_marginal_programado` (hasta 2026-05) y gráfico web | Horario | **Solo la PCP de D−2** sirve como pronóstico: la de D−1 se publica a las 18:00, después de la compuerta. Opcional (C3b) |
+| Operación real de baterías | `generacion-real` (ya descargado; ~70 BESS con inyección y retiro horarios) | Horario | Comparación con una batería real (BESS del Desierto, 200 MW / 800 MWh, *stand-alone*) contra el CMg de su barra |
+| Demanda pronosticada, clima y calendario | Proyecto B | Horario, con `disponible_desde` | Variables del pronóstico de precios |
+
+**Barras** (nombre en v4 y `id_info`): Crucero 220 (2061), Tarapacá 220 (2373), Atacama 220, Cardones 220 (465), P. Azúcar 220, Quillota 220 (519, referencia), Charrúa 220 (475) y P. Montt 220 (515). Kimal 220 (2726), Polpaico 220 (513) y A. Jahuel 220 (457) quedan como extensión.
+
+**Reglas de datos:** CMg ≥ 0 en todo lo medido (se verifica el mínimo de la serie completa); horas 1–24 (v2/web) contra `hra` 0–23 + `min` (v4), normalizadas a inicio de intervalo en hora de Chile y con los cambios de hora cuidados; crudos fuera del repo y solo derivados propios en la web (regla 9).
+
+## C.3 El modelo
+
+Para cada día D, con horizonte de **48 h que ejecuta solo las primeras 24**:
+
+- **Variables por hora t:** carga `c_t ≥ 0`, descarga `d_t ≥ 0`, estado de carga `s_t`.
+- **Objetivo:** max Σ_t p_t·(d_t − c_t) − κ·Σ_t d_t, con κ el costo de desgaste en USD/MWh descargado (no se resta el capex dos veces).
+- **Restricciones:** `s_t = s_{t−1} + η_c·c_t − d_t/η_d`, con η_c = η_d = √η_rt; `0 ≤ c_t, d_t ≤ P`; `s_min ≤ s_t ≤ s_max`; `s_0` igual al cierre ejecutado del día anterior.
+- **Sin variable binaria:** con CMg ≥ 0, η < 1 y κ > 0, cargar y descargar a la vez nunca es óptimo. Se verifica ex post con un test (Prat et al. 2025).
+- **Misma física para todas las estrategias:** mismo horizonte, misma regla del SoC final, mismas pérdidas y mismo desgaste. Sensibilidad: 24 h con SoC final igual al inicial.
+- **Supuestos (se declaran en la web):** batería chica, tomadora de precios; una sola barra; solo arbitraje de energía, sin potencia de suficiencia ni servicios complementarios; sin restricciones de red; degradación lineal.
+
+**Parámetros por defecto** (informe 03):
+
+| Parámetro | Defecto | Rango del simulador |
+|---|---|---|
+| Potencia | 9 MW | 1–200 MW (el margen escala linealmente con la potencia) |
+| Duración | 4 h | 1–8 h |
+| Eficiencia ida y vuelta (AC-AC) | 85 % | 70–95 % |
+| Desgaste κ | 10 USD/MWh descargado | 0–50 |
+| SoC | 0–100 % de la energía útil | — |
+| Capex | 180 USD/kWh (Chile, CNE); escenario global 110–125 | Lo escribe el visitante |
+| O&M fijo | 2 %/año del capex | — |
+| Vida | 20 años | — |
+
+## C.4 Estrategias
+
+| Id | Estrategia | Información |
+|---|---|---|
+| S0 | **Techo**: LP con los precios reales | Perfecta (no realizable) |
+| S1 | **Regla simple**: carga en un bloque solar fijo y descarga en el bloque nocturno de mayor precio típico, ambos fijados con datos de ajuste | Ninguna diaria |
+| S2 | **Precios de ayer** (último día completo disponible a la compuerta, o sea D−2) + LP | Compuerta |
+| S3 | **Pronóstico ingenuo**: misma hora y mismo tipo de día, mediana de las k semanas anteriores + LP | Compuerta |
+| S4 | **Mi estrategia**: pronóstico propio (LEAR y LightGBM con demanda del Proyecto B, solar pronosticado de Single Runs, calendario y CMg en línea rezagado) + LP | Compuerta |
+| S5 | **Decision-focused**: el mismo modelo de S4 afinado con una pérdida híbrida MSE + regret (SPO+ con el LP) | Compuerta |
+| S6 *(opcional)* | PCP de D−2 del Coordinador + LP | Compuerta |
+| R | **Batería real** (BESS del Desierto) valorizada contra el CMg de su barra, normalizada por MW | Ex post; referencia |
+
+## C.5 Validación
+
+1. **Compuerta y `disponible_desde`:** toda variable del pronóstico de precios la lleva. A las 08:00 de D−1 se conoce el CMg en línea hasta el final de D−2, nada de D−1. Hay test de compuerta y **mutante de fuga con control de poder**, igual que en B.
+2. **Walk-forward día a día:** el estado de carga se encadena entre días con lo ejecutado, no con lo planeado.
+3. **Particiones** (se fijan en `src/energia/bess/split.py` antes de mirar precios):
+   - ajuste: 2018-01 a 2022-12;
+   - validación: 2023-01 a 2024-12;
+   - **prueba final: 2025-01-01 a 2025-12-31, mirada una sola vez** con `/prueba-final`;
+   - después de eso, el vivo.
+   Los resultados se reportan por año además de en total, para mostrar el efecto de las baterías (2024 contra 2025–2026).
+4. **Estadística:** diferencias pareadas por día del margen (S4 − S3, S4 − S1, S5 − S4) con IC por bootstrap de bloques semanales (B y semilla fijos) y un esquema mensual como robustez; Diebold-Mariano sobre la pérdida diaria (regret), con HAC. Las redacciones de todos los desenlaces se escriben antes, en la ficha.
+5. **Métricas del pronóstico de precios** (secundarias): MAE, rMAE contra el ingenuo, y métricas de orden (Spearman intradía, acierto de la hora mínima y de la máxima).
+6. **Tests del optimizador:**
+   - con precio constante no opera;
+   - con η = 100 % y κ = 0, iguala la solución analítica de un caso chico;
+   - el SoC nunca sale de sus límites;
+   - nunca carga y descarga a la vez;
+   - el margen escala linealmente con la potencia;
+   - HiGHS (Python) y YALPS (navegador) dan el mismo margen en 30 días aleatorios, con diferencia < 0,01 %.
+7. **Auditoría:** ningún número a la web sin `/auditar`, que revisa también el HTML publicado.
+
+## C.6 Hipótesis (una ficha cada una, en `docs/experimentos/`)
+
+- **HC1:** el techo en una barra del norte cae entre 2023 y 2025 por la compresión del spread nocturno.
+- **HC2:** la regla simple captura ≥ 60 % del techo (la forma solar se repite mucho).
+- **HC3:** S3 supera a S1 por ≥ 3 puntos de captura.
+- **HC4:** S4 supera a S3 por ≥ 2 puntos de captura, y mejora más las métricas de orden que el MAE.
+- **HC5:** la correlación de rango intradía explica mejor el margen diario que el MAE.
+- **HC6 (DFL):** S5 reduce el regret ≥ 10 % frente a S4 aunque empeore el MAE. Si no lo logra, se publica como resultado negativo.
+- **HC7:** 48 h con ejecución de 24 h captura más que 24 h con SoC final igual al inicial.
+
+## C.7 Operación en vivo
+
+- **`bess-plan` (07:17 hora de Chile, antes de la compuerta):** trae lo que necesita (no depende de otro workflow), pronostica los precios de D+1 y resuelve. Escribe `predictions/bess/AAAA-MM-DD.json` con el plan horario, los precios pronosticados y los SHA del código y del modelo. **Commit y push** antes de que exista el precio.
+- **`bess-settle` (diario):** liquidación provisoria con el CMg en línea (D+1) y definitiva con el real (≈ D+18). Calcula el margen obtenido y el margen del techo de ese día.
+- La página muestra el registro con el enlace al commit de cada plan.
+
+## C.8 Web (una página dentro del sitio)
+
+Astro + Tailwind + ECharts, con taste-skill: sobria, móvil primero, claro y oscuro, español y primera persona. Pie: "Hecho por Tomás Jarufe · tjarufe@usm.cl".
+
+1. **Titular con un número**, solo después de la auditoría: "Con mi estrategia, una batería de X MW habría ganado $Y entre [fecha] y [fecha], el Z % del máximo posible".
+2. **"Un día en la vida de una batería":**
+   - una sola instancia de ECharts con 3 grillas alineadas por hora (`axisPointer.link`): precio, barras de carga hacia abajo y de descarga hacia arriba, y nivel de la batería;
+   - controles HTML propios: reproducir, selector de fecha, y saltos a día típico, día nublado, mejor y peor día;
+   - respeta `prefers-reduced-motion`.
+3. **Simulador:** potencia, duración, eficiencia, desgaste, barra y período. Arquitectura **híbrida**, medida por el investigador:
+   - una grilla precalculada da la respuesta instantánea: 8 duraciones × 6 eficiencias × 6 desgastes por barra y período, unos 2–11 KB con gzip;
+   - **YALPS** (4 KB) en un Web Worker recalcula el valor exacto y el día en la vida: 365 LP diarios en ~36 ms;
+   - HiGHS-wasm (1,35 MB) solo si hiciera falta un año encadenado.
+
+   Salidas: margen anual, ciclos por año, % del techo y años para recuperar la inversión que escribe el visitante.
+4. **"Cuánto habría ganado":** curva acumulada de techo, mi estrategia y regla simple, con la brecha sombreada. Debajo, "el costo de equivocarse": los días en que falló el pronóstico y cuánto costó.
+5. **Preguntas con respuesta en datos:** ¿2 o 4 horas?; ¿en qué barra rinde más?; ¿cómo cambió el margen año a año con la entrada de baterías?; ¿cuántos días al año conviene no usarla?
+6. **Registro en vivo** con el enlace al commit.
+7. **Supuestos y límites**, sin adornos. El margen es optimista frente a una batería real: tomadora de precios, sin restricciones de red, y precios históricos que ya incluyen las baterías existentes (que el DS 32 cambia).
+
+**Portada del sitio** (informe 07): una sola narrativa, "del pronóstico a la decisión, medido honestamente", con tres tarjetas (fútbol, demanda y baterías). Cada una tiene un número titular, su estado (vivo o cerrado) y enlaces, más un bloque común **"Cómo sé que no me engaño"**: pre-registro, registro sellado, walk-forward, tests de fuga en CI, auditoría independiente y postmortem.
+
+## C.9 C7: preguntar en lenguaje natural (opcional)
+
+- **Patrón OptiGuide:** el LLM solo traduce la pregunta a un esquema validado y llama a la herramienta `simular(params)` (tool use con `strict`). El optimizador corre en el navegador y el LLM explica con marcadores que el navegador rellena con los números reales, así que no puede inventar cifras.
+- **Infraestructura:**
+  - proxy en Cloudflare Workers (plan gratis) con límite de uso;
+  - modelo Claude Haiku (último disponible);
+  - tope de gasto con créditos prepagados.
+
+  Necesita una clave de API de Tomás, que vive solo en el secret del Worker.
+- **Línea base sin LLM:** un traductor por reglas.
+- **Evals publicadas:** 60–100 preguntas, incluidas preguntas fuera de dominio que debe rechazar. Se publican la tasa de acierto del LLM contra las reglas, la latencia (mediana y p95) y el costo por consulta.
+- Se llama "interfaz en lenguaje natural al optimizador", no "agente".
+
+## C.10 Criterios de éxito (se fijan una vez al cerrar C3, en validación)
+
+| Nivel | Criterio |
+|---|---|
+| Bronce | Optimizador con todos los tests; techo reproducido por dos solvers (HiGHS y YALPS); S3 > S1 con IC que excluye el cero en la prueba final |
+| Plata | S4 ≥ 80 % del techo en la prueba final y S4 − S3 ≥ 2 puntos, con IC que excluye el cero |
+| Oro | Plata + S5 con regret ≤ 0,9 × el de S4 (IC que excluye el cero) |
+| Platino | 3 meses de vivo con planes sellados y liquidados, con captura dentro de 5 puntos de la de validación |
+
+**Si no se cumplen:** el valor del arbitraje por barra y año, la regla simple como vara y el costo de equivocarse siguen siendo un resultado publicable y honesto.
+
+## C.11 Fases
+
+| Fase | Entregable | Hecho cuando… |
+|---|---|---|
+| C0 | Investigación (8 informes) + esta sección del PLAN | Plan escrito, revisado y con commit |
+| C1 | Ingesta de CMg (exportaciones web + v4 en línea y real) + reporte de calidad (huecos, mínimo ≥ 0, cambio de hora, horas en cero por barra y año) | `make bess-data` y `make bess-data-report` sin alertas abiertas |
+| C2 | Optimizador (Pyomo + HiGHS) con todos los tests de C.5.6 + techo por barra y año | `make bess-test` en verde; techo por barra y año reproducido con YALPS |
+| C3 | S1, S2, S3, S4 (y S6 si hay datos) en walk-forward con compuerta; fichas HC2–HC4; criterios C.10 congelados | Tabla reproducible `make bess-eval` en validación, auditada |
+| C4 | Análisis: duración, barra, año a año, días sin operar, batería real; DFL (S5, HC6) | Fichas cerradas con revisión estadística |
+| C5 | Página web con simulador, día en la vida y curva acumulada | Playwright: carga, cada gráfico con datos, las barras responden, capturas en 390 y 1440 px, claro y oscuro; auditoría del HTML |
+| C6 | Vivo: `bess-plan` y `bess-settle` | Primer plan sellado antes de la compuerta y liquidado |
+| C7 | Chat estilo OptiGuide con evals | Evals publicadas; costo y latencia medidos |
+
+La prueba final (2025) se mira una sola vez, entre C4 y C5, con el mismo protocolo de dos fases del Proyecto B.
+
+## C.12 Referencias
+
+Informes `docs/investigacion/bess/01`–`08`. DS 125/2017 y DS 32/2025 (almacenamiento); NT de Programación de la Operación (CNE, 2025), arts. 2-41, 2-42, 2-47 y 2-118. Sioshansi et al. (2009), *Estimating the value of electricity storage in PJM*. Elmachtoub y Grigas (2022), *Smart "Predict, then Optimize"*. Lago et al. (2021), epftoolbox. Lipiecki y Weron (2026); Maciejowska et al. (2026). Prat et al. (2025), simultaneidad de carga y descarga en LP. NREL ATB 2024; Ember (2025). Energy-Charts, simulador de baterías (Fraunhofer ISE). YALPS; highs-js.
