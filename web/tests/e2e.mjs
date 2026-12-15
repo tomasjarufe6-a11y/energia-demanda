@@ -45,6 +45,7 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
+    page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
     const res = await page.goto(BASE + p.slug, { waitUntil: 'networkidle' });
     check(`${p.name}: HTTP 200`, res?.status() === 200, String(res?.status()));
     const footer = await page.locator('[data-footer]').innerText();
@@ -77,6 +78,22 @@ try {
     check('baterías: franja DATOS SINTÉTICOS visible', await page.locator('[data-synthetic-band]').isVisible());
     check('baterías: titular con huecos (sin auditoría)', (await page.locator('[data-headline] [data-hole]').count()) >= 2);
     const sections = await page.locator('main > header#titular, main section[id]').evaluateAll((els) => els.map((e) => e.id));
+    const headline = await page.locator('[data-headline]').innerText();
+    check('baterías: titular con el encuadre corregido (I9)', /hubiera podido decidir sola en 2025/.test(headline) && /la norma que lo permite es de 2026/.test(headline)
+      && /valor del arbitraje de energía con información perfecta/.test(headline) && /margen/.test(headline) && !/máximo posible|ganancia|habría ganado/.test(headline), headline.slice(0, 120));
+    check('baterías: hueco para la réplica 2026', (await page.locator('[data-replica] [data-hole]').count()) === 1);
+    const body = await page.locator('main').innerText();
+    check('baterías: nunca "le gana a una batería real" ni "máximo posible"', !/le gana a una batería real|máximo posible/i.test(body));
+    const assume = await page.locator('[data-assumptions]').innerText();
+    const need = ['Tomadora de precios', 'Sin restricciones de red', 'Solo arbitraje de energía', 'subestima el ingreso total', 'sobrestima la ganancia',
+      'Precios que ya incluyen baterías', 'El DS 32 cambia la valorización', 'las despacha el Coordinador'];
+    const missing = need.filter((n) => !assume.toLowerCase().includes(n.toLowerCase()));
+    check('baterías: supuestos y límites con los 7 de I9', missing.length === 0, missing.join(', '));
+    check('baterías: frase fija de la batería real', (await page.locator('#supuestos').textContent()).includes('la despacha el Coordinador; no decide su despacho'));
+    const existing = await page.locator('[data-existing]').innerText();
+    check('baterías: "lo que existe hoy" no comparable y Chile sin % publicado', /No son comparables entre sí/.test(existing) && /no encontré ningún % del techo publicado \(búsqueda del 2026-12-15\)/.test(existing), existing.slice(-90));
+    const gloss = await page.locator('[data-glossary] dt').count();
+    check('baterías: glosario con 5 términos (Term)', gloss === 5 && (await page.locator('[data-glossary] .term-btn').count()) === 5, String(gloss));
     check('baterías: 7 secciones en orden', JSON.stringify(sections) === JSON.stringify(['titular', 'dia', 'simulador', 'acumulado', 'preguntas', 'registro', 'supuestos']), sections.join(','));
 
     await page.waitForSelector('[data-day][data-ready="true"]', { timeout: 15000 });
@@ -115,6 +132,13 @@ try {
     const m1 = await page.locator('[data-res="margin-mw"]').innerText();
     check('baterías: el simulador responde al mover la barra', m0 !== m1, `${m0} → ${mApprox} → ${m1}`);
     check('baterías: valor exacto con YALPS en el Worker', /programas lineales/.test(modeText), modeText);
+    const pmax = await page.locator('[data-sim] input[name="power"]').getAttribute('max');
+    check('baterías: potencia de 1 a 9 MW con aviso fijo', pmax === '9' && /sobre 9 MW no hay autodespacho y la batería empezaría a mover el precio/i.test(await page.locator('[data-power-note]').innerText()), `max=${pmax}`);
+    const pb = await page.locator('[data-payback]').innerText();
+    check('baterías: recuperación solo "si se repitiera", con el año más reciente, spread y potencia', /se repitiera durante toda la vida útil/.test(pb) && /más reciente/.test(pb)
+      && /spread se comprime año a año/.test(pb) && /pago por potencia/.test(pb), pb.replace(/\s+/g, ' ').slice(0, 160));
+    const cfgTxt = await page.locator('[data-res="config"]').innerText();
+    check('baterías: configuración marcada (confirmatoria o descriptiva)', /Descriptivo|confirmatoria/.test(cfgTxt) && /Crucero 220/.test(await page.locator('[data-confirm-note]').innerText()), cfgTxt);
     const url = page.url();
     check('baterías: estado del simulador en la URL', url.includes('s_duration=2'), url);
     await page.close();

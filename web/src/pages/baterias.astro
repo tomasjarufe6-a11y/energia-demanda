@@ -4,8 +4,10 @@ import Hole from '../components/Hole.astro';
 import Section from '../components/Section.astro';
 import Seal from '../components/Seal.astro';
 import Term from '../components/Term.astro';
+import { CONFIRMATORY, MAX_SELF_DISPATCH_MW, isConfirmatoryBus } from '../lib/bess-confirm';
 import { loadBess } from '../lib/bess-data';
-import { dayLabel, hourLabel, longDate, pct, unit, usd, usdCompact } from '../lib/format';
+import { ci, dayLabel, hourLabel, longDate, pct, unit, usd } from '../lib/format';
+import { term } from '../lib/glossary';
 
 const { index, cumulative, questions, registry, synthetic } = loadBess();
 const idx = index.data;
@@ -13,6 +15,7 @@ const defaults = idx?.defaults ?? { power_mw: 9, duration_h: 4, rte: 0.85, wear_
 
 // Titular: solo con un resultado auditado y no sintético. Si no, huecos explícitos.
 const h = idx?.headline && idx.meta.audited && !idx.meta.synthetic ? idx.headline : null;
+const headYear = h ? h.start.slice(0, 4) : String(CONFIRMATORY.year);
 
 const simCfg = idx ? { buses: idx.buses, periods: idx.periods, default_bus: idx.default_bus, default_period: idx.default_period, defaults } : null;
 
@@ -45,57 +48,86 @@ const jumpButtons = [
   { k: 'worst', label: 'Peor día' },
 ];
 
+// Supuestos y límites (PLAN C.3 y C.8.7; REVISION I9). `dir` dice hacia dónde mueve el margen frente al de una batería real.
 const assumptions = [
-  { t: 'Batería chica y tomadora de precios', v: `${unit(defaults.power_mw, 'MW')} / ${unit(defaults.power_mw * defaults.duration_h, 'MWh')}`,
-    d: 'Supongo que lo que hace mi batería no mueve el precio. Una flota grande sí lo mueve: el simulador de Fraunhofer ISE estima que 20 GW de baterías en Alemania bajarían el spread diario promedio de 130 a 53 €/MWh. Por eso este margen es optimista para una flota, no para una batería sola de 9 MW.',
-    src: 'Fraunhofer ISE, Energy-Charts (1 oct 2026); DS 32/2025, art. 103 (autodespacho hasta 9 MW).' },
-  { t: 'Solo arbitraje de energía', v: 'sin potencia ni servicios complementarios',
-    d: 'No sumo pagos por potencia de suficiencia, servicios complementarios ni contratos. El ingreso real de una batería puede ser mayor; el de este estudio es solo comprar barato y vender caro.', src: 'PLAN.md, C.3.' },
-  { t: 'Una barra, sin red', v: 'precio de la barra elegida',
-    d: 'La energía se valoriza al costo marginal de una sola barra, sin restricciones de transmisión ni desacoples entre barras.', src: 'PLAN.md, C.3.' },
-  { t: 'El techo conoce el futuro', v: 'información perfecta',
-    d: 'El techo resuelve el mismo problema conociendo los precios reales del día. Nadie puede alcanzarlo: es la vara para medir cuánto se pierde por decidir con un pronóstico.', src: 'PLAN.md, C.4.' },
-  { t: 'Pérdidas y desgaste', v: `${pct(defaults.rte)} ida y vuelta · ${unit(defaults.wear_usd_mwh, 'US$/MWh')}`,
+  { t: 'Tomadora de precios', v: `hasta ${unit(MAX_SELF_DISPATCH_MW, 'MW')}`, dir: 'lo sobrestima',
+    d: 'Supongo que lo que hace mi batería no mueve el precio. Es razonable para una batería sola de hasta 9 MW, que además es el tamaño máximo con autodespacho (DS 32/2025, art. 103). Una flota grande sí lo mueve: el simulador de Fraunhofer ISE estima que 20 GW de baterías en Alemania bajarían el spread diario promedio de 130 a 53 €/MWh.',
+    src: 'DS 32/2025, art. 103; Fraunhofer ISE, Energy-Charts (1 oct 2026).' },
+  { t: 'Sin restricciones de red', v: 'una sola barra', dir: 'lo sobrestima',
+    d: 'La energía se valoriza al costo marginal de una sola barra, sin congestiones de transmisión, desacoples entre barras ni límites de inyección.', src: 'PLAN.md, C.3.' },
+  { t: 'Solo arbitraje de energía', v: 'sin potencia ni servicios complementarios', dir: 'subestima el ingreso total',
+    d: 'No sumo el pago por potencia de suficiencia, los servicios complementarios ni contratos. El ingreso total de una batería puede ser mayor; el de este estudio es solo comprar barato y vender caro.', src: 'PLAN.md, C.3.' },
+  { t: 'Margen bruto', v: 'antes de capex, O&M, auxiliares y cargos', dir: 'sobrestima la ganancia',
+    d: 'El margen es ventas menos compras menos desgaste. No resta la inversión, la operación y mantenimiento, los consumos auxiliares (climatización, electrónica) ni los cargos del sistema. Por eso digo "margen" y no "ganancia".', src: 'PLAN.md, C.3; docs/investigacion/bess/REVISION.md, I9.' },
+  { t: 'Precios que ya incluyen baterías', v: 'precios históricos', dir: 'no es un pronóstico',
+    d: 'Los precios que uso ya ocurrieron y ya traen el efecto de las baterías que existían ese año. Una batería nueva entraría a un mercado con más baterías y un spread más chico. No predigo cuánto ganará una batería nueva.', src: 'PLAN.md, C.8.' },
+  { t: 'El DS 32 cambia la valorización', v: 'norma de 2026', dir: 'cambia las reglas',
+    d: 'El autodespacho de hasta 9 MW y la valorización al costo marginal de la barra vienen del DS 32/2025, publicado en 2026 y con 24 meses de implementación. En 2025 regía el DS 125/2017. Por eso el titular dice "si hubiera podido decidir sola": ninguna batería pudo operar así en 2025.', src: 'DS 32/2025; DS 125/2017; REVISION.md, I9.' },
+  { t: 'Las baterías grandes las despacha el Coordinador', v: 'despacho centralizado', dir: 'otro problema',
+    d: 'En el SEN el Coordinador decide cuándo cargan y descargan las baterías grandes. De cualquier batería real grande digo lo mismo: la despacha el Coordinador; no decide su despacho. Por eso este estudio no compara mi estrategia con ninguna de ellas: mide el valor del arbitraje y la calidad de la decisión para una batería chica en autodespacho.',
+    src: 'DS 125/2017; DS 32/2025; PLAN.md, C.0.' },
+  { t: 'El techo conoce el futuro', v: 'información perfecta', dir: 'es la vara',
+    d: 'El techo resuelve el mismo problema conociendo los precios reales. Es el máximo del arbitraje de energía con información perfecta, en este modelo, no el máximo que podría obtener una batería. Nadie lo alcanza: sirve para medir cuánto se pierde por decidir con un pronóstico.', src: 'PLAN.md, C.4.' },
+  { t: 'Pérdidas y desgaste', v: `${pct(defaults.rte)} ida y vuelta · ${unit(defaults.wear_usd_mwh, 'US$/MWh')}`, dir: 'simplificación',
     d: 'La eficiencia se reparte por igual entre cargar y descargar. El desgaste es lineal: un costo fijo por MWh descargado, sin modelo de degradación de celdas.', src: 'docs/investigacion/bess/03 (parámetros).' },
-  { t: 'Cada día empieza vacía', v: 'final libre',
+  { t: 'Cada día empieza vacía', v: 'final libre', dir: 'simplificación',
     d: 'En el simulador cada día empieza con la batería vacía y no se exige un nivel final. Es la misma convención de la grilla precalculada y del cálculo exacto en tu navegador.', src: 'docs/investigacion/bess/04 (convención del SoC).' },
-  { t: 'Qué pasaría si, no pronóstico', v: 'precios históricos',
-    d: 'Los resultados usan precios que ya ocurrieron, que incluyen el efecto de las baterías que existían. No predicen cuánto ganará una batería nueva.', src: 'PLAN.md, C.8.' },
-  { t: 'Inversión', v: `${unit(defaults.capex_usd_kwh, 'US$/kWh')} · O&M ${pct(defaults.om_frac_year)} al año · ${defaults.life_years} años`,
-    d: 'Valores por defecto del simulador; tú puedes escribir otra inversión. Los años de recuperación no descuentan el dinero en el tiempo.', src: 'CNE (capex en Chile), citado en PLAN.md, C.3.' },
+  { t: 'Inversión', v: `${unit(defaults.capex_usd_kwh, 'US$/kWh')} · O&M ${pct(defaults.om_frac_year)} al año · ${defaults.life_years} años`, dir: 'simplificación',
+    d: 'Valores por defecto del simulador; tú puedes escribir otra inversión. Los años de recuperación repiten un mismo año de precios durante toda la vida útil, no descuentan el dinero en el tiempo y no incluyen el pago por potencia.', src: 'CNE (capex en Chile), citado en PLAN.md, C.3.' },
 ];
+
+// "Lo que existe hoy" (PLAN C.1). Cifras publicadas por terceros, no comparables entre sí.
+const references = [
+  { r: 'Sioshansi et al. 2009 (PJM, EE. UU.)', what: 'Optimizar con los precios de las dos semanas anteriores; dispositivo de 12 h', v: '≥ 85 %' },
+  { r: 'Italia, 2025', what: 'Pronóstico simple contra sofisticado; sin pérdidas ni desgaste', v: '90,5 % / 98 %' },
+  { r: 'NEM, Australia del Sur', what: 'LightGBM en un mercado con picos raros', v: '~47 %' },
+  { r: 'ERCOT, 2025 (Modo Energy)', what: 'Flota real; incluye servicios complementarios; no verificado', v: '38–85 % según el mes' },
+  { r: 'Chile (SEN)', what: 'DNV publica precios de captura semanales; Vinken (PUC) muestra la canibalización del spread nocturno', v: 'sin % del techo publicado' },
+];
+
+const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
 ---
 <Base title="Baterías: cuánto vale decidir bien" current="baterias" synthetic={synthetic} clientData
-  description="Un optimizador lineal decide cuándo cargar y descargar una batería con los costos marginales del SEN. Cuánto se gana, cuánto se captura del máximo posible y cuánto cuesta equivocarse.">
+  description="Un optimizador lineal decide cuándo cargar y descargar una batería de 9 MW con los costos marginales del SEN. Qué parte del valor del arbitraje con información perfecta captura y cuánto cuesta equivocarse.">
 
   <!-- 1. Titular con un número -->
   <header class="wrap pb-10 pt-12 md:pb-14 md:pt-20" data-enter id="titular">
     <p class="eyebrow mb-4">Baterías · optimización con costos marginales del SEN</p>
     <h1 class="max-w-[22ch] text-[2.25rem] leading-[1.05] md:text-[3.5rem]">Cuánta plata hay en mover energía de una hora a otra.</h1>
-    <div class="mt-8 max-w-[60ch] border-l-2 border-accent pl-5" data-headline>
-      {h ? (
-        <p class="text-[1.25rem] leading-snug md:text-[1.5rem]">
-          Con mi estrategia, una batería de <span class="num">{unit(h.battery.power_mw, 'MW')}</span> habría ganado{' '}
-          <span class="num font-medium">{usdCompact(h.margin_usd_total)}</span> entre el {longDate(h.start)} y el {longDate(h.end)},
-          el <span class="num font-medium text-accent">{pct(h.capture_rate)}</span> del máximo posible.
+    <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:items-start">
+      <div class="max-w-[62ch] border-l-2 border-accent pl-5" data-headline>
+        {h ? (
+          <p class="text-[1.25rem] leading-snug md:text-[1.5rem]">
+            Si una batería de <span class="num">{unit(h.battery.power_mw, 'MW')}</span> hubiera podido decidir sola en {headYear}{' '}
+            (la norma que lo permite es de 2026), mi estrategia habría capturado el{' '}
+            <span class="num font-medium text-accent">{pct(h.capture_rate)}</span> del valor del arbitraje de energía con información perfecta:
+            un margen de <span class="num font-medium">{usd(h.margin_usd_mw_year)}</span> por MW.
+          </p>
+        ) : (
+          <p class="text-[1.25rem] leading-relaxed md:text-[1.5rem]">
+            Si una batería de <span class="num">{unit(defaults.power_mw, 'MW')}</span> hubiera podido decidir sola en {headYear}{' '}
+            (la norma que lo permite es de 2026), mi estrategia habría capturado el <Hole label="— %" /> del valor del arbitraje de energía
+            con información perfecta: un margen de <Hole label="US$ —" /> por MW.
+          </p>
+        )}
+        <p class="mt-3 text-sm text-muted">
+          {h ? `${h.capture_ci ? `IC 95 %: ${ci(h.capture_ci[0] * 100, h.capture_ci[1] * 100, 1, false)} %. ` : ''}La regla simple captura ${pct(h.rule_capture_rate)}. Resultado ${h.status === 'final' ? 'definitivo' : 'provisorio'}. `
+            : 'Pendiente de auditoría: completo esta frase cuando el resultado de la prueba final pase la revisión. '}
+          Es un margen bruto, antes de inversión, operación, consumos auxiliares y cargos.
         </p>
-      ) : (
-        <p class="text-[1.25rem] leading-relaxed md:text-[1.5rem]">
-          Con mi estrategia, una batería de <span class="num">{unit(defaults.power_mw, 'MW')}</span> habría ganado <Hole label="US$ —" /> entre{' '}
-          <Hole label="fecha" /> y <Hole label="fecha" />, el <Hole label="— %" /> del máximo posible.
-        </p>
-      )}
-      <p class="mt-3 text-sm text-muted">
-        {h ? `La regla simple captura ${pct(h.rule_capture_rate)}. Resultado ${h.status === 'final' ? 'definitivo' : 'provisorio'}.`
-          : 'Pendiente de auditoría: completo esta frase cuando el resultado de la prueba final pase la revisión.'}
-      </p>
+      </div>
+      <aside class="rounded-sm border border-line p-4" data-replica aria-label="Réplica 2026">
+        <p class="eyebrow">Réplica 2026</p>
+        <p class="mt-3"><Hole label="— % pendiente" /></p>
+        <p class="mt-3 text-sm leading-snug text-muted">El mismo cálculo con los precios de 2026, un mercado con muchas más baterías y un spread más chico.</p>
+      </aside>
     </div>
     <div class="prose-site mt-8 max-w-[62ch] text-[1.0625rem] leading-relaxed text-muted">
       <p>
         Una batería conectada al Sistema Eléctrico Nacional compra energía cuando el <Term id="cmg" label="costo marginal" /> está bajo,
         casi siempre al mediodía solar, y la vende en la noche. Cada mañana, antes de la <Term id="compuerta" label="compuerta" /> de las 08:00,
-        un programa lineal decide hora a hora cuándo cargar y descargar con precios pronosticados. Después mido cuánto ganó contra el{' '}
-        <Term id="techo" label="techo" />, que conoce los precios de antemano.
+        un programa lineal decide hora a hora cuándo cargar y descargar con precios pronosticados. Después mido qué parte del{' '}
+        <Term id="techo" label="techo" />, que conoce los precios de antemano, logró capturar.
       </p>
     </div>
   </header>
@@ -154,7 +186,8 @@ const assumptions = [
           <legend class="sr-only">Parámetros de la batería</legend>
           <label class="block">
             <span class="field-label flex justify-between"><span>Potencia</span><output class="num text-ink" data-out="power"></output></span>
-            <input class="range" type="range" name="power" min="1" max="200" step="1" />
+            <input class="range" type="range" name="power" min="1" max={MAX_SELF_DISPATCH_MW} step="1" />
+            <span class="mt-1 block text-xs text-muted" data-power-note>Sobre 9 MW no hay autodespacho y la batería empezaría a mover el precio. Por eso el simulador llega hasta 9 MW y también muestra el resultado por MW.</span>
           </label>
           <label class="block">
             <span class="field-label flex justify-between"><span>Duración</span><output class="num text-ink" data-out="duration"></output></span>
@@ -171,7 +204,7 @@ const assumptions = [
           <div class="grid grid-cols-2 gap-3">
             <label class="block">
               <span class="field-label">Barra</span>
-              <select class="select" name="bus">{simCfg.buses.map((b) => <option value={b.id}>{b.name}</option>)}</select>
+              <select class="select" name="bus">{simCfg.buses.map((b) => <option value={b.id}>{isConfirmatoryBus(b) ? `${b.name} · confirmatoria` : b.name}</option>)}</select>
             </label>
             <label class="block">
               <span class="field-label">Período</span>
@@ -182,14 +215,20 @@ const assumptions = [
             <span class="field-label">Inversión (US$/kWh instalado)</span>
             <input class="input num" type="number" name="capex" min="1" max="2000" step="1" inputmode="numeric" />
           </label>
+          <p class="text-xs leading-relaxed text-muted" data-confirm-note>
+            La configuración confirmatoria es la única que decide los criterios de éxito: barra {CONFIRMATORY.busName},{' '}
+            {unit(CONFIRMATORY.power_mw, 'MW')} / {unit(CONFIRMATORY.power_mw * CONFIRMATORY.duration_h, 'MWh')}, {pct(CONFIRMATORY.rte)} de eficiencia,{' '}
+            {unit(CONFIRMATORY.wear_usd_mwh, 'US$/MWh')} de desgaste y la prueba de {CONFIRMATORY.year}. Las demás barras y combinaciones son descriptivas.
+          </p>
           <button type="button" class="btn-quiet" data-reset>Volver al caso base</button>
         </fieldset>
 
         <div class="flex flex-col rounded-sm border border-line bg-raised p-5 md:p-6" aria-live="polite">
+          <p class="num mb-4 self-start rounded-sm border border-dashed border-line-strong px-2 py-1 text-xs" data-res="config">—</p>
           <p class="text-[1.125rem] leading-relaxed md:text-[1.25rem]">
-            Con <output class="num" data-out="energy"></output>, mi estrategia ganaría{' '}
+            Con <output class="num" data-out="energy"></output>, el margen de mi estrategia sería{' '}
             <strong class="num font-medium" data-res="margin">—</strong> al año, el{' '}
-            <strong class="num font-medium text-accent" data-res="capture">—</strong> de lo que habría ganado alguien que conociera los precios de antemano.
+            <strong class="num font-medium text-accent" data-res="capture">—</strong> del <Term id="techo" label="techo" />: el margen de alguien que conociera los precios de antemano.
           </p>
           <div class="mt-5" aria-hidden="true">
             <div class="relative h-3 rounded-[2px] bg-surface">
@@ -201,8 +240,18 @@ const assumptions = [
             <div><dt class="text-sm text-muted">Margen por MW al año</dt><dd class="num mt-1 text-xl" data-res="margin-mw">—</dd></div>
             <div><dt class="text-sm text-muted">Techo por MW al año</dt><dd class="num mt-1 text-xl" data-res="ceiling-mw">—</dd></div>
             <div><dt class="text-sm text-muted">Ciclos al año</dt><dd class="num mt-1 text-xl" data-res="cycles">—</dd></div>
-            <div><dt class="text-sm text-muted">Años para recuperar <span class="num" data-res="capex-total"></span></dt><dd class="num mt-1 text-xl" data-res="payback">—</dd></div>
           </dl>
+          <div class="mt-6 border-t border-line pt-5" data-payback>
+            <p class="text-sm text-muted">Años para recuperar <span class="num" data-res="capex-total"></span>, solo como ejercicio:</p>
+            <dl class="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+              <div><dt class="text-sm" data-res="payback-label">—</dt><dd class="num mt-1 text-xl" data-res="payback">—</dd></div>
+              <div><dt class="text-sm" data-res="payback-latest-label">—</dt><dd class="num mt-1 text-xl" data-res="payback-latest">—</dd></div>
+            </dl>
+            <p class="mt-3 text-xs leading-relaxed text-muted">
+              Ningún año se repite: el spread se comprime año a año a medida que entran baterías, así que repetir un año viejo es optimista.
+              Tampoco incluye el pago por potencia ni descuenta el dinero en el tiempo.
+            </p>
+          </div>
           <p class="mt-auto pt-6 text-xs text-muted" data-res="mode">Cargando la grilla…</p>
         </div>
       </form>
@@ -211,8 +260,8 @@ const assumptions = [
     )}
   </Section>
 
-  <!-- 4. Cuánto habría ganado -->
-  <Section title="Cuánto habría ganado" id="acumulado" note="Margen acumulado por MW instalado. El sombreado es lo que pierdo por no conocer el futuro.">
+  <!-- 4. Cuánto margen habría capturado -->
+  <Section title="Cuánto margen habría capturado" id="acumulado" note="Margen acumulado por MW instalado. El sombreado es lo que pierdo por no conocer el futuro.">
     {cum ? (
       <>
         <figure class="rounded-sm border border-line bg-raised p-3 md:p-5">
@@ -245,7 +294,8 @@ const assumptions = [
             <h3 class="text-lg">El costo de equivocarse</h3>
             <p class="mt-2 text-muted">
               {showCumNumbers ? 'Los días en que el pronóstico falló y cuánto me costó contra el techo, por MW.'
-                : 'Los días en que el pronóstico falló más. El costo en dinero se publica después de la auditoría.'}
+                : 'Los días en que el pronóstico falló más. El costo en dinero se publica después de la auditoría.'}{' '}
+              Sumado en el período, ese costo es el <Term id="regret" label="regret" />.
             </p>
             <p class="mt-3 text-sm text-muted">Toca un día para verlo arriba, hora a hora.</p>
           </div>
@@ -345,15 +395,15 @@ const assumptions = [
   </Section>
 
   <!-- 7. Supuestos y límites -->
-  <Section title="Supuestos y límites" id="supuestos" note="El margen de aquí es optimista frente al de una batería real. Estas son las razones.">
-    <div class="divide-y divide-line border-y border-line">
+  <Section title="Supuestos y límites" id="supuestos" note="Unos supuestos inflan el margen frente al de una batería real y otros lo achican. Estos son todos.">
+    <div class="divide-y divide-line border-y border-line" data-assumptions>
       {assumptions.map((a) => (
         <details class="assume group">
           <summary class="flex min-h-14 cursor-pointer flex-col justify-center gap-1 py-3 md:flex-row md:items-center md:justify-between md:gap-6">
             <span class="flex items-center gap-3 text-[1.0625rem]">
               <span class="inline-block text-muted transition-transform group-open:rotate-90" aria-hidden="true">›</span>{a.t}
             </span>
-            <span class="num pl-6 text-sm text-muted md:pl-0">{a.v}</span>
+            <span class="num pl-6 text-sm text-muted md:pl-0 md:text-right">{a.v} · <span class="text-ink">{a.dir}</span></span>
           </summary>
           <div class="max-w-[68ch] pb-5 pl-6">
             <p class="leading-relaxed">{a.d}</p>
@@ -361,6 +411,36 @@ const assumptions = [
           </div>
         </details>
       ))}
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div class="min-w-0" data-existing>
+        <h3 class="text-lg">Lo que existe hoy</h3>
+        <p class="mt-2 max-w-[62ch] text-muted">
+          Cifras publicadas de % del techo capturado en otros mercados. <strong class="font-medium text-ink">No son comparables entre sí</strong>{' '}
+          ni con la mía: cambian el mercado, la duración, las pérdidas y lo que se cuenta como ingreso. No las uso como vara numérica.
+        </p>
+        <div class="mt-4 overflow-x-auto rounded-sm border border-line">
+          <table class="data-table">
+            <thead><tr><th>Referencia</th><th>Qué mide</th><th class="r">% del techo</th></tr></thead>
+            <tbody>
+              {references.map((r) => <tr><td class="min-w-40">{r.r}</td><td class="min-w-56 text-muted">{r.what}</td><td class="r num whitespace-nowrap">{r.v}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-sm text-muted">Para Chile, no encontré ningún % del techo publicado (búsqueda del 2026-12-15).</p>
+      </div>
+      <div class="min-w-0" data-glossary>
+        <h3 class="text-lg">Glosario</h3>
+        <dl class="mt-3 divide-y divide-line border-y border-line">
+          {glossaryIds.map((id) => (
+            <div class="py-3">
+              <dt class="font-medium"><Term id={id} /></dt>
+              <dd class="mt-1 text-sm leading-relaxed text-muted">{term(id).short}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   </Section>
 

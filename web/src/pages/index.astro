@@ -11,8 +11,8 @@ interface Card {
   state: string; stateTone: 'build' | 'essay'; link: { label: string; url: string; external?: boolean };
 }
 const cards: Card[] = [
-  { id: 'baterias', name: 'Baterías', question: '¿Cuánta plata hay en el arbitraje de una batería en Chile, y cuánta se captura decidiendo el día anterior?',
-    metric: '% del techo que captura mi estrategia', value: null, state: 'En construcción', stateTone: 'build',
+  { id: 'baterias', name: 'Baterías', question: '¿Cuánto vale el arbitraje de energía de una batería de 9 MW en Chile, y qué parte se captura decidiendo el día anterior?',
+    metric: '% del valor del arbitraje con información perfecta que captura mi estrategia (2025, si hubiera podido decidir sola)', value: null, state: 'En construcción', stateTone: 'build',
     link: { label: 'Ver baterías', url: href('baterias') } },
   { id: 'demanda', name: 'Demanda', question: '¿Puedo pronosticar la demanda eléctrica del SEN mejor que el pronóstico oficial?',
     metric: 'Mi error medio contra el del Coordinador', value: null, state: 'En construcción', stateTone: 'build',
