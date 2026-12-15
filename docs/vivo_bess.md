@@ -183,3 +183,7 @@ No están ejecutados. Requieren la cuenta `tomasjarufe6-a11y` (`gh auth switch` 
 
 7. Ajustar `split.LIVE_START` al día del primer sello real. Hoy es 2026-12-16, y
    `bess-settle` solo liquida días desde esa fecha.
+
+## Encendido
+
+Los dos workflows corren solo si la variable de repositorio `BESS_LIVE_ENABLED` vale `true` (`gh variable set BESS_LIVE_ENABLED --body true -R tomasjarufe6-a11y/energia-demanda`), después de configurar la llave del repo privado.

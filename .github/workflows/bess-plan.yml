@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   plan:
+    # Apagado hasta que Tomás cree la llave del repo privado y defina la variable (docs/vivo_bess.md)
+    if: ${{ vars.BESS_LIVE_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
