@@ -29,7 +29,7 @@ TEST_START = date(2025, 1, 1)
 TEST_END = date(2025, 12, 31)
 REPLICA_START = date(2026, 1, 1)
 REPLICA_END = date(2026, 11, 30)
-LIVE_START = date(2026, 12, 16)  # no antes del primer sello; se ajusta al primer sello real
+LIVE_START = date(2026, 12, 17)  # primer día que se puede sellar a tiempo (cron del 2026-12-16)
 
 FINAL_TEST_PHRASE = "MIRO LA PRUEBA FINAL DE BATERIAS UNA SOLA VEZ"
 
