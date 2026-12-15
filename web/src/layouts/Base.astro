@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/host-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import SyntheticBand from '../components/SyntheticBand.astro';
+import { AUTHOR, EMAIL, href, NAV } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  /** Archivos sintéticos que lee la página (al construir). Si hay, se muestra la franja. */
+  synthetic?: string[];
+  /** La página carga JSON en el navegador: la franja queda lista y se muestra si alguno es sintético. */
+  clientData?: boolean;
+}
+const { title, description, current = '', synthetic = [], clientData = false } = Astro.props;
+const fullTitle = current === '' ? title : `${title} · ${AUTHOR}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={AUTHOR} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e100f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    {synthetic.length > 0 && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-bg text-ink antialiased">
+    <a href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-bg">
+      Saltar al contenido
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-bg/92 backdrop-blur supports-[backdrop-filter]:bg-bg/80">
+      <div class="wrap flex h-16 items-center justify-between gap-4">
+        <a href={href()} class="group flex min-h-11 items-center gap-3" aria-label={`${AUTHOR}, portada`}>
+          <svg width="30" height="14" viewBox="0 0 30 14" aria-hidden="true" class="shrink-0">
+            <rect x="0.75" y="0.75" width="25" height="12.5" rx="1.5" fill="none" stroke="var(--ink)" stroke-width="1.5" />
+            <rect x="27" y="4.5" width="2.5" height="5" rx="0.5" fill="var(--ink)" />
+            <rect x="3" y="3" width="11" height="8" rx="0.5" fill="var(--accent)" class="origin-left transition-transform duration-300 group-hover:scale-x-[1.8]" />
+          </svg>
+          <span class="text-[0.95rem] font-medium tracking-tight">{AUTHOR}</span>
+        </a>
+
+        <nav aria-label="Proyectos" class="hidden md:block">
+          <ul class="flex items-center gap-1 text-sm">
+            {NAV.map((p) => (
+              <li>
+                <a href={href(p.slug)} aria-current={current === p.slug ? 'page' : undefined}
+                  class:list={[
+                    'inline-flex min-h-11 items-center rounded-sm px-3 transition-colors',
+                    current === p.slug ? 'text-ink font-medium underline decoration-accent decoration-2 underline-offset-[0.45em]' : 'text-muted hover:text-ink',
+                  ]}>{p.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <button type="button" data-theme-toggle
+          class="inline-flex size-11 items-center justify-center rounded-sm text-muted transition-colors hover:bg-surface hover:text-ink active:scale-95"
+          aria-label="Cambiar a modo oscuro">
+          <svg class="theme-icon-sun hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+      <nav aria-label="Proyectos (móvil)" class="border-t border-line md:hidden">
+        <ul class="wrap grid grid-cols-3 text-sm">
+          {NAV.map((p) => (
+            <li>
+              <a href={href(p.slug)} aria-current={current === p.slug ? 'page' : undefined}
+                class:list={['flex min-h-11 items-center justify-center transition-colors',
+                  current === p.slug ? 'font-medium text-ink underline decoration-accent decoration-2 underline-offset-[0.45em]' : 'text-muted hover:text-ink']}>{p.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    {(synthetic.length > 0 || clientData) && (
+      <div hidden={synthetic.length === 0} data-synthetic-wrap>
+        <SyntheticBand files={synthetic} />
+      </div>
+    )}
+
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-line">
+      <div class="wrap grid gap-6 py-10 text-sm md:grid-cols-[1fr_auto] md:items-end">
+        <div class="space-y-2">
+          <p class="font-medium" data-footer>Hecho por {AUTHOR} · <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          <p class="max-w-[62ch] text-muted">
+            Sitio estático: cada página se reconstruye desde los JSON que escriben los workflows. Ninguna cifra se publica sin auditoría.
+          </p>
+        </div>
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 text-muted">
+          {NAV.map((p) => <li><a class="link inline-flex min-h-11 items-center" href={href(p.slug)}>{p.label}</a></li>)}
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      import { initChrome } from '../scripts/chrome';
+      initChrome();
+    </script>
+  </body>
+</html>

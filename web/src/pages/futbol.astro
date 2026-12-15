@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { FUTBOL_URL } from '../lib/site';
+
+const learned = [
+  { t: 'Fijar la vara antes', d: 'Escribí qué contaba como éxito antes de abrir los datos de prueba, y lo respeté aunque el resultado no me gustara.' },
+  { t: 'Sellar antes de saber', d: 'Cada predicción quedó en un commit antes del partido. Es la base del registro en vivo de los proyectos de energía.' },
+  { t: 'Comparar con el mejor rival', d: 'El cierre del mercado es la vara más difícil que existe. En energía, la vara es el pronóstico oficial y el techo de información perfecta.' },
+];
+---
+<Base title="Fútbol: un ensayo para aprender" current="futbol" description="El proyecto de fútbol fue un ensayo para aprender a medir un modelo con reglas fijadas antes. Tiene su propio sitio.">
+  <PageHeader eyebrow="Fútbol · ensayo" title="Un ensayo para aprender.">
+    <p>
+      Antes de la energía hice un modelo para predecir partidos de fútbol y lo medí contra el mercado de apuestas. No era el objetivo
+      ganar plata: era aprender a evaluar un modelo sin engañarme. Las reglas que uso en baterías y demanda salieron de ahí.
+    </p>
+    <p>Los resultados, con sus intervalos y lo que no funcionó, están en su propio sitio.</p>
+  </PageHeader>
+
+  <section class="wrap">
+    <a href={FUTBOL_URL} class="lift group flex flex-col gap-4 rounded-sm border border-line-strong bg-raised p-5 hover:border-ink md:flex-row md:items-center md:justify-between md:p-6" data-futbol-link>
+      <span>
+        <span class="flex items-center gap-2 text-lg font-medium"><span class="inline-block size-2.5 rounded-full bg-futbol" aria-hidden="true"></span>Predicción de fútbol</span>
+        <span class="num mt-1 block break-all text-sm text-muted">{FUTBOL_URL.replace(/^https:\/\//, '')}</span>
+      </span>
+      <span class="inline-flex items-center gap-2 text-sm font-medium">Abrir el sitio del ensayo <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">↗</span></span>
+    </a>
+  </section>
+
+  <Section title="Qué me llevé a la energía" id="aprendizajes">
+    <ol class="grid gap-x-10 gap-y-8 md:grid-cols-3">
+      {learned.map((r, i) => (
+        <li class="border-t border-line pt-4">
+          <p class="num text-xs text-muted">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="mt-2 text-lg leading-snug">{r.t}</h3>
+          <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{r.d}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+</Base>

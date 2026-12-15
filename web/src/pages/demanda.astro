@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Planned from '../components/Planned.astro';
+import Section from '../components/Section.astro';
+import Hole from '../components/Hole.astro';
+import Term from '../components/Term.astro';
+import { href } from '../lib/site';
+---
+<Base title="Demanda eléctrica del SEN" current="demanda" description="Pronóstico de la demanda eléctrica de Chile hora a hora, comparado con el pronóstico oficial del Coordinador. En construcción.">
+  <PageHeader eyebrow="Demanda · en construcción" title="Pronóstico de la demanda eléctrica de Chile, contra el oficial.">
+    <p>
+      Cada día pronosticaré la demanda del Sistema Eléctrico Nacional hora a hora, con bandas de incertidumbre, y la compararé con el
+      pronóstico del Coordinador. El pronóstico se sella a la <Term id="compuerta" label="compuerta" /> del día anterior, antes de que exista el dato real.
+    </p>
+    <p>Todavía no hay resultados: el modelo está en validación y nada se publica antes de la auditoría.</p>
+  </PageHeader>
+
+  <section class="wrap" aria-label="Estado">
+    <div class="grid gap-6 rounded-sm border border-line-strong bg-raised p-5 md:grid-cols-[1fr_auto] md:items-center md:p-6">
+      <div>
+        <p class="text-sm text-muted">Mi error medio contra el del Coordinador</p>
+        <p class="mt-2"><Hole size="lg" /></p>
+      </div>
+      <a class="btn-quiet" href={href('baterias')}>Ver el proyecto de baterías</a>
+    </div>
+  </section>
+
+  <Section title="Lo que va a haber aquí" id="plan" note="Las páginas del plan, en el orden en que se construyen.">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Planned title="Pronóstico de mañana" status="Curva de 24 h con bandas de 50 % y 90 %, junto al oficial." shape="lines" />
+      <Planned title="Yo contra el Coordinador" status="Diferencia diaria de error y su media acumulada con intervalo." shape="bars" />
+      <Planned title="Mapa de errores" status="Hora por día de la semana y por mes: dónde me equivoco." shape="grid" />
+      <Planned title="Calidad de las bandas" status="Cobertura real contra la nominal, y el ancho de la banda." shape="dots" />
+    </div>
+  </Section>
+</Base>

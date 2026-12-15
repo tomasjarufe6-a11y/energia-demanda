@@ -1,0 +1,155 @@
+// Prueba de punta a punta con Playwright (playwright-core + el Chrome instalado).
+//   npm run build && npm run e2e
+// Sirve dist/ con `astro preview`, recorre las páginas, revisa consola, gráficos y simulador,
+// y guarda capturas en test-results/ (390 y 1440 px, claro y oscuro). Sale con código 1 si algo falla.
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+
+const PORT = 4329;
+const BASE = `http://localhost:${PORT}/energia-demanda/`;
+const OUT = 'test-results';
+mkdirSync(OUT, { recursive: true });
+
+const server = spawn(`npx astro preview --port ${PORT}`, { shell: true, stdio: 'pipe' });
+const stopServer = () => { try { process.platform === 'win32' ? spawn('taskkill', ['/pid', String(server.pid), '/T', '/F']) : server.kill(); } catch { /* nada */ } };
+
+async function waitServer() {
+  for (let i = 0; i < 60; i++) {
+    try { const r = await fetch(BASE); if (r.ok) return; } catch { /* aún no */ }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error('astro preview no respondió');
+}
+
+const results = [];
+const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${detail ? ` — ${detail}` : ''}`); };
+
+const PAGES = [
+  { slug: '', name: 'portada' },
+  { slug: 'baterias/', name: 'baterias' },
+  { slug: 'demanda/', name: 'demanda' },
+  { slug: 'futbol/', name: 'futbol' },
+];
+
+let browser;
+try {
+  await waitServer();
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+
+  // 1) Cada página carga sin errores de consola y con el pie.
+  for (const p of PAGES) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
+    const res = await page.goto(BASE + p.slug, { waitUntil: 'networkidle' });
+    check(`${p.name}: HTTP 200`, res?.status() === 200, String(res?.status()));
+    const footer = await page.locator('[data-footer]').innerText();
+    check(`${p.name}: pie`, footer.includes('Hecho por Tomás Jarufe · tjarufe@usm.cl'), footer);
+    if (p.name === 'baterias') {
+      // Recorre la página para que se monten los gráficos perezosos y espera el cálculo exacto.
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+      await page.waitForTimeout(800);
+    }
+    check(`${p.name}: sin errores de consola`, errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+
+  // 2) Portada: tres tarjetas con el número como hueco explícito.
+  {
+    const page = await browser.newPage();
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    const cards = await page.locator('[data-card]').count();
+    const holes = await page.locator('[data-card] [data-hole]').count();
+    check('portada: 3 tarjetas con hueco "pendiente de auditoría"', cards === 3 && holes === 3, `${cards} tarjetas, ${holes} huecos`);
+    const method = await page.locator('#metodo li').count();
+    check('portada: bloque "Cómo sé que no me engaño" con 6 reglas', method === 6, String(method));
+    await page.close();
+  }
+
+  // 3) Baterías: franja sintética, gráficos con datos, reproducir, simulador.
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(BASE + 'baterias/', { waitUntil: 'networkidle' });
+    check('baterías: franja DATOS SINTÉTICOS visible', await page.locator('[data-synthetic-band]').isVisible());
+    check('baterías: titular con huecos (sin auditoría)', (await page.locator('[data-headline] [data-hole]').count()) >= 2);
+    const sections = await page.locator('main > header#titular, main section[id]').evaluateAll((els) => els.map((e) => e.id));
+    check('baterías: 7 secciones en orden', JSON.stringify(sections) === JSON.stringify(['titular', 'dia', 'simulador', 'acumulado', 'preguntas', 'registro', 'supuestos']), sections.join(','));
+
+    await page.waitForSelector('[data-day][data-ready="true"]', { timeout: 15000 });
+    const dayMarks = await page.locator('[data-day-chart] svg path').count();
+    check('baterías: "un día en la vida" dibuja datos', dayMarks > 50, `${dayMarks} trazos SVG`);
+    const readout0 = await page.locator('[data-readout]').innerText();
+    await page.click('[data-play]');
+    await page.waitForTimeout(1300);
+    const readout1 = await page.locator('[data-readout]').innerText();
+    check('baterías: reproducir avanza la hora', readout0 !== readout1, `${readout0} → ${readout1}`);
+    await page.click('[data-play]'); // pausa
+    const before = await page.locator('[data-acc="date"]').innerText();
+    await page.click('[data-jump="best"]');
+    const after = await page.locator('[data-acc="date"]').innerText();
+    check('baterías: salto a "mejor día" cambia la fecha', before !== after, `${before} → ${after}`);
+
+    await page.locator('#acumulado').scrollIntoViewIfNeeded();
+    await page.waitForSelector('[data-bess-chart="cumulative"][data-ready="true"]', { timeout: 15000 });
+    const cumPaths = await page.locator('[data-bess-chart="cumulative"] svg path').count();
+    check('baterías: curva acumulada dibuja datos', cumPaths > 5, `${cumPaths} trazos SVG`);
+    await page.locator('#preguntas').scrollIntoViewIfNeeded();
+    await page.click('[data-guess]');
+    await page.waitForTimeout(600);
+    const minis = await page.locator('[data-bess-chart="mini"][data-ready="true"]').count();
+    check('baterías: gráficos de preguntas dibujados', minis >= 3, `${minis} listos`);
+
+    // Simulador: esperar el exacto, mover la duración y ver que cambie el valor.
+    await page.locator('#simulador').scrollIntoViewIfNeeded();
+    await page.waitForSelector('[data-sim][data-mode="exact"]', { timeout: 20000 });
+    const m0 = await page.locator('[data-res="margin-mw"]').innerText();
+    const modeText = await page.locator('[data-res="mode"]').innerText();
+    await page.locator('[data-sim-duration]').evaluate((el) => { el.value = '2'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.waitForFunction(() => document.querySelector('[data-sim]')?.dataset.mode === 'approx' || true);
+    const mApprox = await page.locator('[data-res="margin-mw"]').innerText();
+    await page.waitForSelector('[data-sim][data-mode="exact"]', { timeout: 20000 });
+    const m1 = await page.locator('[data-res="margin-mw"]').innerText();
+    check('baterías: el simulador responde al mover la barra', m0 !== m1, `${m0} → ${mApprox} → ${m1}`);
+    check('baterías: valor exacto con YALPS en el Worker', /programas lineales/.test(modeText), modeText);
+    const url = page.url();
+    check('baterías: estado del simulador en la URL', url.includes('s_duration=2'), url);
+    await page.close();
+  }
+
+  // 4) Capturas: 390 y 1440, claro y oscuro.
+  for (const theme of ['light', 'dark']) {
+    for (const width of [390, 1440]) {
+      const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme: theme });
+      await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch { /* nada */ } }, theme);
+      const page = await ctx.newPage();
+      for (const p of PAGES) {
+        await page.goto(BASE + p.slug, { waitUntil: 'networkidle' });
+        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); } window.scrollTo(0, 0); });
+        if (p.name === 'baterias') {
+          await page.click('[data-guess]').catch(() => {});
+          await page.waitForSelector('[data-sim][data-mode="exact"]', { timeout: 20000 }).catch(() => {});
+        }
+        await page.waitForTimeout(700);
+        await page.addStyleTag({ content: 'header.sticky{position:static}' }); // la cabecera fija se repite en capturas de página completa
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+        if (width === 390) check(`${p.name} ${theme} 390: sin desborde horizontal`, !overflow);
+        await page.screenshot({ path: `${OUT}/${p.name}-${width}-${theme}.png`, fullPage: true });
+      }
+      await ctx.close();
+    }
+  }
+  console.log(`capturas en ${OUT}/`);
+} catch (e) {
+  check('ejecución', false, String(e));
+} finally {
+  await browser?.close();
+  stopServer();
+}
+
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} pasan`);
+process.exit(failed.length ? 1 : 0);

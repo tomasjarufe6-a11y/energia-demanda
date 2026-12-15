@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Hole from '../components/Hole.astro';
+import Section from '../components/Section.astro';
+import { FUTBOL_URL, href } from '../lib/site';
+
+// Las tres tarjetas. El número titular es un hueco explícito hasta que exista un resultado auditado:
+// cuando lo haya, `value` lo trae ya formateado con lib/format.ts desde los JSON de cada proyecto.
+interface Card {
+  id: string; name: string; question: string; metric: string; value: string | null;
+  state: string; stateTone: 'build' | 'essay'; link: { label: string; url: string; external?: boolean };
+}
+const cards: Card[] = [
+  { id: 'baterias', name: 'Baterías', question: '¿Cuánta plata hay en el arbitraje de una batería en Chile, y cuánta se captura decidiendo el día anterior?',
+    metric: '% del techo que captura mi estrategia', value: null, state: 'En construcción', stateTone: 'build',
+    link: { label: 'Ver baterías', url: href('baterias') } },
+  { id: 'demanda', name: 'Demanda', question: '¿Puedo pronosticar la demanda eléctrica del SEN mejor que el pronóstico oficial?',
+    metric: 'Mi error medio contra el del Coordinador', value: null, state: 'En construcción', stateTone: 'build',
+    link: { label: 'Ver demanda', url: href('demanda') } },
+  { id: 'futbol', name: 'Fútbol', question: '¿Puede un modelo propio, medido con reglas fijadas antes, igualar al mercado de apuestas?',
+    metric: 'Mi modelo contra el cierre del mercado', value: null, state: 'Ensayo · sitio propio', stateTone: 'essay',
+    link: { label: 'Ver el ensayo', url: href('futbol') } },
+];
+
+const rules = [
+  { t: 'Pre-registro', d: 'Escribo la hipótesis, la métrica y qué cuenta como éxito antes de mirar los datos de prueba, con fecha y hash.' },
+  { t: 'Registro sellado', d: 'Cada pronóstico y cada plan quedan en un commit antes de que exista el resultado. No se reescribe.' },
+  { t: 'Walk-forward', d: 'Avanzo día a día usando solo lo que se sabía a la hora de decidir, como si estuviera en vivo.' },
+  { t: 'Tests de fuga en CI', d: 'Un test revisa que ninguna variable use información posterior, y un mutante con fuga confirma que el test la detecta.' },
+  { t: 'Auditoría independiente', d: 'Ninguna cifra llega a esta web sin pasar por una revisión que busca fugas y errores, también en el HTML publicado.' },
+  { t: 'Postmortem', d: 'Publico lo que no funcionó con el mismo cuidado que lo que sí, incluidos los resultados negativos.' },
+];
+---
+<Base title="Del pronóstico a la decisión, medido honestamente" description="Portafolio de Tomás Jarufe: optimización de baterías, pronóstico de demanda eléctrica y un ensayo de fútbol, con resultados sellados y auditados.">
+  <header class="wrap pb-12 pt-12 md:pb-16 md:pt-20" data-enter>
+    <p class="eyebrow mb-4">Portafolio · ciencia de datos aplicada a energía</p>
+    <h1 class="max-w-[20ch] text-[2.5rem] leading-[1.02] md:text-[4.25rem]">Del pronóstico a la decisión, medido honestamente.</h1>
+    <div class="prose-site mt-7 max-w-[60ch] text-[1.0625rem] leading-relaxed text-muted">
+      <p>
+        Hago tres proyectos con la misma disciplina: decido antes de ver el resultado, lo dejo sellado y lo comparo con una vara difícil.
+        Uno decide cuándo cargar una batería, otro pronostica la demanda eléctrica de Chile, y el de fútbol fue el ensayo donde aprendí a medir.
+      </p>
+      <p>Todavía no publico cifras: ninguna pasó la auditoría. Donde irá cada número, hoy lo digo.</p>
+    </div>
+  </header>
+
+  <section class="wrap" aria-labelledby="proyectos-h">
+    <h2 id="proyectos-h" class="sr-only">Proyectos</h2>
+    <ul class="grid gap-4 md:grid-cols-3">
+      {cards.map((c) => (
+        <li>
+          <a href={c.link.url} class="lift group flex h-full flex-col rounded-sm border border-line-strong bg-raised p-5 hover:border-ink md:p-6" data-card={c.id}>
+            <div class="flex items-center justify-between gap-3">
+              <p class="flex items-center gap-2 text-lg font-medium">
+                <span class:list={['inline-block size-2.5 rounded-full', c.id === 'futbol' ? 'bg-futbol' : 'bg-accent']} aria-hidden="true"></span>
+                {c.name}
+              </p>
+              <span class:list={['num rounded-sm border px-2 py-0.5 text-[0.7rem] uppercase tracking-wide',
+                c.stateTone === 'build' ? 'border-dashed border-line-strong text-muted' : 'border-line-strong text-ink']}>{c.state}</span>
+            </div>
+            <p class="mt-4 leading-snug">{c.question}</p>
+            <div class="mt-auto pt-8">
+              <p class="text-sm text-muted">{c.metric}</p>
+              <p class="mt-2 min-h-10">{c.value ? <span class="num text-[2rem] leading-none">{c.value}</span> : <Hole size="lg" />}</p>
+              <p class="mt-6 inline-flex items-center gap-2 text-sm font-medium">
+                {c.link.label}
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+              </p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Section title="Cómo sé que no me engaño" id="metodo" note="Las mismas seis reglas en los tres proyectos y en sus repositorios.">
+    <ol class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {rules.map((r, i) => (
+        <li class="border-t border-line pt-4">
+          <p class="num text-xs text-muted">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="mt-2 text-lg leading-snug">{r.t}</h3>
+          <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{r.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-10 max-w-[64ch] text-muted">
+      El ensayo de fútbol tiene su propio sitio: <a class="link" href={FUTBOL_URL}>predicción de fútbol</a>.
+    </p>
+  </Section>
+</Base>

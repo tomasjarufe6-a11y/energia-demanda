@@ -1,0 +1,9 @@
+---
+// Hueco explícito: el número todavía no existe (no pasó la auditoría). Nunca un cero ni un "—" mudo.
+interface Props { label?: string; size?: 'sm' | 'lg' }
+const { label = 'pendiente de auditoría', size = 'sm' } = Astro.props;
+---
+<span class:list={['hole', size === 'lg' && 'text-base md:text-lg']} data-hole>
+  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-dasharray="2 2" /></svg>
+  {label}
+</span>

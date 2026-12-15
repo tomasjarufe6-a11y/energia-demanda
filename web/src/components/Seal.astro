@@ -1,0 +1,10 @@
+---
+// Sello de un plan: commit que lo fijó y hora. Sin commit, lo dice.
+import { shortCommit, stamp } from '../lib/format';
+interface Props { commit: string | null; commitUrl: string | null; plannedAt: string | null }
+const { commit, commitUrl, plannedAt } = Astro.props;
+---
+<span class="num text-xs">
+  {commitUrl ? <a class="link" href={commitUrl}>{shortCommit(commit) || 'commit'}</a> : <span class="text-muted">sin sello</span>}
+  <span class="text-muted"> · {stamp(plannedAt)}</span>
+</span>

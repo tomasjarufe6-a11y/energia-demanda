@@ -1,0 +1,12 @@
+---
+// Franja visible cuando los JSON que lee la página dicen "synthetic": true.
+interface Props { files?: string[] }
+const { files = [] } = Astro.props;
+---
+<div class="synthetic-band border-y border-warn bg-warn-soft text-warn" role="note" data-synthetic-band>
+  <p class="wrap flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2.5 text-sm">
+    <strong class="num font-semibold tracking-wide">DATOS SINTÉTICOS — de prueba</strong>
+    <span>Precios, barras y resultados inventados para construir la página. Ninguna cifra de aquí es un resultado.</span>
+    {files.length > 0 && <span class="num text-xs opacity-80">{files.join(' · ')}</span>}
+  </p>
+</div>
