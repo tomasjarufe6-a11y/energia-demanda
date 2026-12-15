@@ -1,0 +1,79 @@
+name: bess-settle
+
+# Liquidación diaria de los planes sellados (PLAN.md, C.7; docs/vivo_bess.md).
+# Provisoria con el CMg en línea (desde D+1) y definitiva con el CMg real (se intenta desde
+# D+15; el CEN lo publica ~D+18). Solo los días del tramo "live" pasan split.check_scored_day.
+# Escribe predictions/bess/settled/AAAA-MM-DD.json (márgenes y techo; nunca precios crudos).
+# 14:17 UTC = 11:17 en verano (UTC−3) / 10:17 en invierno (UTC−4).
+on:
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commitear predictions/bess/settled/
+
+concurrency:
+  group: bess-live
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BESS_STORE_DIR: ${{ github.workspace }}/../energia-datos/bess
+      BESS_RAW_DIR: ${{ github.workspace }}/../cmg_v4_raw
+      MAX_CALLS: "80"
+    steps:
+      - name: Verificar secrets y variables
+        env:
+          KEY: ${{ secrets.DATA_REPO_KEY }}
+          COORD: ${{ secrets.COORDINADOR_KEY }}
+          DATA_REPO: ${{ vars.DATA_REPO }}
+        run: |
+          test -n "$KEY" || { echo "::error::Falta el secret DATA_REPO_KEY (llave de despliegue de energia-datos; ver docs/vivo_bess.md)"; exit 1; }
+          test -n "$COORD" || { echo "::error::Falta el secret COORDINADOR_KEY"; exit 1; }
+          test -n "$DATA_REPO" || { echo "::error::Falta la variable DATA_REPO (p. ej. tomasjarufe6-a11y/energia-datos)"; exit 1; }
+
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+
+      - name: Clonar repo privado de datos (almacén del CMg)
+        env:
+          KEY: ${{ secrets.DATA_REPO_KEY }}
+          DATA_REPO: ${{ vars.DATA_REPO }}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          git clone --depth 1 "git@github.com:${DATA_REPO}.git" ../energia-datos
+          mkdir -p "$BESS_STORE_DIR"
+
+      - name: Liquidar
+        env:
+          COORDINADOR_KEY: ${{ secrets.COORDINADOR_KEY }}
+        run: uv run python -m energia.bess.live settle --max-calls "$MAX_CALLS"
+
+      - name: Guardar el almacén en el repo privado
+        run: |
+          cd ../energia-datos
+          git config user.name "energia-bot" && git config user.email "energia-bot@users.noreply.github.com"
+          git add -A bess/
+          if git diff --cached --quiet; then echo "Almacén sin cambios"; exit 0; fi
+          git commit -m "bess-settle: CMg $(date -u +%FT%TZ)"
+          for i in 1 2 3 4 5; do git push origin HEAD && break || { sleep $((5 * i)); git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"; }; done
+          branch=$(git rev-parse --abbrev-ref HEAD)
+          git fetch origin "$branch"
+          git merge-base --is-ancestor HEAD "origin/$branch" || { echo "::error::No se pudo subir el almacén"; exit 1; }
+
+      - name: Commit de la liquidación al repo público
+        run: |
+          git config user.name "energia-bot"
+          git config user.email "energia-bot@users.noreply.github.com"
+          git add -- predictions/bess/settled/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nada nuevo que liquidar"; exit 0; fi
+          git commit -m "bess-settle: liquidación $(date -u +%F)"
+          for i in 1 2 3 4 5; do git push origin HEAD && break || { sleep $((5 * i)); git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"; }; done
+          git fetch origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" || { echo "::error::No se pudo subir la liquidación"; exit 1; }

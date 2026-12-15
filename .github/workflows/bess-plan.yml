@@ -1,0 +1,93 @@
+name: bess-plan
+
+# Sello diario del plan de la batería (PLAN.md, C.7; docs/vivo_bess.md).
+# D = mañana en hora de Chile. La compuerta es a las 08:00 locales de D−1: un plan emitido
+# después queda con "tardio": true y no cuenta como sello (C.10: ≥ 97 % sellados).
+# El paso crítico se autocompleta: baja el CMg en línea que falte hasta D−2 (máx. 35 días) y no
+# depende de que bess-settle haya corrido. El CMg (dato de terceros) va al repo PRIVADO
+# vars.DATA_REPO; al público solo va predictions/bess/AAAA-MM-DD.json, en su propio commit.
+# Cron fuera de la hora en punto (GitHub atrasa los de :00):
+#   09:07 UTC = 06:07 en verano (UTC−3) / 05:07 en invierno (UTC−4)
+#   10:37 UTC = 07:37 en verano / 06:37 en invierno — respaldo: no re-sella si el sello existe
+on:
+  schedule:
+    - cron: "7 9 * * *"
+    - cron: "37 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commitear predictions/bess/
+
+concurrency:
+  group: bess-live  # compartido con bess-settle: nunca dos escrituras a la vez
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      BESS_STORE_DIR: ${{ github.workspace }}/../energia-datos/bess
+      BESS_RAW_DIR: ${{ github.workspace }}/../cmg_v4_raw
+      MAX_CALLS: "400"
+    steps:
+      - name: Verificar secrets y variables
+        env:
+          KEY: ${{ secrets.DATA_REPO_KEY }}
+          COORD: ${{ secrets.COORDINADOR_KEY }}
+          DATA_REPO: ${{ vars.DATA_REPO }}
+        run: |
+          test -n "$KEY" || { echo "::error::Falta el secret DATA_REPO_KEY (llave de despliegue de energia-datos; ver docs/vivo_bess.md)"; exit 1; }
+          test -n "$COORD" || { echo "::error::Falta el secret COORDINADOR_KEY"; exit 1; }
+          test -n "$DATA_REPO" || { echo "::error::Falta la variable DATA_REPO (p. ej. tomasjarufe6-a11y/energia-datos)"; exit 1; }
+
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked  # falla si uv.lock no coincide con pyproject
+
+      - name: Clonar repo privado de datos (almacén del CMg)
+        env:
+          KEY: ${{ secrets.DATA_REPO_KEY }}
+          DATA_REPO: ${{ vars.DATA_REPO }}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          git clone --depth 1 "git@github.com:${DATA_REPO}.git" ../energia-datos
+          mkdir -p "$BESS_STORE_DIR"
+
+      - name: Completar el almacén, pronosticar y resolver
+        id: plan
+        env:
+          COORDINADOR_KEY: ${{ secrets.COORDINADOR_KEY }}
+        run: uv run python -m energia.bess.live plan --max-calls "$MAX_CALLS"
+
+      - name: Commit del sello (solo el plan, en su propio commit)
+        if: ${{ steps.plan.outputs.estado == 'sellado' || steps.plan.outputs.estado == 'tardio' }}
+        env:
+          DIA: ${{ steps.plan.outputs.dia }}
+          ESTADO: ${{ steps.plan.outputs.estado }}
+        run: |
+          git config user.name "energia-bot"
+          git config user.email "energia-bot@users.noreply.github.com"
+          f="predictions/bess/${DIA}.json"
+          test -f "$f" || { echo "::error::No existe $f"; exit 1; }
+          git add -- "$f"
+          git commit -m "sello bess: plan ${DIA} (${ESTADO})" -- "$f"
+          for i in 1 2 3 4 5; do git push origin HEAD && break || { sleep $((5 * i)); git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"; }; done
+          git fetch origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" || { echo "::error::El sello de ${DIA} no llegó a origin"; exit 1; }
+          git ls-tree --name-only "origin/${GITHUB_REF_NAME}" -- "$f" | grep -q . || { echo "::error::$f no está en origin"; exit 1; }
+          echo "Sello ${DIA} en $(git rev-parse HEAD)"
+
+      - name: Guardar el almacén en el repo privado
+        if: ${{ !cancelled() }}
+        run: |
+          cd ../energia-datos
+          git config user.name "energia-bot" && git config user.email "energia-bot@users.noreply.github.com"
+          git add -A bess/
+          if git diff --cached --quiet; then echo "Almacén sin cambios"; exit 0; fi
+          git commit -m "bess-plan: CMg en línea $(date -u +%FT%TZ)"
+          for i in 1 2 3 4 5; do git push origin HEAD && break || { sleep $((5 * i)); git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"; }; done
+          branch=$(git rev-parse --abbrev-ref HEAD)
+          git fetch origin "$branch"
+          git merge-base --is-ancestor HEAD "origin/$branch" || { echo "::error::No se pudo subir el almacén"; exit 1; }
