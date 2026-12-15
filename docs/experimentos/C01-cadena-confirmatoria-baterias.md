@@ -3,7 +3,7 @@
 - Escrita: 2026-12-15 20:30 (America/Santiago), antes de descargar o mirar ningún precio real de CMg de 2018–2024 y
   sin estadísticas de 2025 en adelante. El commit + push de esta ficha es la prueba.
 - Fase: C3–C4 (diseño); se juzga al abrir la prueba final de C.
-- Estado: abierta (diseño, pendiente de revisión estadística)
+- Estado: diseño revisado (acepta con reservas; adenda del 2026-12-15 incorpora todas las correcciones; falta el código)
 
 ## Hipótesis
 Decidir el día anterior con un pronóstico de precios captura más valor de arbitraje que una regla fija, y entrenar
@@ -95,6 +95,112 @@ Son expectativas, no umbrales: los umbrales están en C.10.
 - Si se cumple Plata o más: S4 (o S5 si cumple Oro) pasa a ser la estrategia del vivo, con SHA congelado.
 - Si no: el vivo sigue con S3, y la web informa el valor del arbitraje, la regla como vara y el costo de equivocarse.
 
+## Adenda de diseño (2026-12-15 22:00, antes de mirar precios; incorpora la revisión del diseño de abajo)
+
+Esta adenda manda sobre lo anterior cuando difieren. Todo lo no listado queda en los valores por omisión del código en
+el SHA congelado.
+
+**Fechas completas:**
+- ajuste: 2018-01-01 → 2022-12-31;
+- validación con clima perfecto: 2023-01-01 → 2024-03-14;
+- validación que decide: 2024-03-15 → 2024-12-31 (292 días);
+- prueba: 2025-01-01 → 2025-12-31;
+- réplica: 2026-01-01 → 2026-11-30.
+
+**Nombres:**
+- la corrida confirmatoria renombra las columnas a S0, S1b, S3, S4, S4g y S5 y falla si falta alguna;
+- S0r es el techo rodante 48/24 y es descriptivo.
+
+**Qué es S4:** una sola configuración, elegida en la validación que decide entre {LEAR, LightGBM, promedio de ambos} × {con ganchos de demanda de B y solar, sin ganchos}, por **captura del backtest 48/24** en Crucero 220. Se congela con SHA antes de abrir. Las ventanas de LEAR (56/84/364/728) y los hiperparámetros de LightGBM quedan en los valores por omisión del código.
+
+**k de S3:** k ∈ {1, 2, 3, 4, 6, 8}, por captura en la validación que decide.
+
+**Recalibración:** S4, S4g y S5 se reajustan el día 1 de cada mes con la información disponible en la compuerta de ese día, con los hiperparámetros congelados. Es idéntica para las tres.
+
+**S4g y S5 (versión de C.4):**
+- entrenamiento: todo lo anterior al período de parada dentro de la ventana del código;
+- early stopping y λ: con el regret de 2023-01-01 → 2024-03-14;
+- selección final entre las configuraciones de la búsqueda: por **regret del backtest 48/24** en la validación que decide, el mismo criterio para las dos;
+- búsqueda: λ ∈ [0,1; 30], L2 ∈ [1e-4; 1e-1], lr ∈ {0,01; 0,02; 0,05}, con el mismo presupuesto (`budget` por omisión del código) y semilla 0;
+- semillas del modelo: 0–4, promediadas.
+
+**Semillas:**
+- bootstrap 20261215;
+- LightGBM 20261215;
+- búsqueda DFL 0;
+- modelos DFL 0–4;
+- ruido de revisión 20261215.
+
+**Exclusiones (criterio ciego a precios):**
+- 25 y 26-02-2025;
+- más los días con un informe de falla (EAF) del Coordinador con energía no suministrada ≥ 500 MWh, tomados solo de la lista de EAF (fuente: sección de fallas del sitio del CEN o el recurso `energia-no-suministrada` de la API), sin mirar precios;
+- la lista de fechas de 2025 y 2026 se anota abajo y se sube con commit **antes** de abrir;
+- rige igual para la réplica;
+- decide "sin". Si "con" cambia el nivel alcanzado, se publican los dos y la frase "el resultado depende de N días de falla del sistema".
+
+**Rezagos:**
+- si hay CMg en línea para 2025–2026, decide la corrida con esos rezagos;
+- si no, decide la corrida con ruido de revisión inyectado cuando la captura de S4 baja más de 1 punto frente a la corrida sin ruido, y la sin ruido en caso contrario.
+
+**Bloque principal (Politis-White):**
+- se calcula el b óptimo del bootstrap circular sobre la serie diaria M_a − M_b de cada uno de los tres contrastes, en la validación que decide;
+- se toma el máximo y se sube al múltiplo de 7 siguiente, con tope de 28; ese es el bloque principal de los tres niveles;
+- los otros dos de {7, 14, 28} quedan de robustez.
+
+**Estadística:**
+- SE = desviación estándar de las réplicas del esquema principal;
+- los umbrales puntuales (80 %, 2 puntos, 0,90, 1 punto) se comparan sin redondear;
+- DM con HAC (Bartlett, L = 7) y corrección HLN (h = 2); para Oro, sobre M_S5 − M_S4g.
+
+**"Con reserva" y "límite":**
+- el esquema principal decide;
+- si pasa y algún esquema de robustez (14, 28 o DM) no coincide, el nivel se alcanza "con reserva" y la cadena sigue;
+- si el principal no pasa y algún esquema de robustez sí, el nivel **no** se alcanza y se informa la discrepancia;
+- si coinciden límite y reserva, manda el límite;
+- si el nivel falla por un motivo no estadístico (el 80 % o el punto de holgura de S5), ese motivo tiene prioridad en la redacción.
+
+**La cadena es de niveles, no de hipótesis:**
+- si Plata falla por cualquiera de sus condiciones (incluido el 80 %), HC6 es descriptiva;
+- los contrastes posteriores al primer nivel no alcanzado se publican como descriptivos: cifra e IC, sin "significativo", sin medalla y sin decidir el vivo;
+- no se abre la prueba si los tests de C.5.11 o la reproducción del techo HiGHS/YALPS no están en verde.
+
+**Potencia y muestra por nivel (caso principal, no escape):**
+- **Bronce** se juzga siempre en 2025;
+- **Plata y Oro** se juzgan en 2025 si su MDE (2,8·SE_prueba, con SE_prueba = SE_val·√(292/365) medido con el bloque principal en la validación que decide) es ≤ 2 puntos (S4 − S3) o ≤ 0,10 en unidades de cociente (S5/S4g). Si no, se juzgan en el **agrupado**:
+  - dos corridas separadas (2025 y 2026), cada una con s = 0 inicial y su propio S0;
+  - se concatenan los márgenes diarios (sin exclusiones) y se calculan las razones de sumas sobre los ~699 días;
+  - todas las condiciones del nivel (incluido el 80 % y la holgura de S5) se evalúan en el agrupado;
+- con el MDE previo de 2 a 4 puntos, el agrupado es el caso más probable para Plata;
+- en el agrupado, las frases dicen "en 2025–2026". Si las dos mitades van en sentidos opuestos, el nivel se redacta "con reserva" y se publican las cifras por año.
+
+**Redacciones que se agregan:**
+- *IC de S4 − S3 > 0, pero diferencia puntual < 2 puntos:* "mi pronóstico mejora al ingenuo estacional en X puntos [IC], menos de los 2 puntos que me puse como meta; no alcanza Plata".
+- *Falla Bronce:*
+  - si el IC incluye el cero, se usa la frase original;
+  - si el IC es enteramente negativo: "en 2025 la regla fija recalibrada le ganó al pronóstico ingenuo por X puntos [IC]".
+- *Subcasos de Oro (con Plata alcanzada):*
+  - cociente ≤ 0,90 con límite superior ≥ 1: "el cociente fue x, pero con un año no se distingue de 1 (IC [a, b]; MDE m)";
+  - cociente entre 0,90 y 1 con límite superior < 1: "redujo el regret en Y % [IC], menos del 10 % que me puse como meta";
+  - IC enteramente sobre 1: "entrenar con la pérdida de la decisión aumentó el regret (cociente x, IC [a, b])";
+  - el cociente cumple, pero S5 queda más de 1 punto bajo S4: "S5 le gana a su gemela (cociente x [IC]), pero captura W puntos menos que S4; el vivo sigue con S4".
+- *Prueba contra réplica* (para cada contraste de un nivel alcanzado, por signo puntual de S3 − S1b, S4 − S3 y 1 − cociente):
+  - mismo signo con el IC de 2026 que excluye el cero: "se sostuvo en 2026";
+  - mismo signo con el IC que incluye el cero: "mismo sentido en 2026, sin distinguirse de cero (X, IC)";
+  - signo opuesto: la frase original;
+  - la réplica nunca quita ni da medalla.
+
+### Anotaciones previas a la apertura (se completan una vez, con commit antes de abrir)
+- SHA del código congelado:
+- SHA de la versión de B usada (o "ingenuo semanal"):
+- S4 elegido:
+- k de S3:
+- λ, L2 y lr de S5; L2 y lr de S4g:
+- b de Politis-White por contraste y bloque principal:
+- SE_val y MDE por contraste; muestra de Plata y de Oro (2025 o agrupado):
+- Lista de exclusiones EAF/ENS 2025–2026 (fechas y fuente):
+- Versión de los rezagos (en línea, o ruido inyectado / sin ruido):
+- Revisión única de umbrales (C.10), si la hubo, con su razón:
+
 ---
 
 ## Resultado
@@ -103,5 +209,166 @@ Son expectativas, no umbrales: los umbrales están en C.10.
 ## Decisión
 
 ## Revisión estadística
+
+### Revisión del diseño (2026-12-15)
+
+**Veredicto: acepta con reservas.** El estimando, la cadena, el bootstrap y las particiones están bien
+planteados y el código de las definiciones puntuales es correcto. No se puede abrir la prueba hasta cerrar las
+correcciones marcadas **[bloquea]**: todas son de especificación o de cableado, ninguna pide mirar 2025–2026.
+Revisé solo el diseño y el código; no corrí nada ni leí precios.
+
+**Lo que está bien (verificado en el código).**
+- Captura, diferencia y regret son razones de sumas, tal como C.10 (`evaluation.py:74-91`).
+- El bootstrap es circular, pareado (una sola matriz de inicios para a, b y techo) y recalcula la razón en cada
+  réplica; percentil; SE = desviación de las réplicas (`evaluation.py:138-149`, `stats.py:41-66`).
+- Bloques 7/14/28 y DM Bartlett L = 7 (`evaluation.py:41-42`); umbrales 0,80 / 0,02 / 0,90 / 0,01
+  (`evaluation.py:52-55`); la cadena cuenta solo el prefijo alcanzado (`evaluation.py:352-363`).
+- Fechas de `split.py:23-31` iguales a la ficha y a C.5.4; n_val = 292 días (comprobado a mano).
+- `battery.REFERENCE` = 9 MW, 4 h, 85 %, κ = 10: es la configuración confirmatoria.
+
+#### A. Desenlaces que faltan (pregunta 1)
+
+Faltan estos; texto propuesto para agregar a "Redacciones":
+
+1. **[bloquea] IC de S4 − S3 > 0 pero diferencia puntual < 2 puntos** (con captura ≥ 80 % o no). Hoy no tiene
+   redacción. Texto: "mi pronóstico mejora al ingenuo estacional en X puntos [IC], menos de los 2 puntos que me
+   puse como meta; no alcanza Plata".
+2. **[bloquea] Falla Bronce con IC negativo.** La redacción actual ("captura casi lo mismo") solo sirve si el IC
+   incluye el cero. Separar: "IC incluye el cero" → texto actual; "IC enteramente negativo" → "en 2025 la regla
+   fija recalibrada le ganó al pronóstico ingenuo por X puntos [IC]".
+3. **[bloquea] Subcasos de Oro.** "No redujo el regret" solo es cierto en uno de cuatro:
+   - cociente ≤ 0,90 puntual con límite superior ≥ 1: "el cociente fue x, pero con un año no se distingue de 1
+     (IC [a, b]; MDE m)";
+   - cociente entre 0,90 y 1 con límite superior < 1: "redujo el regret en Y % [IC], menos del 10 % que me puse
+     como meta";
+   - IC enteramente sobre 1: "entrenar con la pérdida de la decisión aumentó el regret (cociente x, IC [a, b])";
+   - cociente cumple, pero S5 queda más de 1 punto bajo S4: "S5 le gana a su gemela (cociente x [IC]) pero captura
+     W puntos menos que S4; el vivo sigue con S4".
+4. **[bloquea] Qué se dice de lo que queda después del primer fallo.** Texto: "Los contrastes posteriores al
+   primer nivel no alcanzado se publican como descriptivos: cifra e IC, sin 'significativo', sin medalla y sin
+   decidir el vivo".
+5. **[bloquea] ¿El 80 % corta la cadena?** HC4 (hipótesis) no incluye el 80 %, pero Plata sí, y `verdict` solo
+   evalúa Oro si Plata pasó completa (`evaluation.py:327`). Texto: "La cadena es de niveles, no de hipótesis: si
+   Plata falla por cualquiera de sus tres condiciones (incluido el 80 %), HC6 es descriptiva".
+6. **"Con reserva".** Texto: "El esquema principal (7 días) decide. Si pasa y algún esquema de robustez (14, 28 o
+   DM) no coincide, el nivel se da por alcanzado 'con reserva' y la cadena sigue. Si el principal no pasa y algún
+   esquema de robustez sí, el nivel **no** se alcanza y se informa la discrepancia. Si coinciden límite y reserva,
+   manda el límite." (Es lo que hace `_level`, `evaluation.py:230-240`; la frase actual "solo un esquema excluye
+   el cero" no dice si el nivel cuenta.)
+7. **Con y sin exclusiones discrepan.** Texto: "Decide 'sin'. Si 'con' cambia el nivel alcanzado, se publican los
+   dos y la frase 'el resultado depende de N días de falla del sistema'".
+8. **Prueba contra réplica.** "Signos opuestos" no dice de qué. Texto: "Para cada contraste de un nivel alcanzado
+   se compara el signo puntual (S3 − S1b, S4 − S3, 1 − cociente) en 2025 y en 2026. Mismo signo e IC de 2026 que
+   excluye el cero: 'se sostuvo en 2026'. Mismo signo e IC que incluye el cero: 'mismo sentido en 2026, sin
+   distinguirse de cero (X, IC)'. Signo opuesto: frase actual. La réplica nunca quita ni da medalla."
+9. **Desenlaces con el agrupado.** Si se activa la cláusula de potencia, las frases dicen "en 2025–2026", no "en
+   2025", y el caso 8 se convierte en "las dos mitades del agrupado van en sentidos opuestos (cifras por año)",
+   con el nivel redactado "con reserva".
+10. **Bronce no estadístico.** Tests de C.5.11 y HiGHS/YALPS no son desenlaces: son condición para abrir. Texto:
+    "No se abre la prueba si los tests o la reproducción del techo no están en verde".
+
+#### B. Discrepancias entre el código y C.10 / la ficha (pregunta 2)
+
+1. **[bloquea] Semilla.** La ficha dice 20261215; `evaluation.py:40` tiene `DEFAULT_SEED = 0` y es el valor por
+   omisión de `bootstrap` (l. 130), `capture_table` (l. 169) y `verdict` (l. 261). Fijar
+   `DEFAULT_SEED = 20261215` en `evaluation.py`, o escribir en la ficha que la corrida confirmatoria pasa
+   `seed=20261215` y que un test lo comprueba.
+2. **[bloquea] Plata se salta en silencio.** Si falta la columna de S4, `evaluation.py:302-323` devuelve "Plata:
+   no evaluado" y el veredicto final es "Bronce" sin error; lo mismo con S4g/S5 (l. 326). En la corrida
+   confirmatoria debe fallar con `KeyError`.
+3. **[bloquea] Una sola muestra para toda la cadena.** `verdict` recibe un único `margins`; la cláusula de
+   potencia pide muestras distintas por nivel (2025 para Bronce, agrupado para Plata u Oro). No es ejecutable con
+   la firma actual: agregar muestra por nivel o componer tres llamadas con una regla escrita.
+4. **[bloquea] Politis-White no existe en `src/`.** La ficha condiciona el bloque principal a ese chequeo. Falta
+   el código y falta decir sobre qué serie. Texto: "Se calcula el b óptimo para bootstrap circular sobre la serie
+   diaria M_a − M_b de cada uno de los tres contrastes en la validación que decide; se toma el máximo, se sube al
+   múltiplo de 7 siguiente (tope 28) y ese es el bloque principal de los tres niveles; los otros dos de {7, 14,
+   28} quedan de robustez".
+5. **Motivo del fallo.** `_level` devuelve solo "Sin Plata" (`evaluation.py:239`); la ficha tiene tres o cuatro
+   redacciones distintas según el motivo. Que `verdict` devuelva un código de motivo (80 %, IC incluye cero, IC
+   negativo, < 2 puntos) para que la frase no la elija una persona después de ver el número.
+6. **Límite cuando el nivel falla por otra causa.** `evaluation.py:232-234`: si el límite del IC cae en la banda,
+   la redacción es "no se distingue (límite)" aunque el nivel haya fallado por los tests o por el 80 %. Inocuo
+   para la cadena (falla igual), pero la frase publicada sería la equivocada; dar prioridad al motivo no
+   estadístico.
+7. **DM.** El código usa corrección HLN con h = 2 y t de Student (`evaluation.py:43`, `stats.py:160-188`); la
+   ficha solo dice "HAC Bartlett L = 7". Agregar "con HLN, h = 2". Para Oro la robustez DM es sobre
+   M_S5 − M_S4g, no sobre el cociente: correcto, pero decirlo.
+8. **Regla de 0,05·SE:** implementada como |límite − umbral| < 0,05·SE con el SE del bloque principal
+   (`evaluation.py:288, 306, 332`). Coincide. Agregar a la ficha: "SE = desviación estándar de las réplicas del
+   esquema principal; los umbrales puntuales (80 %, 2 puntos, 0,90, 1 punto) se comparan sin redondear".
+9. **Exclusiones.** `EXCLUSIONS_D12` (`evaluation.py:47-49`) solo trae el apagón; ver C.3.
+
+#### C. Grados de libertad ocultos (pregunta 3)
+
+1. **[bloquea] Qué es S4.** C.4 dice "LEAR y LightGBM"; la ficha no dice si S4 es uno, el otro o el promedio, ni
+   con qué criterio se elige. Es la elección más influyente y no está en la lista. Texto: "S4 es una sola
+   configuración elegida en la validación que decide entre {LEAR, LightGBM, promedio de ambos}, por captura con
+   el backtest 48/24; se congela con SHA antes de abrir". Lo mismo para: con o sin ganchos (demanda de B, solar),
+   ventanas de LEAR (`lear.py:53`: 56/84/364/728), `window_days`, `rounds` y `wide` de LightGBM.
+2. **[bloquea] Calendario de recalibración.** `backtest.run` ajusta una sola vez, al inicio (`backtest.py:160`);
+   `dfl.py:9` dice "lo decide quien llame a `fit`". Ni la ficha ni C.4 fijan cada cuánto se reajustan S4, S4g y
+   S5 dentro de 2025 y 2026. Fijarlo (por ejemplo, el día 1 de cada mes con lo disponible en la compuerta, con
+   hiperparámetros congelados) y que sea idéntico en las tres.
+3. **[bloquea] Lista de exclusiones abierta.** "Eventos EAF/ENS" no tiene fechas ni criterio, y el código dice
+   "se agregan cuando se identifiquen". Identificarlos exige mirar 2025. Texto: "Criterio ciego a precios: fuente
+   X, umbral de ENS Y MWh; la lista de fechas se anota y se sube con commit antes de abrir; rige igual para la
+   réplica 2026".
+4. **[bloquea] λ y early stopping: tres versiones.** La ficha los pone en la validación que decide; C.4 los fija
+   en 2023-01-01 → 2024-03-14 y deja a la que decide solo la selección final; `select_twin` (`dfl.py:511-531`)
+   elige con el regret del **mismo** período de early stopping (`stop_regret_`, `dfl.py:376-382`). Además, con
+   `window_days = 728` y `tr = target < a` (`dfl.py:393`), el entrenamiento no es "ajuste 2018–2022" sino lo que
+   quede de la ventana antes del período de parada. Elegir una versión y escribirla; propongo la de C.4 y
+   corregir la línea "Qué se elige".
+5. **Criterio "regret" de la selección.** En `dfl.py:170-181` es el regret de un LP diario de 24 h independiente
+   (SoC inicial mínimo, final libre), no el del backtest 48/24 encadenado que usa C.10. Decir cuál decide la
+   selección final; propongo el del backtest.
+6. **Presupuesto y rangos de la búsqueda.** `budget`, la semilla de la búsqueda (0), λ ∈ [0,1; 30], L2 ∈
+   [1e-4; 1e-1] y lr ∈ {0,01; 0,02; 0,05} (`dfl.py:488-508`) no están en la ficha. Anotarlos.
+7. **k de S3.** Está en la lista, pero sin grilla ni criterio. Texto: "k ∈ {1, 2, 3, 4, 6, 8}, por captura en la
+   validación que decide".
+8. **Rezagos en línea o con ruido.** Decir qué márgenes entran a `verdict`. Texto: "Si hay CMg en línea, decide
+   la corrida con esos rezagos. Si no, decide la corrida con ruido inyectado (semilla 20261215) cuando la captura
+   de S4 baja más de 1 punto, y la sin ruido en caso contrario".
+9. **Demanda de B o ingenuo semanal** y **revisión única de umbrales** (C.10, "Congelamiento"): son elecciones
+   previas a la apertura que la ficha no menciona. Van a la sección de anotaciones (D.3).
+10. **Cierre de la lista.** Agregar: "Todo lo no listado queda en los valores por omisión del código en el SHA
+    congelado".
+
+#### D. Fechas, semillas y potencia (pregunta 4)
+
+1. **Fechas:** inequívocas en `split.py`. En la ficha, escribir completas "2018-01-01 → 2022-12-31", "2025-01-01
+   → 2025-12-31" y "2026-01-01 → 2026-11-30".
+2. **Semillas:** hay cinco y la ficha nombra una. Anotar: bootstrap 20261215 (hoy 0 en el código); DFL 0–4
+   (`dfl.py:68`); búsqueda 0 (`dfl.py:491`); LightGBM 20261215 (`gbm.py:40`); ruido de revisión (sin definir).
+3. **[bloquea] Dónde se anota.** La ficha pide anotar el MDE "en esta ficha antes de abrir", pero todo lo de
+   arriba queda congelado. Crear ahora una sección "Anotaciones previas a la apertura" (MDE por contraste, b de
+   Politis-White, S4 elegido, k, λ, SHA de código y de B, lista EAF/ENS, versión de rezagos, revisión de
+   umbrales), que se completa una vez, con commit anterior a la apertura.
+4. **[bloquea] La cláusula de potencia no es ejecutable como está.** Falta:
+   - el SE: "desviación de las réplicas con el bloque principal en la validación que decide";
+   - la unidad del 10 %: "MDE del cociente = 2,8·SE_prueba > 0,10 en unidades de cociente";
+   - cómo se agrupa: "dos corridas separadas (2025 y 2026), cada una con s = 0 inicial y su propio S0; el
+     agrupado concatena los márgenes diarios sin exclusiones, y captura, diferencia y cociente son razones de
+     sumas sobre los ~699 días";
+   - el alcance: "todas las condiciones del nivel (incluido el 80 % y el punto de holgura de S5) se evalúan en el
+     agrupado; Bronce siempre en 2025; cada nivel puede usar muestra distinta";
+   - el efecto sobre la réplica: caso A.9.
+   Con el MDE previo de 2 a 4 puntos, el agrupado es el análisis más probable de Plata: conviene escribirlo como
+   caso principal y no como escape.
+
+#### E. Nombres (pregunta 5)
+
+- Calzan: S0 (`evaluation.py:38`, `backtest.py:229`), S0r (`strategies.py:171`), S1a y S1b
+  (`strategies.py:287`), S2 (`strategies.py:114`), S4g y S5 (`dfl.py:304`).
+- **[bloquea] S3:** la columna se llama `S3(k=4)` (`strategies.py:142`), no `S3`; `verdict` falla con `KeyError`
+  salvo que se pase `names`.
+- **[bloquea] S4:** no hay ninguna estrategia llamada `S4`; los pronosticadores se llaman `lear` y `lgbm`
+  (`lear.py:114`, `gbm.py:69`). Sumado a B.2, Plata quedaría "no evaluado" sin aviso.
+- S0r no aparece en la ficha: agregar "S0r = techo rodante 48/24, descriptivo".
+- Texto: "La corrida confirmatoria renombra las columnas a S1b, S3, S4, S4g y S5 y falla si falta alguna".
+
+#### Resumen de lo que bloquea la apertura
+A.1–A.5; B.1–B.4; C.1–C.4; D.3–D.4; E (S3 y S4).
 
 ## Auditoría
