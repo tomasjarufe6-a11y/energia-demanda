@@ -20,3 +20,9 @@ check: lint test-fast ## Lint + tests rápidos
 
 bess-test: ## Tests del Proyecto C
 	uv run pytest -q tests/bess
+
+bess-data: ## CMg: une exportaciones web + v4 en data/interim/bess/cmg_hourly.parquet
+	$(PY) -m energia.ingest.cmg --build-history
+
+bess-data-report: ## CMg: reporte de calidad en reports/bess/data_report.md
+	$(PY) -m energia.bess.data_report
