@@ -12,6 +12,19 @@
 
 ## Registro
 
+### 2026-12-15 (tarde) — Prueba de la serie evaluada por el Coordinador (8 y 21 de dic-2024)
+- Retiros R + L + L_D de `demanda-real-estimada/v4` sumados por hora (`src/energia/data/retiros.py`; informe
+  `reports/b_mape_retiros_2024-12.md`). Es la serie con el nivel correcto (sesgo −3,6 % el día 8, como dice el
+  reporte); la real v2 queda ~7 % arriba y se descarta como objetivo.
+- **No se reproduce el MAPE oficial:** el mejor caso da 3,48 % / 1,80 % contra 4,17 % / 0,76 %. El 0,76 % es inalcanzable con
+  el v4 y con la programada v2: lo más probable es que el CEN evalúe otra emisión del pronóstico (no verificado). La
+  programada v2 coincide con el v4 el día 8 y difiere hasta 363 MWh/h el 21.
+- `fecha_hora` de retiros calza como hora local en dic-2024 (contradice el informe 12, que decía UTC−4 fija); el módulo
+  admite ambas.
+- Consecuencia: Bronce de B ("reproducir el MAPE oficial a < 0,2 puntos") sigue abierto. La carta al CEN
+  (`docs/solicitud_cen.md`) vuelve a ser la vía: hay que pedir la emisión exacta del pronóstico evaluado y la serie
+  agregada. Bajar la historia de retiros cuesta ≈ 17.000 llamadas (≈ 46 h); queda en espera de esa respuesta.
+
 ### 2026-12-15 — Series v2 de demanda; definición de la serie evaluada; Proyecto C (C0)
 - **Hallazgo:** `demanda_sistema_real` y `demanda_programada_sistema` (v2) responden con el parámetro `fecha`
   (con `startDate`/`endDate` dan 400). La real tiene datos del 2018-01-01 al 2026-05-13. Descarga completa de ambas
