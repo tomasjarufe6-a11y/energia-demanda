@@ -44,6 +44,7 @@ from energia.bess.strategies import (
 )
 
 Solver = Literal["pyomo", "linprog"]
+Refit = Literal["once", "monthly"]
 _CODE_FILES = ("backtest.py", "strategies.py", "optimizer.py", "battery.py", "contracts.py")
 
 
@@ -112,13 +113,17 @@ def plan_day(
     *,
     solver: Solver = "linprog",
     terminal: Terminal = "free",
+    history_prices: pd.Series | None = None,
 ) -> dict:
     """Plan del día `d` con la información de `gate(d)`.
 
     Devuelve `forecast` (Serie de 48 h o None en las reglas), `charge` y `discharge` de las
-    horas de D y `plan_objective` (None en las reglas). No liquida.
+    horas de D y `plan_objective` (None en las reglas). No liquida. `history_prices` (si se
+    da) es la versión de los precios que ve la estrategia (p. ej. con ruido de revisión); la
+    liquidación siempre usa `prices_real`.
     """
-    history = available_at_gate(prices_real, d).copy()  # guarda de fuga: solo hasta D−2
+    src = prices_real if history_prices is None else history_prices
+    history = available_at_gate(src, d).copy()  # guarda de fuga: solo hasta D−2
     nh = len(day_index(d))
     if _is_rule(strategy):
         c, dis = strategy.actions(d, history, soc0, battery)
@@ -149,20 +154,43 @@ def run(
     soc0: float | None = None,
     solver: Solver = "linprog",
     terminal: Terminal = "free",
+    refit: Refit = "once",
+    history_prices: pd.Series | None = None,
 ) -> BacktestResult:
-    """Walk-forward día a día (ver el docstring del módulo). Todas parten con s = s_min."""
+    """Walk-forward día a día (ver el docstring del módulo). Todas parten con s = s_min.
+
+    `refit`: "once" ajusta una vez, en la compuerta de `start`; "monthly" además vuelve a
+    ajustar el día 1 de cada mes con lo disponible en la compuerta de ese día (precios hasta
+    el día 1 − 2), con los hiperparámetros que la estrategia ya trae (ficha C01, adenda;
+    obligatorio en la corrida confirmatoria). Las fechas de ajuste quedan en `meta["fits"]`.
+    `history_prices`: versión de los precios que ve la estrategia (por omisión, la real).
+    """
+    if refit not in ("once", "monthly"):
+        raise ValueError(f"refit desconocido: {refit!r}")
     prices_real = prices_real.astype(float).sort_index()
     if prices_real.index.tz is None:
         raise ValueError("prices_real debe tener índice tz-aware (America/Santiago)")
+    src = prices_real if history_prices is None else history_prices.astype(float).sort_index()
     days = _days(start, end)
     for d in days:  # antes de tocar nada: ningún día protegido
         split.check_scored_day(d)
-    strategy.fit(available_at_gate(prices_real, start).copy(), gate(start))
+    fits: list[str] = []
+
+    def _fit(d: date) -> None:
+        strategy.fit(available_at_gate(src, d).copy(), gate(d))
+        fits.append(d.isoformat())
+
+    _fit(start)
     s = battery.soc_min_mwh if soc0 is None else float(soc0)
     b = battery
     hourly, daily = [], []
     for d in days:
-        plan = plan_day(strategy, prices_real, d, b, s, solver=solver, terminal=terminal)
+        if refit == "monthly" and d.day == 1 and d != start:
+            _fit(d)
+        plan = plan_day(
+            strategy, prices_real, d, b, s, solver=solver, terminal=terminal,
+            history_prices=history_prices if history_prices is None else src,
+        )
         c, dis = plan["charge"], plan["discharge"]
         # SoC ejecutado hora a hora (la misma física que el LP)
         soc = s + np.cumsum(b.eta_charge * c - dis / b.eta_discharge)
@@ -214,6 +242,9 @@ def run(
         "horizon_h": 48,
         "execute_h": 24,
         "soc0_mwh": battery.soc_min_mwh if soc0 is None else float(soc0),
+        "refit": refit,
+        "fits": fits,
+        "history_version": "real" if history_prices is None else "provided",
         **code_fingerprint(),
     }
     return BacktestResult(strategy.name, pd.DataFrame(daily).set_index("day"), h, meta)

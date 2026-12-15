@@ -9,6 +9,8 @@ import pandas as pd
 import pytest
 
 from energia.bess.evaluation import (
+    DEFAULT_SEED,
+    REASONS,
     LevelResult,
     _level,
     apply_exclusions,
@@ -18,8 +20,15 @@ from energia.bess.evaluation import (
     capture_table,
     dm_test,
     low_ceiling_days,
+    mde_test,
+    pool_runs,
+    pooled_summary,
     regret,
     regret_ratio,
+    replica_code,
+    resolve_reason,
+    sample_for_level,
+    split_halves,
     top_days_share,
     verdict,
 )
@@ -125,41 +134,156 @@ def test_verdict_oro():
     assert all(lv.passed for lv in v.levels)
 
 
+def test_default_seed_is_the_ficha_seed():
+    assert DEFAULT_SEED == 20261215
+    import inspect
+
+    from energia.bess import evaluation as ev
+
+    for fn in (ev.bootstrap, ev.capture_table, ev.verdict):
+        assert inspect.signature(fn).parameters["seed"].default == 20261215
+
+
 def test_verdict_chain_stops_at_bronce_without_tests():
     v = verdict(_margins(), tests_green=False, highs_yalps_ok=True, B=500)
     assert v.level == "Sin Bronce"
-    assert not v.levels[1].evaluated and not v.levels[2].evaluated
+    assert v.levels[0].reason == "tests_red"
+    # lo posterior se calcula, pero es descriptivo (sin medalla)
+    assert v.levels[1].descriptive and v.levels[2].descriptive
+    assert not v.levels[1].passed and v.levels[1].conditions_met
 
 
 def test_verdict_stops_at_plata_when_s4_below_80():
     v = verdict(_margins(s3=0.88, s4=0.79), tests_green=True, highs_yalps_ok=True, B=500)
     assert v.level == "Bronce"
     assert v.wording == "Bronce; Sin Plata"
-    assert not v.levels[2].evaluated
+    assert v.levels[1].reason == "pct80"
+    assert v.levels[2].descriptive
 
 
 def test_verdict_plata_needs_two_points():
     v = verdict(_margins(s4=0.895), tests_green=True, highs_yalps_ok=True, B=500)
     assert v.levels[1].evidence["diff_S4_S3"].lo > 0  # IC excluye el cero, pero 1,5 < 2 pts
-    assert v.level == "Bronce"
+    assert v.level == "Bronce" and v.levels[1].reason == "below_2pts"
 
 
 def test_verdict_oro_fails_on_ratio():
     v = verdict(_margins(s5=0.925), tests_green=True, highs_yalps_ok=True, B=500)
     assert v.level == "Plata"  # cociente 7,5/8 = 0,94 > 0,90
+    assert v.levels[2].reason == "ratio_between_090_1"
 
 
-def test_verdict_without_s5_leaves_oro_unevaluated():
+def test_verdict_strict_raises_on_missing_column():
     m = _margins().drop(columns=["S5", "S4g"])
-    v = verdict(m, tests_green=True, highs_yalps_ok=True, B=500)
+    with pytest.raises(KeyError, match="estricto"):
+        verdict(m, tests_green=True, highs_yalps_ok=True, B=200)
+    with pytest.raises(KeyError):
+        verdict(_margins().drop(columns=["S4"]), tests_green=True, highs_yalps_ok=True, B=200)
+
+
+def test_verdict_without_s5_leaves_oro_unevaluated_when_not_strict():
+    m = _margins().drop(columns=["S5", "S4g"])
+    v = verdict(m, tests_green=True, highs_yalps_ok=True, B=500, strict=False)
     assert v.level == "Plata" and v.levels[2].wording == "Oro: no evaluado"
+
+
+@pytest.mark.parametrize(
+    ("kw", "level", "code"),
+    [
+        ({"s3": 0.85}, "Bronce", "ci_includes_zero"),
+        ({"s3": 0.80}, "Bronce", "ci_negative"),
+        ({"s4": 0.86}, "Plata", "ci_negative"),
+        ({"s4": 0.878}, "Plata", "ci_includes_zero"),
+        ({"s4": 0.90, "s4g": 0.93, "s5": 0.91}, "Oro", "ratio_ci_above_1"),
+        ({"s4": 0.92, "s4g": 0.92, "s5": 0.925, "sd": 8.0}, "Oro", "ratio_ci_includes_1"),
+        ({"s5": 0.945, "s4g": 0.93, "s4": 0.96}, "Oro", "s5_below_s4_1pt"),
+    ],
+)
+def test_reason_codes(kw, level, code):
+    v = verdict(_margins(**kw), tests_green=True, highs_yalps_ok=True, B=1000)
+    lv = {x.name: x for x in v.levels}[level]
+    assert lv.reason == code, lv
+    assert code in REASONS
+
+
+def test_reason_priority_nonstat_over_limit_over_reserve():
+    assert resolve_reason("pct80", True, "ci_includes_zero", False) == "pct80"
+    assert resolve_reason(None, True, None, True) == "limit"
+    assert resolve_reason(None, True, "ci_includes_zero", False) == "limit"
+    assert resolve_reason(None, False, "below_2pts", True) == "below_2pts"
+    assert resolve_reason(None, False, None, True) == "ok_with_reserve"
+    assert resolve_reason(None, False, None, False) == "ok"
 
 
 def test_level_wordings():
     ok = {"block_14": True, "block_28": True, "dm": True}
-    assert _level("Plata", True, False, ok, {}).wording == "Plata"
-    res = _level("Plata", True, False, {**ok, "dm": False}, {})
+    kw = dict(ci_ok=True, borderline=False)
+    assert _level("Plata", "ok", ok, {}, **kw).wording == "Plata"
+    res = _level("Plata", "ok_with_reserve", {**ok, "dm": False}, {}, **kw)
     assert res.wording == "Plata con reserva" and res.passed and res.reserva
-    lim = _level("Plata", True, True, ok, {})
+    lim = _level("Plata", "limit", ok, {}, ci_ok=True, borderline=True)
     assert lim.wording == "Plata: no se distingue (límite)" and not lim.passed
     assert isinstance(lim, LevelResult)
+    # el principal no pasa y una robustez sí: no se alcanza y se informa la discrepancia
+    dis = _level("Plata", "ci_includes_zero", {**ok, "block_14": False}, {}, ci_ok=False,
+                 borderline=False)
+    assert not dis.passed and dis.discrepancy and dis.wording == "Sin Plata"
+
+
+def _year_margins(year, n, seed, s4):
+    m = _margins(s4=s4, n=n, seed=seed)
+    m.index = _days(n, date(year, 1, 1))
+    return m
+
+
+def test_verdict_per_level_samples_and_pooled_halves():
+    m25 = _year_margins(2025, 365, 0, 0.93)
+    m26 = _year_margins(2026, 334, 1, 0.86)  # 2026 va al revés en S4 − S3
+    pooled = pool_runs(m25, m26)
+    assert len(pooled) == 699
+    v = verdict(
+        {"Bronce": m25, "Plata": pooled, "Oro": pooled},
+        samples={"Bronce": "2025", "Plata": "pooled", "Oro": "pooled"},
+        tests_green=True, highs_yalps_ok=True, B=500,
+    )
+    pl = v.levels[1]
+    assert pl.sample == "pooled" and pl.evidence["halves_opposite"]
+    assert set(pl.evidence["halves"]) == {2025, 2026}
+    assert pl.evidence["diff_S4_S3"].estimate == pytest.approx(
+        capture_diff(pooled, "S4", "S3")
+    )
+    if pl.conditions_met:
+        assert pl.reason == "ok_with_reserve"
+    with pytest.raises(ValueError, match="Bronce"):
+        verdict({"Bronce": pooled, "Plata": pooled, "Oro": pooled},
+                samples={"Bronce": "pooled"}, tests_green=True, highs_yalps_ok=True, B=50)
+    with pytest.raises(KeyError):
+        verdict({"Bronce": m25}, tests_green=True, highs_yalps_ok=True, B=50)
+
+
+def test_pool_runs_is_ratio_of_sums_over_total():
+    a = pd.DataFrame({"S0": [10.0, 10.0], "S4": [9.0, 9.0]}, index=_days(2, date(2025, 1, 1)))
+    b = pd.DataFrame({"S0": [100.0], "S4": [50.0]}, index=_days(1, date(2026, 1, 1)))
+    p = pool_runs(a, b)
+    assert capture(p, "S4") == pytest.approx(68.0 / 120.0)  # no el promedio de 0,9 y 0,5
+    assert list(split_halves(p)) == [2025, 2026]
+    with pytest.raises(ValueError):
+        pool_runs(b, a)
+    with pytest.raises(ValueError):
+        pool_runs(a, b.rename(columns={"S4": "X"}))
+    assert len(pool_runs(a, b, exclude=[date(2025, 1, 2)])) == 2
+    full = _margins(n=10)
+    s = pooled_summary([full.iloc[:5], full.iloc[5:]])
+    assert s["n_days"] == 10 and s["diff_S4_S3"] == pytest.approx(capture_diff(full, "S4", "S3"))
+
+
+def test_mde_and_sample_choice():
+    assert mde_test(0.01) == pytest.approx(2.8 * 0.01 * np.sqrt(292 / 365))
+    assert sample_for_level(0.02, 0.02) == "2025"
+    assert sample_for_level(0.0200001, 0.02) == "pooled"
+
+
+def test_replica_code():
+    assert replica_code(0.03, 0.02, 0.005, 0.04) == "sustained"
+    assert replica_code(0.03, 0.02, -0.01, 0.04) == "same_sign_ns"
+    assert replica_code(0.03, -0.02, -0.04, 0.01) == "opposite"

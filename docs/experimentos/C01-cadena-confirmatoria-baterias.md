@@ -189,6 +189,15 @@ el SHA congelado.
   - signo opuesto: la frase original;
   - la réplica nunca quita ni da medalla.
 
+**Adenda 2 (2026-12-15 23:30, antes de mirar precios; decisiones de implementación aceptadas):**
+- presupuesto de la búsqueda de S4g y S5: 8 configuraciones cada una (`DEFAULT_BUDGET = 8`);
+- S5: primero se elige λ por regret en el período de parada y después se repite la búsqueda de (L2, lr) con ese λ fijo. Es asimétrico frente a S4g (que no tiene λ) y se acepta, porque λ es justamente la diferencia entre las dos;
+- recalibración mensual "congelada": se usan las épocas por semilla que fijó el early stopping, sin un período de parada nuevo;
+- si el bloque principal es 21, los tres de {7, 14, 28} quedan de robustez;
+- **exclusiones en el agrupado:** los días excluidos se quitan también del agrupado ("sin" decide en todas las muestras);
+- la reproducción HiGHS/YALPS se acredita con `reports/bess/C01_constancia.json`, generado por el test que compara ambos solvers;
+- pendiente antes de abrir: que `confirm.run` verifique `reports/miradas.json` y que el cargador de datos reales tenga un test de forma (sin estadísticas de precios de 2025 en adelante).
+
 ### Anotaciones previas a la apertura (se completan una vez, con commit antes de abrir)
 - SHA del código congelado:
 - SHA de la versión de B usada (o "ingenuo semanal"):

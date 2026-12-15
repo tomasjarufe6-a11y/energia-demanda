@@ -1,0 +1,477 @@
+{
+  "synthetic": true,
+  "annotations": {
+    "SHA del código congelado": "sintético",
+    "SHA de la versión de B usada (o \"ingenuo semanal\")": "ingenuo semanal (sintético)",
+    "S4 elegido": "lear+hooks",
+    "k de S3": "4",
+    "λ, L2 y lr de S5; L2 y lr de S4g": "S5 λ 0.1099, L2 0.008145, lr 0.01; S4g L2 0.008145, lr 0.01",
+    "b de Politis-White por contraste y bloque principal": "S3-S1b 35.50, S4-S3 52.00, S5-S4g 15.64; principal 28",
+    "SE_val y MDE por contraste; muestra de Plata y de Oro (2025 o agrupado)": "S3-S1b: SE 0.003315, MDE 0.008303; S4-S3: SE 0.002961, MDE 0.007415; S5/S4g: SE 0.0304, MDE 0.07613; Plata 2025, Oro 2025",
+    "Lista de exclusiones EAF/ENS 2025–2026 (fechas y fuente)": "2017-02-25, 2017-02-26, 2017-07-20 (sintéticas)",
+    "Versión de los rezagos (en línea, o ruido inyectado / sin ruido)": "ruido inyectado (regla de 1 punto)",
+    "Revisión única de umbrales (C.10), si la hubo, con su razón": "ninguna"
+  },
+  "preconditions": {
+    "tests_green": true,
+    "highs_yalps_ok": true,
+    "highs_yalps_max_rel_diff": 0.0,
+    "git_sha": null,
+    "nota": "sintética: no verifica nada"
+  },
+  "level": "Sin Bronce",
+  "reasons": {
+    "Bronce": "ci_negative",
+    "Plata": "ci_includes_zero",
+    "Oro": "ratio_ci_includes_1"
+  },
+  "wording": "En 2025 la regla fija recalibrada le ganó al pronóstico ingenuo por 0,6 puntos [0,2, 1,0]. Los contrastes posteriores al primer nivel no alcanzado se publican como descriptivos: cifra e IC, sin 'significativo', sin medalla y sin decidir el vivo.",
+  "verdict_label": "Sin Bronce",
+  "levels": [
+    {
+      "name": "Bronce",
+      "evaluated": true,
+      "passed": false,
+      "reason": "ci_negative",
+      "sample": "2025",
+      "reserva": false,
+      "borderline": false,
+      "descriptive": false,
+      "conditions_met": false,
+      "discrepancy": false,
+      "wording": "Sin Bronce",
+      "evidence": {
+        "tests_green": true,
+        "highs_yalps_ok": true,
+        "diff_S3_S1b": {
+          "estimate": -0.005774532099693557,
+          "lo": -0.010473871093834762,
+          "hi": -0.0017337184364913112,
+          "se": 0.0022727825821802455,
+          "block": 28,
+          "B": 2000
+        },
+        "robustness": {
+          "block_7": true,
+          "block_14": true,
+          "dm": true
+        }
+      }
+    },
+    {
+      "name": "Plata",
+      "evaluated": true,
+      "passed": false,
+      "reason": "ci_includes_zero",
+      "sample": "2025",
+      "reserva": false,
+      "borderline": false,
+      "descriptive": true,
+      "conditions_met": false,
+      "discrepancy": false,
+      "wording": "Plata: descriptivo",
+      "evidence": {
+        "capture_S4": 0.9583361992282302,
+        "diff_S4_S3": {
+          "estimate": 0.0029655500608318543,
+          "lo": -0.0009455059097848287,
+          "hi": 0.0069799450940940715,
+          "se": 0.0020090227813707256,
+          "block": 28,
+          "B": 2000
+        },
+        "robustness": {
+          "block_7": true,
+          "block_14": true,
+          "dm": true
+        }
+      }
+    },
+    {
+      "name": "Oro",
+      "evaluated": true,
+      "passed": false,
+      "reason": "ratio_ci_includes_1",
+      "sample": "2025",
+      "reserva": false,
+      "borderline": false,
+      "descriptive": true,
+      "conditions_met": false,
+      "discrepancy": false,
+      "wording": "Oro: descriptivo",
+      "evidence": {
+        "regret_ratio": {
+          "estimate": 1.0156584570267555,
+          "lo": 0.9559438870077896,
+          "hi": 1.0827076862308698,
+          "se": 0.031302827185396676,
+          "block": 28,
+          "B": 2000
+        },
+        "gap_S5_S4": 0.0017189857749607684,
+        "robustness": {
+          "block_7": true,
+          "block_14": true,
+          "dm": true
+        }
+      }
+    }
+  ],
+  "with_exclusions_level": "Sin Bronce",
+  "with_exclusions_reasons": {
+    "Bronce": "ci_negative",
+    "Plata": "ci_includes_zero",
+    "Oro": "ratio_ci_includes_1"
+  },
+  "exclusions": [
+    "2017-02-25",
+    "2017-02-26",
+    "2017-07-20"
+  ],
+  "n_excluded_days": 3,
+  "samples": {
+    "Bronce": "2025",
+    "Plata": "2025",
+    "Oro": "2025"
+  },
+  "blocks": [
+    28,
+    7,
+    14
+  ],
+  "seed": 20261215,
+  "B": 2000,
+  "lags": {
+    "version": "noise_clean",
+    "capture_S4_clean": 0.9577656619854833,
+    "capture_S4_noise": 0.9597498328124375,
+    "noise_sd": 0.05,
+    "seed": 20261215
+  },
+  "replica": {},
+  "live_strategy": "S3",
+  "figures": {
+    "diff_S3_S1b": {
+      "estimate": -0.005774532099693557,
+      "lo": -0.010473871093834762,
+      "hi": -0.0017337184364913112,
+      "se": 0.0022727825821802455,
+      "block": 28,
+      "B": 2000
+    },
+    "diff_S4_S3": {
+      "estimate": 0.0029655500608318543,
+      "lo": -0.0009455059097848287,
+      "hi": 0.0069799450940940715,
+      "se": 0.0020090227813707256,
+      "block": 28,
+      "B": 2000
+    },
+    "capture_S4": 0.9583361992282302,
+    "regret_ratio": {
+      "estimate": 1.0156584570267555,
+      "lo": 0.9559438870077896,
+      "hi": 1.0827076862308698,
+      "se": 0.031302827185396676,
+      "block": 28,
+      "B": 2000
+    },
+    "gap_S5_S4": 0.0017189857749607684,
+    "mde": {
+      "S3-S1b": 0.008302563603002126,
+      "S4-S3": 0.007415368721159472,
+      "S5/S4g": 0.07613044284731428
+    }
+  },
+  "capture_2025": {
+    "S1b": 0.9605506782569573,
+    "S3": 0.9548254135043523,
+    "S4": 0.9577656619854833,
+    "S4g": 0.9609008953565429,
+    "S5": 0.9602640671198946
+  },
+  "capture_2026": {
+    "S1b": 0.9570324874416962,
+    "S3": 0.9451441500195721,
+    "S4": 0.9533934925099866,
+    "S4g": 0.9520093652838285,
+    "S5": 0.9450590166611402
+  },
+  "s0r_over_s0": {
+    "2025": 0.9999971486749545,
+    "2026": 1.0000000000000002
+  },
+  "n_days": {
+    "2025": 365,
+    "2026": 334
+  },
+  "tests_green": true,
+  "highs_yalps_ok": true,
+  "frozen": {
+    "k_s3": 4,
+    "s4": "lear+hooks",
+    "s4g": {
+      "name": "S4g",
+      "lam": 0.0,
+      "l2": 0.008144886973076106,
+      "lr": 0.01,
+      "epochs_by_seed": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "s5": {
+      "name": "S5",
+      "lam": 0.10988564387140076,
+      "l2": 0.008144886973076106,
+      "lr": 0.01,
+      "epochs_by_seed": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "main_block": 28,
+    "mde": {
+      "S3-S1b": 0.008302563603002126,
+      "S4-S3": 0.007415368721159472,
+      "S5/S4g": 0.07613044284731428
+    }
+  },
+  "code": {
+    "git_sha": "a6ed3b1e5fc9a8bc98bdfdc10c5fd273c7d7b50a",
+    "modules_sha256": "f0f35cb9840d7facd3408f0aeec489ee4892758ab6b27e551885827393e1d1df"
+  },
+  "prepare": {
+    "periods": {
+      "stop": [
+        "2015-01-01",
+        "2016-03-14"
+      ],
+      "decide": [
+        "2016-03-15",
+        "2016-12-31"
+      ],
+      "test": [
+        "2017-01-01",
+        "2017-12-31"
+      ],
+      "replica": [
+        "2018-01-01",
+        "2018-11-30"
+      ]
+    },
+    "k_s3": 4,
+    "s4": "lear+hooks",
+    "s4g": {
+      "name": "S4g",
+      "lam": 0.0,
+      "l2": 0.008144886973076106,
+      "lr": 0.01,
+      "epochs_by_seed": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "s5": {
+      "name": "S5",
+      "lam": 0.10988564387140076,
+      "l2": 0.008144886973076106,
+      "lr": 0.01,
+      "epochs_by_seed": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "lambda": 0.10988564387140076,
+    "b_hat": {
+      "S3-S1b": 35.50272779424493,
+      "S4-S3": 52.0,
+      "S5-S4g": 15.643464971703638
+    },
+    "main_block": 28,
+    "blocks": [
+      28,
+      7,
+      14
+    ],
+    "n_val": 292,
+    "se_val": {
+      "S3-S1b": 0.003315195822112202,
+      "S4-S3": 0.002960940810488976,
+      "S5/S4g": 0.030398722386385246
+    },
+    "mde": {
+      "S3-S1b": 0.008302563603002126,
+      "S4-S3": 0.007415368721159472,
+      "S5/S4g": 0.07613044284731428
+    },
+    "samples": {
+      "Bronce": "2025",
+      "Plata": "2025",
+      "Oro": "2025"
+    },
+    "validation_capture": {
+      "S1b": 0.9508214388710147,
+      "S3": 0.9460508317262367,
+      "S4": 0.948702599199806,
+      "S4g": 0.9520534520747952,
+      "S5": 0.9492305988252118
+    },
+    "tables": {
+      "s3_k": [
+        {
+          "candidate": "1",
+          "capture": 0.9151495793534288,
+          "regret_usd": 31140.74058735835,
+          "fits": 10
+        },
+        {
+          "candidate": "2",
+          "capture": 0.9411881929058266,
+          "regret_usd": 21584.374175609082,
+          "fits": 10
+        },
+        {
+          "candidate": "4",
+          "capture": 0.9460508317262367,
+          "regret_usd": 19799.749268360265,
+          "fits": 10
+        }
+      ],
+      "s4": [
+        {
+          "candidate": "lear+hooks",
+          "capture": 0.948702599199806,
+          "regret_usd": 18826.530722557378,
+          "fits": 10
+        },
+        {
+          "candidate": "lear",
+          "capture": 0.9484987759056777,
+          "regret_usd": 18901.335399773467,
+          "fits": 10
+        },
+        {
+          "candidate": "lgbm+hooks",
+          "capture": 0.9370340274313922,
+          "regret_usd": 23108.98405273816,
+          "fits": 10
+        },
+        {
+          "candidate": "lgbm",
+          "capture": 0.9334493346190783,
+          "regret_usd": 24424.59319295222,
+          "fits": 10
+        },
+        {
+          "candidate": "mean+hooks",
+          "capture": 0.9481617507253687,
+          "regret_usd": 19025.026167968055,
+          "fits": 10
+        },
+        {
+          "candidate": "mean",
+          "capture": 0.9449080829376649,
+          "regret_usd": 20219.14664211825,
+          "fits": 10
+        }
+      ],
+      "s4g": [
+        {
+          "i": 0,
+          "lam": 0.0,
+          "l2": 0.008144886973076106,
+          "lr": 0.01,
+          "stop_regret": 43.424372690943706,
+          "backtest_regret": 17596.74259267783,
+          "best_epochs": [
+            4,
+            4
+          ]
+        },
+        {
+          "i": 1,
+          "lam": 0.0,
+          "l2": 0.0006447036682716466,
+          "lr": 0.01,
+          "stop_regret": 42.97423058974413,
+          "backtest_regret": 17624.309525201792,
+          "best_epochs": [
+            4,
+            4
+          ]
+        }
+      ],
+      "s5": [
+        {
+          "i": 0,
+          "lam": 0.10988564387140076,
+          "l2": 0.008144886973076106,
+          "lr": 0.01,
+          "stop_regret": 41.97396025639442,
+          "backtest_regret": 18632.75090108223,
+          "best_epochs": [
+            6,
+            6
+          ]
+        },
+        {
+          "i": 1,
+          "lam": 0.10988564387140076,
+          "l2": 0.0006447036682716466,
+          "lr": 0.01,
+          "stop_regret": 42.80651926778402,
+          "backtest_regret": 18757.113722639864,
+          "best_epochs": [
+            6,
+            6
+          ]
+        }
+      ],
+      "lambda": [
+        {
+          "i": 0,
+          "lam": 0.10988564387140076,
+          "l2": 0.008144886973076106,
+          "lr": 0.01,
+          "stop_regret": 41.97396025639442
+        },
+        {
+          "i": 1,
+          "lam": 10.341153754368662,
+          "l2": 0.0006447036682716466,
+          "lr": 0.01,
+          "stop_regret": 43.5555178768488
+        }
+      ]
+    },
+    "code": {
+      "git_sha": "a6ed3b1e5fc9a8bc98bdfdc10c5fd273c7d7b50a",
+      "modules_sha256": "f0f35cb9840d7facd3408f0aeec489ee4892758ab6b27e551885827393e1d1df"
+    }
+  }
+}

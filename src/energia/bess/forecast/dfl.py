@@ -6,8 +6,9 @@ angostas de `features.py` estandarizadas:
     p̂[T, h] = μ + s·(x[T, h]·W[k, h] + b[k, h])
 
 con μ y s la media y la desviación de los precios de entrenamiento. Mismas variables, misma
-ventana, mismo calendario de recalibración (lo decide quien llame a `fit`), mismo presupuesto
-de búsqueda (`twin_search_configs`) y mismas semillas. **Solo cambia la pérdida:**
+ventana, mismo calendario de recalibración (ficha C01: el día 1 de cada mes, con
+`backtest.run(refit="monthly")` y `frozen()`), mismo presupuesto de búsqueda
+(`twin_search_configs`) y mismas semillas. **Solo cambia la pérdida:**
 
 - S4g: MSE (λ = 0);
 - S5: MSE + λ·SPO+ (λ > 0).
@@ -27,9 +28,11 @@ Términos (por muestra = un día objetivo con su adelanto, 24 horas):
 
 **Entrenamiento:** descenso por gradiente (Adam) en NumPy, por lotes de `batch_size`
 muestras (con semilla: inicialización y orden de los lotes), regularización L2 y early
-stopping sobre un período de validación con `patience`. El criterio de early stopping y de
-selección es el mismo para las dos gemelas: el **regret** medio (USD/día) en ese período
-(`stop_metric="regret"`); `"loss"` usa la propia pérdida. Cada gemela promedia los pronósticos
+stopping sobre un período de validación con `patience`. El criterio de early stopping es el
+mismo para las dos gemelas: el **regret** medio (USD/día, LP de 24 h) en ese período
+(`stop_metric="regret"`); `"loss"` usa la propia pérdida. Selección (ficha C01, adenda):
+early stopping y λ con 2023-01-01 → 2024-03-14; selección final por el regret del backtest
+48/24 en 2024-03-15 → 2024-12-31 (`select_twins`). Cada gemela promedia los pronósticos
 de 5 semillas (`seeds`); `predict_members` devuelve cada una para publicar la dispersión.
 
 Los LP de cada lote se resuelven juntos como un LP de bloques diagonales en HiGHS (`highspy`),
@@ -41,15 +44,16 @@ Cumple `contracts.PriceForecaster` (pronostica D y D+1 en la compuerta de D).
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Literal
 
 import numpy as np
 import pandas as pd
 from scipy import sparse
 
+from energia.bess import split
 from energia.bess.battery import REFERENCE, Battery
 from energia.bess.forecast.features import (
     HOURS,
@@ -66,6 +70,16 @@ from energia.bess.optimizer import _lp_matrix
 from energia.features.calendar import DAY_TYPES
 
 DEFAULT_SEEDS = (0, 1, 2, 3, 4)
+# Búsqueda de la ficha C01 (adenda): rangos, semilla y presupuesto (igual para las gemelas).
+SEARCH_SEED = 0
+DEFAULT_BUDGET = 8
+LAM_RANGE = (0.1, 30.0)
+L2_RANGE = (1e-4, 1e-1)
+LR_CHOICES = (0.01, 0.02, 0.05)
+#: Early stopping y λ: 2023-01-01 → 2024-03-14 (validación con clima perfecto).
+STOP_PERIOD = (split.VAL_START, split.VAL_DECIDE_START - timedelta(days=1))
+#: Selección final: regret del backtest 48/24 en la validación que decide.
+SELECT_PERIOD = (split.VAL_DECIDE_START, split.VAL_END)
 BASE_COLUMNS = (
     *PRICE_COLUMNS, "doy_sin", "doy_cos", "is_holiday", *[f"dt_{t}" for t in DAY_TYPES],
 )
@@ -202,6 +216,9 @@ class DFLConfig:
     stop_metric: Literal["regret", "loss"] = "regret"
     battery: Battery = REFERENCE
     seeds: tuple[int, ...] = DEFAULT_SEEDS
+    #: Épocas fijas por semilla ((semilla, épocas), ...): si se dan, no hay early stopping.
+    #: Es lo que usa la recalibración mensual con los hiperparámetros congelados.
+    epochs_by_seed: tuple[tuple[int, int], ...] | None = None
 
 
 @dataclass
@@ -382,12 +399,28 @@ class DFLForecaster:
             self.stop_regret_ = float(np.mean(regret(P, stop.Y, lp, stop.true_sol)))
         self.fitted_until = until
 
+    def frozen(self, name: str | None = None) -> DFLForecaster:
+        """Copia sin ajustar con los hiperparámetros congelados para la recalibración mensual.
+
+        Mismos λ, L2, lr, columnas, ventana y semillas; cada semilla entrena exactamente las
+        épocas que eligió el early stopping de este ajuste y sin período de parada (usa toda la
+        ventana disponible en la compuerta de cada día 1).
+        """
+        if not self.logs_:
+            raise RuntimeError("frozen() necesita un modelo ajustado")
+        ep = tuple((lg.seed, max(1, int(lg.best_epoch))) for lg in self.logs_)
+        cfg = replace(self.config, stop_period=None, stop_days=0, epochs_by_seed=ep)
+        return DFLForecaster(self.lam, cfg, self.hooks, name or self.name)
+
     def _samples_raw(self, table: FeatureTable) -> _Samples:
         return self._samples(table, standardize=False)
 
     def _split(self, target: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         cfg = self.config
-        if cfg.stop_period is not None:
+        if cfg.epochs_by_seed is not None:
+            tr = np.ones(len(target), dtype=bool)
+            st = ~tr
+        elif cfg.stop_period is not None:
             a, b = cfg.stop_period
             st = (target >= a) & (target <= b)
             tr = target < a
@@ -423,7 +456,11 @@ class DFLForecaster:
         log = TrainLog(seed=seed, best_epoch=0, best_score=np.inf)
         best = _Params(params.W.copy(), params.b.copy())
         bad = 0
-        for ep in range(1, cfg.epochs + 1):
+        n_epochs = cfg.epochs
+        if cfg.epochs_by_seed is not None:
+            n_epochs = dict(cfg.epochs_by_seed)[seed]
+            stop = None
+        for ep in range(1, n_epochs + 1):
             perm = rng.permutation(n)
             last = {"mse": np.nan, "spo": np.nan}
             for i in range(0, n - bs + 1, bs):  # lotes completos (el LP en caché es por tamaño)
@@ -434,7 +471,7 @@ class DFLForecaster:
                 )
                 _, g, last = loss_and_grad(params, sub, self.mu_, self.s_, self.lam, cfg.l2, lp)
                 opt.step(params, g)
-            if stop is not None and (ep % cfg.eval_every == 0 or ep == cfg.epochs):
+            if stop is not None and (ep % cfg.eval_every == 0 or ep == n_epochs):
                 score = self._score(params, stop, lp)
                 log.history.append((ep, last["mse"], last["spo"], score))
                 if score < log.best_score - 1e-9:
@@ -446,7 +483,7 @@ class DFLForecaster:
                     if bad >= cfg.patience:
                         break
         if stop is None:
-            best, log.best_epoch = params, cfg.epochs
+            best, log.best_epoch = params, n_epochs
         return best, log
 
     # ------------------------------------------------------------ pronóstico
@@ -487,16 +524,17 @@ def make_twins(
 
 def twin_search_configs(
     base: DFLConfig,
-    budget: int,
-    seed: int = 0,
-    l2_range: tuple[float, float] = (1e-4, 1e-1),
-    lr_choices: Sequence[float] = (0.01, 0.02, 0.05),
-    lam_range: tuple[float, float] = (0.1, 30.0),
+    budget: int = DEFAULT_BUDGET,
+    seed: int = SEARCH_SEED,
+    l2_range: tuple[float, float] = L2_RANGE,
+    lr_choices: Sequence[float] = LR_CHOICES,
+    lam_range: tuple[float, float] = LAM_RANGE,
 ) -> tuple[list[tuple[float, DFLConfig]], list[tuple[float, DFLConfig]]]:
     """Búsqueda aleatoria pareada con el mismo presupuesto para las dos gemelas.
 
     Las `budget` configuraciones comparten L2 y tasa de aprendizaje (mismos sorteos); S4g usa
     λ = 0 y S5 además sortea λ log-uniforme en `lam_range`. Devuelve [(λ, config)] por gemela.
+    Por omisión, los rangos, la semilla (0) y el presupuesto de la adenda de la ficha C01.
     """
     if budget < 1:
         raise ValueError("budget ≥ 1")
@@ -508,24 +546,114 @@ def twin_search_configs(
     return [(0.0, c) for c in cfgs], [(float(x), c) for x, c in zip(lam, cfgs, strict=True)]
 
 
+BacktestRegret = Callable[["DFLForecaster"], float]
+
+
+def _fit_candidate(
+    lam: float,
+    cfg: DFLConfig,
+    history: pd.Series,
+    until: datetime,
+    hooks: Sequence[ExogenousForecast],
+    stop_period: tuple[date, date],
+) -> DFLForecaster:
+    m = DFLForecaster(lam, replace(cfg, stop_period=stop_period, stop_metric="regret"), hooks)
+    m.fit(history, until)
+    return m
+
+
 def select_twin(
     candidates: Sequence[tuple[float, DFLConfig]],
     history: pd.Series,
     until: datetime,
     hooks: Sequence[ExogenousForecast] = (),
+    *,
+    backtest_regret: BacktestRegret,
+    stop_period: tuple[date, date] = STOP_PERIOD,
+    fitted: dict | None = None,
 ) -> tuple[DFLForecaster, pd.DataFrame]:
-    """Ajusta cada candidata y elige la de menor regret en su período de early stopping.
+    """Selección final de una gemela entre las configuraciones de la búsqueda (adenda C01).
 
-    El criterio es el mismo para S4g y S5: regret medio (USD/día, LP de 24 h) del promedio de
-    semillas en el período de early stopping de la configuración. Devuelve el
-    modelo elegido (ya ajustado) y la tabla de la búsqueda.
+    Cada candidata se entrena con lo anterior a `stop_period` (dentro de la ventana) y con
+    early stopping por el regret de `stop_period` (2023-01-01 → 2024-03-14). La elección es por
+    el **regret del backtest 48/24** en la validación que decide, que entrega el gancho
+    `backtest_regret(candidata ajustada)`; el mismo criterio para S4g y S5. `fitted` (opcional)
+    reutiliza candidatas ya ajustadas, con clave (λ, config). Devuelve la elegida y la tabla.
     """
     rows, best, best_score = [], None, np.inf
     for i, (lam, cfg) in enumerate(candidates):
-        m = DFLForecaster(lam, replace(cfg, stop_metric="regret"), hooks)
-        m.fit(history, until)
-        score = m.stop_regret_
-        rows.append({"i": i, "lam": lam, "l2": cfg.l2, "lr": cfg.lr, "regret": score})
+        key = (float(lam), cfg)
+        m = (fitted or {}).get(key) or _fit_candidate(lam, cfg, history, until, hooks, stop_period)
+        score = float(backtest_regret(m))
+        rows.append({
+            "i": i, "lam": lam, "l2": cfg.l2, "lr": cfg.lr,
+            "stop_regret": m.stop_regret_, "backtest_regret": score,
+            "best_epochs": [lg.best_epoch for lg in m.logs_],
+        })
         if score < best_score:
             best, best_score = m, score
+    if best is None:
+        raise ValueError("sin candidatas válidas")
     return best, pd.DataFrame(rows)
+
+
+def choose_lambda(
+    candidates: Sequence[tuple[float, DFLConfig]],
+    history: pd.Series,
+    until: datetime,
+    hooks: Sequence[ExogenousForecast] = (),
+    *,
+    stop_period: tuple[date, date] = STOP_PERIOD,
+) -> tuple[float, pd.DataFrame, dict]:
+    """λ de S5: el de la candidata con menor regret en `stop_period` (2023-01-01 →
+    2024-03-14). Devuelve (λ, tabla, candidatas ajustadas por (λ, config))."""
+    rows, fitted = [], {}
+    for i, (lam, cfg) in enumerate(candidates):
+        if lam <= 0:
+            raise ValueError("choose_lambda es para S5 (λ > 0)")
+        m = _fit_candidate(lam, cfg, history, until, hooks, stop_period)
+        fitted[(float(lam), cfg)] = m
+        rows.append({"i": i, "lam": lam, "l2": cfg.l2, "lr": cfg.lr,
+                     "stop_regret": m.stop_regret_})
+    tab = pd.DataFrame(rows)
+    return float(tab.loc[tab["stop_regret"].idxmin(), "lam"]), tab, fitted
+
+
+@dataclass
+class TwinSelection:
+    s4g: DFLForecaster
+    s5: DFLForecaster
+    lam: float
+    table_s4g: pd.DataFrame
+    table_s5: pd.DataFrame
+    table_lambda: pd.DataFrame
+
+
+def select_twins(
+    base: DFLConfig,
+    history: pd.Series,
+    until: datetime,
+    hooks: Sequence[ExogenousForecast] = (),
+    *,
+    backtest_regret: BacktestRegret,
+    budget: int = DEFAULT_BUDGET,
+    seed: int = SEARCH_SEED,
+    stop_period: tuple[date, date] = STOP_PERIOD,
+) -> TwinSelection:
+    """S4g y S5 según la adenda de C01 (mismo presupuesto y criterio para las dos).
+
+    1. Búsqueda pareada (`twin_search_configs`): `budget` sorteos de (L2, lr), compartidos, y
+       λ log-uniforme en [0,1; 30] para S5; semilla 0.
+    2. λ de S5 (y early stopping de todas): con el regret de `stop_period` (`choose_lambda`).
+    3. Selección final de cada gemela entre las `budget` configuraciones (L2, lr) — con λ = 0
+       en S4g y con el λ del paso 2 en S5 — por el regret del backtest 48/24 en la validación
+       que decide (`select_twin`, gancho `backtest_regret`).
+    """
+    g_cands, s_cands = twin_search_configs(base, budget, seed)
+    lam, tab_lam, fitted = choose_lambda(s_cands, history, until, hooks, stop_period=stop_period)
+    s5_cands = [(lam, cfg) for _, cfg in s_cands]
+    s4g, tab_g = select_twin(g_cands, history, until, hooks, backtest_regret=backtest_regret,
+                             stop_period=stop_period)
+    s5, tab_s = select_twin(s5_cands, history, until, hooks, backtest_regret=backtest_regret,
+                            stop_period=stop_period, fitted=fitted)
+    return TwinSelection(s4g, s5, lam, tab_g, tab_s, tab_lam)

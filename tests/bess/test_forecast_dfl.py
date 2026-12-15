@@ -21,6 +21,7 @@ from energia.bess.forecast.dfl import (
     profit,
     regret,
     select_twin,
+    select_twins,
     spo_plus,
     twin_search_configs,
 )
@@ -186,17 +187,94 @@ def test_twin_search_has_equal_budget_and_shared_draws():
         make_twins(0.0)
 
 
-def test_select_twin_uses_regret_on_stop_period(world):
+def test_search_defaults_are_the_addendum():
+    import inspect
+
+    from energia.bess.forecast import dfl
+
+    sig = inspect.signature(twin_search_configs).parameters
+    assert sig["seed"].default == 0
+    assert sig["lam_range"].default == (0.1, 30.0)
+    assert sig["l2_range"].default == (1e-4, 1e-1)
+    assert tuple(sig["lr_choices"].default) == (0.01, 0.02, 0.05)
+    assert sig["budget"].default == dfl.DEFAULT_BUDGET
+    assert dfl.STOP_PERIOD == (date(2023, 1, 1), date(2024, 3, 14))
+    assert dfl.SELECT_PERIOD == (date(2024, 3, 15), date(2024, 12, 31))
+    assert DFLConfig().seeds == (0, 1, 2, 3, 4)
+
+
+STOP = (date(2019, 8, 1), date(2019, 9, 15))
+
+
+def test_select_twin_uses_backtest_regret_hook(world):
     hist, hook = world
-    base = DFLConfig(
-        columns=("zfc",), epochs=6, eval_every=2, seeds=(0,),
-        stop_period=(date(2019, 8, 1), date(2019, 9, 15)),
-    )
-    _, cands = twin_search_configs(base, budget=2, seed=0)
-    best, tab = select_twin(cands, hist, gate(date(2019, 9, 17)), hooks=(hook,))
-    assert len(tab) == 2 and tab["regret"].notna().all()
-    assert best.stop_regret_ == pytest.approx(tab["regret"].min())
-    assert best.n_stop_ > 0
+    base = DFLConfig(columns=("zfc",), epochs=6, eval_every=2, seeds=(0,))
+    _, cands = twin_search_configs(base, budget=3, seed=0)
+    seen = []
+
+    def fake_regret(m):  # el gancho recibe la candidata ajustada y devuelve su regret
+        seen.append(m)
+        return {0: 5.0, 1: 1.0, 2: 3.0}[len(seen) - 1]
+
+    best, tab = select_twin(cands, hist, gate(date(2019, 9, 17)), hooks=(hook,),
+                            backtest_regret=fake_regret, stop_period=STOP)
+    assert best is seen[1] and tab["backtest_regret"].tolist() == [5.0, 1.0, 3.0]
+    assert tab["stop_regret"].notna().all()
+    # early stopping en el período de parada; entrenamiento solo con lo anterior
+    assert all(m.config.stop_period == STOP for m in seen)
+    assert all(m.n_stop_ > 0 for m in seen)
+
+
+def test_select_twins_lambda_from_stop_period_and_same_budget(world):
+    hist, hook = world
+    base = DFLConfig(columns=("zfc",), epochs=4, eval_every=2, seeds=(0,))
+    calls = []
+
+    def fake_regret(m):
+        calls.append((m.lam, m.config.l2, m.config.lr))
+        return m.config.l2  # elige la de menor L2, para las dos gemelas
+
+    sel = select_twins(base, hist, gate(date(2019, 9, 17)), (hook,),
+                       backtest_regret=fake_regret, budget=3, stop_period=STOP)
+    lam_best = sel.table_lambda.loc[sel.table_lambda["stop_regret"].idxmin(), "lam"]
+    assert sel.lam == lam_best and sel.s5.lam == lam_best and sel.s4g.lam == 0
+    assert len(sel.table_s4g) == len(sel.table_s5) == 3  # mismo presupuesto
+    assert (sel.table_s5["lam"] == lam_best).all()
+    assert sel.s4g.config.l2 == sel.s5.config.l2 == min(c[1] for c in calls)
+    assert len(calls) == 6  # mismo criterio (backtest) para las dos gemelas
+
+
+def test_frozen_trains_fixed_epochs_without_stop_period(world):
+    hist, hook = world
+    cfg = DFLConfig(columns=("zfc",), epochs=10, eval_every=2, seeds=(0, 1), stop_period=STOP)
+    m = DFLForecaster(2.0, cfg, (hook,))
+    m.fit(hist, gate(date(2019, 9, 17)))
+    fz = m.frozen()
+    assert fz.lam == 2.0 and fz.name == "S5"
+    assert fz.config.stop_period is None and fz.config.stop_days == 0
+    assert dict(fz.config.epochs_by_seed) == {lg.seed: max(1, lg.best_epoch) for lg in m.logs_}
+    fz.fit(hist, gate(date(2019, 11, 1)))  # recalibración: toda la ventana, épocas fijas
+    assert fz.n_stop_ == 0 and fz.n_train_ > m.n_train_
+    assert [lg.best_epoch for lg in fz.logs_] == [e for _, e in fz.config.epochs_by_seed]
+    with pytest.raises(RuntimeError):
+        DFLForecaster(0.0, cfg).frozen()
+
+
+def test_twin_backtest_regret_hook_runs_monthly_backtest(world):
+    from energia.bess.backtest import ceiling_global, run
+    from energia.bess.s4 import twin_backtest_regret
+
+    hist, hook = world
+    win = (date(2019, 10, 20), date(2019, 11, 5))
+    cfg = DFLConfig(columns=("zfc",), epochs=4, eval_every=2, seeds=(0,), stop_period=STOP)
+    m = DFLForecaster(0.0, cfg, (hook,))
+    m.fit(hist, gate(win[0]))
+    hook_fn = twin_backtest_regret(hist, REFERENCE, *win, window=win)
+    r = hook_fn(m)
+    s0 = ceiling_global(hist, REFERENCE, *win).margins
+    res = run(m.frozen(), hist, REFERENCE, *win, refit="monthly")
+    assert res.meta["fits"] == ["2019-10-20", "2019-11-01"]
+    assert r == pytest.approx(float((s0 - res.margins).sum()))
 
 
 def test_predict_refuses_model_fitted_after_gate(world):
