@@ -120,3 +120,26 @@ def test_paginacion_deduplica(monkeypatch, tmp_path):
     )
     df = coordinador.fetch_range("x", "v4", date(2025, 1, 1), limit=2, cache_dir=tmp_path)
     assert sorted(df["a"]) == [1, 2, 3]
+
+
+def test_cached_payload_never_contains_key(tmp_path, monkeypatch):
+    """La API v2 repite la query con la clave en `next`: el caché debe enmascararla."""
+    import json as _json
+
+    from energia.ingest import http as _http
+
+    secret = "CLAVE-SECRETA-123"
+
+    class _Resp:
+        status_code = 200
+
+        def json(self):
+            return {"count": 2, "next": f"http://x/?fecha=2020-01-01&user_key={secret}",
+                    "results": [1]}
+
+    monkeypatch.setattr(_http.requests, "get", lambda *a, **k: _Resp())
+    monkeypatch.setattr(_http, "_wait", lambda *_: None)
+    path = tmp_path / "p.json"
+    _http.fetch("http://x/", {"fecha": "2020-01-01"}, path, 0, key=secret)
+    assert secret not in path.read_text(encoding="utf-8")
+    assert _json.loads(path.read_text(encoding="utf-8"))["results"] == [1]

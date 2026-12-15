@@ -74,7 +74,10 @@ REFERENCIA = "QUILLOTA______220"
 QUARTER_COLS = ["barra", "ts_local_inicio", "ts_utc", "cmg_usd_mwh", "version", "descargado_el"]
 HOURLY_COLS = ["barra", "ts_local_inicio", "ts_utc", "cmg_usd_mwh", "n_cuartos", "version",
                "fuente", "descargado_el"]
-FUENTE_PRIORIDAD = {"web": 0, "v4_real": 1, "v4_online": 2}
+# Prioridad en los solapes: web (Real Definitivo) > v4 real > v2 > v4 en línea > CNE.
+FUENTE_PRIORIDAD = {"web": 0, "v4_real": 1, "v2": 2, "v4_online": 3, "cne": 4}
+V2_DIR = INTERIM_DIR / "cmg_v2"
+CNE_PATH = INTERIM_DIR / "cmg_cne_hourly.parquet"
 
 
 # --------------------------------------------------------------------------------------------
@@ -382,17 +385,49 @@ def _parse_fecha(s: pd.Series) -> pd.Series:
     return out.fillna(dmy)
 
 
+def hour_start_to_utc(fecha: pd.Series, hora: pd.Series) -> pd.Series:
+    """Hora local de inicio 0–23 (formato del widget web) → inicio UTC.
+
+    El widget publica siempre 24 filas por día, también en los días de cambio de hora:
+    - día de 23 h (domingo de septiembre): la hora 0 (00:00 local) no existe; el CEN la publica
+      con CMg = 0 en todas las barras (verificado en 2024-09-08). Devuelve NaT y quien llama la
+      descarta: tomarla como un precio cero sería un error.
+    - día de 25 h (sábado de abril): 23:00–23:59 ocurre dos veces y la web trae una sola fila;
+      se toma como la 1.ª aparición (horario de verano, UTC−3), igual que en v4, y la 2.ª queda
+      como hueco. No verificado (no hay día de 25 h en 2024-07-15 → 2024-12-31).
+    Que la web está en hora local con cambio de hora (y no en UTC−4 fijo, como la exportación
+    Qlik de demanda) se verificó con el centroide de las horas con CMg ≤ 1 en Crucero, Atacama
+    y Tarapacá: pasa de 12,16 a 12,99 al cruzar el 2024-09-08.
+    """
+    naive = (pd.to_datetime(fecha.astype(str)).dt.normalize()
+             + pd.to_timedelta(hora.astype(int), unit="h"))
+    local = pd.DatetimeIndex(naive).tz_localize(TZ_LOCAL, ambiguous=np.ones(len(naive), bool),
+                                                nonexistent="NaT")
+    return pd.Series(local.tz_convert("UTC"), index=fecha.index)
+
+
+def _wide_bar_cols(cols: list[str]) -> dict[str, str]:
+    """Columnas del formato ancho que son una de las 8 barras (`ATACAMA_______220`, …)."""
+    out = {}
+    for c in cols:
+        if _norm(c) in {"BARRA", "FECHA", "HORA", "DIA", "VERSION", "ULTIMO DATO DEFINITIVO"}:
+            continue
+        b = match_barra(c)
+        if b:
+            out[c] = b
+    return out
+
+
 def parse_web_export(path: str | Path) -> pd.DataFrame:
     """Exportación del widget Qlik "Costo Marginal Preliminar/Real" → horario de las 8 barras.
 
-    Acepta formato largo (columnas barra, fecha, hora, costo) o ancho (fecha, hora y una
-    columna por barra). Hora 1–24/25 = hora que termina; si la columna empieza en 0 se toma
-    como hora que empieza. Devuelve columnas `HOURLY_COLS` con `fuente = "web"`.
+    Formato real (bajado el 2026-12-15, `cmg_2024.xlsx` … `cmg_2026.xlsx`): **ancho**, con
+    `Fecha` (AAAA-MM-DD), `Versión` ("Real Definitivo"), `Último Dato Definitivo`, `Dia`,
+    `Hora` (0–23, hora local de inicio), `Barra` (vacía) y una columna por barra en USD/MWh
+    (`ATACAMA_______220`, …). Siempre 24 filas por día: ver `hour_start_to_utc`. Se acepta
+    también el formato largo (barra, fecha, hora, costo) y horas 1–24 (hora que termina).
 
-    TODO(C1): aún no hay archivos. Tomás exportará un archivo por año (2018–2026, Real
-    Definitivo, horario, 8 barras) a `data/raw/coordinador/cmg_web/`. Con el primero:
-    confirmar nombres de columnas, formato de fecha y cómo numera las horas en los días de
-    23/25 h, y fijar aquí lo que haga falta (y un test con 3 filas reales).
+    Devuelve `HOURLY_COLS` con `fuente = "web"`. Solo transforma: no calcula estadísticas.
     """
     df = _read_table(Path(path))
     df.columns = [str(c).strip() for c in df.columns]
@@ -400,35 +435,42 @@ def parse_web_export(path: str | Path) -> pd.DataFrame:
     c_fecha, c_hora = _find_col(cols, "fecha"), _find_col(cols, "hora")
     if c_fecha is None or c_hora is None:
         raise ValueError(f"{Path(path).name}: no encuentro fecha/hora en {cols}")
-    c_barra = _find_col(cols, "barra")
     c_ver = _find_col(cols, "version")
-    if c_barra is not None:
+    bar_cols = _wide_bar_cols(cols)
+    c_barra = _find_col(cols, "barra")
+    if c_barra is not None and df[c_barra].isna().all():
+        c_barra = None  # la columna `Barra` del formato ancho viene vacía
+    if bar_cols:  # ancho
+        ids = [c_fecha, c_hora] + ([c_ver] if c_ver else [])
+        long = df.melt(id_vars=ids, value_vars=list(bar_cols), var_name="col",
+                       value_name="costo")
+        long = pd.DataFrame({"barra": long["col"].map(bar_cols), "fecha": long[c_fecha],
+                             "hora": long[c_hora], "costo": long["costo"],
+                             "version": long[c_ver].astype(str) if c_ver else "WEB"})
+    elif c_barra is not None:  # largo
         c_costo = _find_col([c for c in cols if c not in (c_barra, c_fecha, c_hora, c_ver)],
                             "costo")
         if c_costo is None:
             raise ValueError(f"{Path(path).name}: no encuentro la columna de costo en {cols}")
         long = pd.DataFrame({"barra": df[c_barra].map(match_barra), "fecha": df[c_fecha],
-                             "hora": df[c_hora], "costo": df[c_costo]})
-        long["version"] = df[c_ver].astype(str) if c_ver else "WEB"
-    else:  # ancho
-        bar_cols = {c: match_barra(c) for c in cols if c not in (c_fecha, c_hora, c_ver)}
-        bar_cols = {c: b for c, b in bar_cols.items() if b}
-        if not bar_cols:
-            raise ValueError(f"{Path(path).name}: no reconozco barras en {cols}")
-        long = df.melt(id_vars=[c_fecha, c_hora], value_vars=list(bar_cols),
-                       var_name="col", value_name="costo")
-        long = pd.DataFrame({"barra": long["col"].map(bar_cols), "fecha": long[c_fecha],
-                             "hora": long[c_hora], "costo": long["costo"]})
-        long["version"] = df[c_ver].iloc[0] if c_ver else "WEB"
+                             "hora": df[c_hora], "costo": df[c_costo],
+                             "version": df[c_ver].astype(str) if c_ver else "WEB"})
+    else:
+        raise ValueError(f"{Path(path).name}: no reconozco barras en {cols}")
     long = long.dropna(subset=["barra", "fecha", "hora"])
     fecha = _parse_fecha(long["fecha"])
     if fecha.isna().any():
         log.warning("%d filas con fecha ilegible se descartan", int(fecha.isna().sum()))
     long = long.assign(fecha=fecha).dropna(subset=["fecha"])
     hora = _parse_hour(long["hora"])
-    if hora.min() == 0:
-        hora = hora + 1
-    ts = hour_ending_to_utc(long["fecha"].dt.date, hora)
+    if hora.min() == 0 and hora.max() <= 23:
+        ts = hour_start_to_utc(long["fecha"], hora)
+    else:
+        ts = hour_ending_to_utc(long["fecha"].dt.date, hora)
+    n_ghost = int(ts.isna().sum())
+    if n_ghost:
+        log.info("%s: descarto %d filas en hora local inexistente (hora fantasma)",
+                 Path(path).name, n_ghost)
     out = pd.DataFrame({
         "barra": long["barra"].astype(str),
         "ts_utc": ts,
@@ -437,7 +479,7 @@ def parse_web_export(path: str | Path) -> pd.DataFrame:
         "version": long["version"].astype(str),
         "fuente": "web",
         "descargado_el": datetime.fromtimestamp(Path(path).stat().st_mtime, UTC).isoformat(),
-    })
+    }).dropna(subset=["ts_utc"])
     out["ts_local_inicio"] = out["ts_utc"].dt.tz_convert(TZ_LOCAL)
     return out[HOURLY_COLS].sort_values(["barra", "ts_utc"]).reset_index(drop=True)
 
@@ -448,10 +490,12 @@ def parse_web_export(path: str | Path) -> pd.DataFrame:
 
 
 def build_history(web_dir: Path = RAW_WEB_DIR, interim_dir: Path = INTERIM_DIR,
-                  out_path: Path | None = None) -> pd.DataFrame:
-    """Une exportaciones web y horarios v4 en `cmg_hourly.parquet`.
+                  out_path: Path | None = None, v2_dir: Path | None = None,
+                  cne_path: Path | None = None) -> pd.DataFrame:
+    """Une exportaciones web, v4 (real y en línea), v2 y CNE en `cmg_hourly.parquet`.
 
-    Prioridad por (barra, ts_utc): web (Real Definitivo) > v4 real > v4 en línea.
+    Prioridad por (barra, ts_utc): `FUENTE_PRIORIDAD` (web > v4 real > v2 > v4 en línea >
+    CNE). Solo une y ordena: no calcula estadísticas de precios.
     """
     out_path = Path(out_path or Path(interim_dir) / "cmg_hourly.parquet")
     parts: list[pd.DataFrame] = []
@@ -467,6 +511,15 @@ def build_history(web_dir: Path = RAW_WEB_DIR, interim_dir: Path = INTERIM_DIR,
     for res in RESOURCES:
         for f in sorted((Path(interim_dir) / f"cmg_{res}" / "hourly").glob("*.parquet")):
             parts.append(pd.read_parquet(f))
+    from energia.ingest import cmg_v2  # import local: cmg_v2 importa este módulo
+
+    v2 = cmg_v2.load_hourly(Path(v2_dir) if v2_dir else Path(interim_dir) / "cmg_v2")
+    if not v2.empty:
+        log.info("v2: %d filas horarias", len(v2))
+        parts.append(v2)
+    cne = Path(cne_path) if cne_path else Path(interim_dir) / CNE_PATH.name
+    if cne.exists():
+        parts.append(pd.read_parquet(cne))
     parts = [p for p in parts if not p.empty]
     if not parts:
         hist = pd.DataFrame(columns=HOURLY_COLS)

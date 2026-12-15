@@ -65,9 +65,11 @@ def _gaps(ts: pd.Series) -> tuple[int, list[str]]:
     if missing.empty:
         return 0, []
     # agrupar en tramos consecutivos
+    ns = missing.asi8
     runs, start, prev = [], missing[0], missing[0]
-    for t in missing[1:]:
-        if t - prev != pd.Timedelta(hours=1):
+    for k in range(1, len(missing)):
+        t = missing[k]
+        if ns[k] - ns[k - 1] != 3_600_000_000_000:
             runs.append((start, prev))
             start = t
         prev = t
@@ -202,6 +204,14 @@ def build_report(df: pd.DataFrame) -> str:
                 f"desde {df['ts_local_inicio'].min():%Y-%m-%d %H:%M} hasta "
                 f"{df['ts_local_inicio'].max():%Y-%m-%d %H:%M} (hora local); por fuente: "
                 f"{fuentes}.\n")
+    if "fuente" in df:
+        cov = df.groupby("fuente").agg(
+            horas=("ts_utc", "size"), barras=("barra", "nunique"),
+            primera=("ts_local_inicio", "min"), ultima=("ts_local_inicio", "max")).reset_index()
+        cov["primera"] = cov["primera"].dt.strftime("%Y-%m-%d %H:%M")
+        cov["ultima"] = cov["ultima"].dt.strftime("%Y-%m-%d %H:%M")
+        head.append("\nCobertura por fuente (después de la prioridad web > v4 real > v2 > "
+                    "v4 en línea > CNE; hora local):\n\n" + _md_table(cov))
     integ, alerts = integrity(df)
     stats = price_stats(df)
     al = ["## Alertas abiertas\n"]
