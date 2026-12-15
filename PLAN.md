@@ -1054,9 +1054,11 @@ Agregado el 2026-12-15 (v4.1). Base: los informes `docs/investigacion/bess/01`�
 | Energy-Charts (Fraunhofer, 2026) | Simulador de arbitraje en Alemania; mismo formato de paneles | — |
 | Chile | DNV publica precios de captura semanales; Vinken/PUC muestra la canibalización del spread nocturno | **No encontré ningún % del techo publicado para el SEN** |
 
+Las cifras de esta tabla no son comparables entre sí: Italia es sin pérdidas ni desgaste, PJM es un dispositivo de 12 h y ERCOT incluye servicios complementarios. No son vara numérica para el 80 % de C.10.
+
 **Lecciones:** (1) para el arbitraje importa más el **orden** de las horas que el nivel del precio: el MAE se correlaciona poco con el ingreso (Maciejowska et al. 2026; Lipiecki y Weron 2026). (2) Los modelos fundacionales (Chronos, TimesFM) empatan con los tradicionales en precios, no ganan. (3) No hay evidencia limpia de que el aprendizaje por refuerzo supere a un LP con buen pronóstico. (4) Lo más moderno y defendible es el **decision-focused learning** (pronóstico entrenado con la pérdida de la decisión, estilo SPO+).
 
-**Mi aporte:** primer % del techo medido para el SEN, con barras, años y estrategias comparables; una estrategia DFL pre-registrada contra su gemela entrenada con MSE; registro sellado en vivo; un simulador público.
+**Mi aporte:** un % del techo medido para el SEN (no encontré ninguno publicado; búsqueda del 2026-12-15), con barras, años y estrategias comparables; una estrategia DFL pre-registrada contra su gemela entrenada con MSE; registro sellado en vivo; un simulador público.
 
 ## C.2 Datos
 
@@ -1088,7 +1090,7 @@ Para cada día D, con horizonte de **48 h que ejecuta solo las primeras 24**:
 
 | Parámetro | Defecto | Rango del simulador |
 |---|---|---|
-| Potencia | 9 MW | 1–200 MW (el margen escala linealmente con la potencia) |
+| Potencia | 9 MW | 1–9 MW (sobre 9 MW no hay autodespacho; el simulador muestra también el resultado por MW, con un aviso) |
 | Duración | 4 h | 1–8 h |
 | Eficiencia ida y vuelta (AC-AC) | 85 % | 70–95 % |
 | Desgaste κ | 10 USD/MWh descargado | 0–50 |
@@ -1101,45 +1103,83 @@ Para cada día D, con horizonte de **48 h que ejecuta solo las primeras 24**:
 
 | Id | Estrategia | Información |
 |---|---|---|
-| S0 | **Techo**: LP con los precios reales | Perfecta (no realizable) |
-| S1 | **Regla simple**: carga en un bloque solar fijo y descarga en el bloque nocturno de mayor precio típico, ambos fijados con datos de ajuste | Ninguna diaria |
-| S2 | **Precios de ayer** (último día completo disponible a la compuerta, o sea D−2) + LP | Compuerta |
-| S3 | **Pronóstico ingenuo**: misma hora y mismo tipo de día, mediana de las k semanas anteriores + LP | Compuerta |
-| S4 | **Mi estrategia**: pronóstico propio (LEAR y LightGBM con demanda del Proyecto B, solar pronosticado de Single Runs, calendario y CMg en línea rezagado) + LP | Compuerta |
-| S5 | **Decision-focused**: el mismo modelo de S4 afinado con una pérdida híbrida MSE + regret (SPO+ con el LP) | Compuerta |
+| S0 | **Techo**: LP único sobre todo el período evaluado con los precios reales (s inicial = 0, energía final valorada a 0). Se reporta además el techo rodante 48/24 y su diferencia | Perfecta (no realizable) |
+| S1a | **Regla simple congelada**: por barra y duración, carga a potencia P durante las ⌈h/η_c⌉ horas consecutivas de menor precio medio y descarga en las h de mayor precio medio, fijadas con el ajuste | Ninguna diaria |
+| S1b | **Regla simple recalibrada** el día 1 de cada mes con los 365 días anteriores disponibles en la compuerta. **Bronce y el titular comparan contra S1b** | Compuerta |
+| S2 | **Último día disponible (D−2)** + LP; un lunes copia al sábado | Compuerta |
+| S3 | **Pronóstico ingenuo**: mediana de la misma hora y mismo tipo de día de las k semanas anteriores + LP (k se elige en la validación que decide) | Compuerta |
+| S4 | **Mi estrategia**: pronóstico propio (LEAR y LightGBM con demanda pronosticada del Proyecto B, solar pronosticado de Single Runs, calendario y rezagos de CMg) + LP | Compuerta |
+| S4g | **Gemela de S5** entrenada con MSE: misma arquitectura diferenciable (lineal por hora o red chica), variables, ventanas, recalibración, presupuesto de búsqueda y semillas que S5 | Compuerta |
+| S5 | **Decision-focused**: S4g con pérdida MSE + λ·SPO+ (λ > 0) | Compuerta |
 | S6 *(opcional)* | PCP de D−2 del Coordinador + LP | Compuerta |
-| R | **Batería real** (BESS del Desierto) valorizada contra el CMg de su barra, normalizada por MW | Ex post; referencia |
+| R | **Batería real** (BESS del Desierto) con su propio techo (sus parámetros y su barra). Es descriptiva: "no decide su despacho"; la despacha el Coordinador | Ex post |
+
+**Horizonte de 48 h.** En las horas 25–48, S2 repite D−2; S3 usa su mediana para el tipo de día de D+1; S4, S4g y S5 usan su propio pronóstico de D+1 emitido en la misma compuerta. Todas las estrategias parten con s = 0 el primer día del período. El margen es siempre neto de κ, techo incluido.
+
+**DFL (S4g y S5).** Ambas se seleccionan con el mismo criterio (regret en la validación que decide). Entrenan en el ajuste; el early stopping y λ se fijan en 2023-01-01 → 2024-03-14; la selección final, en 2024-03-15 → 2024-12-31; nada de 2025 en adelante. Cada una usa 5 semillas fijas y se evalúa el promedio de sus pronósticos; se publica la dispersión entre semillas. S5 se entrena y se juzga solo en la configuración confirmatoria. Desenlace negativo, redactado antes: "afinar con la pérdida de la decisión no redujo el regret frente a su gemela (cociente x, IC [a, b])".
 
 ## C.5 Validación
 
-1. **Compuerta y `disponible_desde`:** toda variable del pronóstico de precios la lleva. A las 08:00 de D−1 se conoce el CMg en línea hasta el final de D−2, nada de D−1. Hay test de compuerta y **mutante de fuga con control de poder**, igual que en B.
-2. **Walk-forward día a día:** el estado de carga se encadena entre días con lo ejecutado, no con lo planeado.
-3. **Particiones** (se fijan en `src/energia/bess/split.py` antes de mirar precios):
+1. **Compuerta y `disponible_desde`:** toda variable del pronóstico de precios la lleva. A las 08:00 de D−1 se conoce el CMg hasta el final de D−2 y nada de D−1. Hay test de compuerta y **mutante de fuga con control de poder**, igual que en B.
+2. **Versión del CMg en los rezagos (I1):**
+   - en la prueba 2025 y en la réplica 2026, los rezagos salen del **CMg en línea** (TSV mensual de la web, descarga manual) y solo la liquidación usa el definitivo;
+   - si no se consigue el en línea, sensibilidad pre-declarada: se miden en vivo 60 días de revisión en línea → definitivo por hora y se repite el backtest con ese ruido inyectado. Si la captura de S4 baja más de 1 punto, el titular usa la cifra con ruido;
+   - la web dice qué versión se usó.
+3. **Walk-forward día a día:** el estado de carga se encadena con lo ejecutado.
+4. **Particiones** (`src/energia/bess/split.py`, fijadas antes de mirar precios):
    - ajuste: 2018-01 a 2022-12;
-   - validación: 2023-01 a 2024-12;
-   - **prueba final: 2025-01-01 a 2025-12-31, mirada una sola vez** con `/prueba-final`;
-   - después de eso, el vivo.
-   Los resultados se reportan por año además de en total, para mostrar el efecto de las baterías (2024 contra 2025–2026).
-4. **Estadística:** diferencias pareadas por día del margen (S4 − S3, S4 − S1, S5 − S4) con IC por bootstrap de bloques semanales (B y semilla fijos) y un esquema mensual como robustez; Diebold-Mariano sobre la pérdida diaria (regret), con HAC. Las redacciones de todos los desenlaces se escriben antes, en la ficha.
-5. **Métricas del pronóstico de precios** (secundarias): MAE, rMAE contra el ingenuo, y métricas de orden (Spearman intradía, acierto de la hora mínima y de la máxima).
-6. **Tests del optimizador:**
-   - con precio constante no opera;
-   - con η = 100 % y κ = 0, iguala la solución analítica de un caso chico;
-   - el SoC nunca sale de sus límites;
-   - nunca carga y descarga a la vez;
-   - el margen escala linealmente con la potencia;
-   - HiGHS (Python) y YALPS (navegador) dan el mismo margen en 30 días aleatorios, con diferencia < 0,01 %.
-7. **Auditoría:** ningún número a la web sin `/auditar`, que revisa también el HTML publicado.
+   - validación con clima perfecto: 2023-01-01 a 2024-03-14 (se reporta, no decide);
+   - **validación que decide: 2024-03-15 a 2024-12-31** (292 días con clima y demanda fieles);
+   - **prueba final: 2025-01-01 a 2025-12-31**, confirmatoria, mirada una sola vez;
+   - **réplica de régimen actual: 2026-01-01 a 2026-11-30**, igual de intocable. Se abre en el mismo acto que la prueba, con el mismo candidato congelado y sin reajustar nada entre ambas. No decide Bronce–Oro (salvo el escape de potencia de C.10); responde "¿se sostiene con 5 GW de baterías?";
+   - **vivo:** solo días con plan sellado por commit antes de la compuerta.
+5. **Fidelidad de las variables (B3):**
+   - antes del 2024-03-14 el clima es observado o reanálisis y se etiqueta "clima perfecto";
+   - la demanda de B que entra a S4 es siempre **fuera de muestra**: pronósticos walk-forward de una versión de B congelada con SHA. Donde eso no exista, se usa el ingenuo semanal de demanda con compuerta, nunca valores en muestra;
+   - se publica la ablación de S4 sin clima ni demanda (solo rezagos de CMg y calendario), que es fiel en todo el período.
+6. **Uso de pronósticos de B en 2025–2026 (I7):**
+   - versión de B congelada con SHA **antes** de generarlos;
+   - serie `demanda_sin_sae` en todo el período;
+   - C nunca calcula el error de esa demanda desde 2025-04, y la ablación con y sin demanda se publica solo para el año entero;
+   - se registra en `reports/miradas.json` ("mirada C: pronósticos de B generados sin métrica de demanda");
+   - la prueba de C se abre después de congelar el candidato de B.
+7. **Nada de estadísticas de precios de 2025 en adelante antes de abrir la prueba (B4):**
+   - solo chequeos de **integridad**: filas por día, huecos, duplicados, mínimo ≥ 0, cambio de hora. Se registran como "mirada Q (solo integridad)";
+   - las horas en cero, los spreads y el techo por año se calculan hasta 2024-12-31 (`check_price_stats_day`);
+   - HC1 se completa al abrir la prueba.
+8. **Estadística:**
+   - captura como **razón de sumas**, nunca promedio de razones diarias;
+   - IC 95 % por bootstrap circular pareado de bloques de 7 días (principal), con robustez de 14 y 28 días y el chequeo de Politis-White en validación: si b > 7, el bloque principal sube al múltiplo de 7 siguiente, antes de abrir. B = 10.000 y semilla fija;
+   - DM con HAC (Bartlett, L = 7) como contraste de implementación: es el mismo test que la diferencia pareada de márgenes;
+   - las redacciones de todos los desenlaces se escriben antes, en la ficha.
+9. **Exclusiones (lista cerrada, SINTESIS D12):** 25 y 26-02-2025 (apagón) y eventos EAF/ENS. Se reporta con y sin; decide "sin". Se publica qué fracción del techo anual aportan los 10 días de mayor techo. Los días con techo < 1 USD/MW se cuentan y se publican, pero nunca entran como razón diaria.
+10. **Métricas del pronóstico de precios** (secundarias): MAE, rMAE contra el ingenuo, y métricas de orden (Spearman intradía, acierto de la hora mínima y de la máxima).
+11. **Tests del optimizador:**
+    - con precio constante no opera;
+    - con η = 100 % y κ = 0, iguala la solución analítica de un caso chico;
+    - el SoC nunca sale de sus límites;
+    - nunca carga y descarga a la vez;
+    - el margen escala linealmente con la potencia;
+    - HiGHS (Python) y YALPS (navegador) coinciden en 30 días aleatorios, con diferencia < 0,01 %.
+12. **Auditoría:** ningún número a la web sin `/auditar`, que revisa también el HTML publicado.
 
 ## C.6 Hipótesis (una ficha cada una, en `docs/experimentos/`)
 
-- **HC1:** el techo en una barra del norte cae entre 2023 y 2025 por la compresión del spread nocturno.
-- **HC2:** la regla simple captura ≥ 60 % del techo (la forma solar se repite mucho).
-- **HC3:** S3 supera a S1 por ≥ 3 puntos de captura.
-- **HC4:** S4 supera a S3 por ≥ 2 puntos de captura, y mejora más las métricas de orden que el MAE.
-- **HC5:** la correlación de rango intradía explica mejor el margen diario que el MAE.
-- **HC6 (DFL):** S5 reduce el regret ≥ 10 % frente a S4 aunque empeore el MAE. Si no lo logra, se publica como resultado negativo.
-- **HC7:** 48 h con ejecución de 24 h captura más que 24 h con SoC final igual al inicial.
+**Confirmatorio** (3 contrastes en secuencia fija, en la configuración confirmatoria de C.10, sin corrección adicional porque la cadena se detiene al primer fallo):
+- **HC3:** S3 − S1b > 0;
+- **HC4:** S4 − S3 > 0 y ≥ 2 puntos;
+- **HC6:** regret(S5) / regret(S4g) ≤ 0,90.
+
+**Secundario con Holm** (familia de 6): los mismos tres contrastes en Quillota 220 y Charrúa 220.
+
+**Descriptivo** (IC sin lenguaje de significancia):
+- **HC1:** el techo por año, 2023–2026;
+- **HC2:** la captura de la regla simple;
+- **HC5:** la correlación de rango intradía contra el MAE como explicación del margen diario;
+- **HC7:** 48/24 contra 24 h con SoC final igual al inicial;
+- otras barras, duraciones, años, la batería real y todo desglose.
+
+Ninguna frase de la web dice "significativo" fuera de las dos primeras familias.
 
 ## C.7 Operación en vivo
 
@@ -1151,7 +1191,7 @@ Para cada día D, con horizonte de **48 h que ejecuta solo las primeras 24**:
 
 Astro + Tailwind + ECharts, con taste-skill: sobria, móvil primero, claro y oscuro, español y primera persona. Pie: "Hecho por Tomás Jarufe · tjarufe@usm.cl".
 
-1. **Titular con un número**, solo después de la auditoría: "Con mi estrategia, una batería de X MW habría ganado $Y entre [fecha] y [fecha], el Z % del máximo posible".
+1. **Titular con un número**, solo después de la auditoría: "Si una batería de 9 MW hubiera podido decidir sola en 2025 (la norma que lo permite es de 2026), mi estrategia habría capturado el Z % del valor del arbitraje de energía con información perfecta: un margen de $Y por MW". Al lado va la cifra de la réplica 2026. Se dice "margen", no "ganancia".
 2. **"Un día en la vida de una batería":**
    - una sola instancia de ECharts con 3 grillas alineadas por hora (`axisPointer.link`): precio, barras de carga hacia abajo y de descarga hacia arriba, y nivel de la batería;
    - controles HTML propios: reproducir, selector de fecha, y saltos a día típico, día nublado, mejor y peor día;
@@ -1161,7 +1201,7 @@ Astro + Tailwind + ECharts, con taste-skill: sobria, móvil primero, claro y osc
    - **YALPS** (4 KB) en un Web Worker recalcula el valor exacto y el día en la vida: 365 LP diarios en ~36 ms;
    - HiGHS-wasm (1,35 MB) solo si hiciera falta un año encadenado.
 
-   Salidas: margen anual, ciclos por año, % del techo y años para recuperar la inversión que escribe el visitante.
+   Salidas: margen anual, ciclos por año y % del techo. Los años para recuperar la inversión se muestran solo como "si el año X se repitiera durante toda la vida útil", al lado del mismo cálculo con el año más reciente.
 4. **"Cuánto habría ganado":** curva acumulada de techo, mi estrategia y regla simple, con la brecha sombreada. Debajo, "el costo de equivocarse": los días en que falló el pronóstico y cuánto costó.
 5. **Preguntas con respuesta en datos:** ¿2 o 4 horas?; ¿en qué barra rinde más?; ¿cómo cambió el margen año a año con la entrada de baterías?; ¿cuántos días al año conviene no usarla?
 6. **Registro en vivo** con el enlace al commit.
@@ -1182,14 +1222,40 @@ Astro + Tailwind + ECharts, con taste-skill: sobria, móvil primero, claro y osc
 - **Evals publicadas:** 60–100 preguntas, incluidas preguntas fuera de dominio que debe rechazar. Se publican la tasa de acierto del LLM contra las reglas, la latencia (mediana y p95) y el costo por consulta.
 - Se llama "interfaz en lenguaje natural al optimizador", no "agente".
 
-## C.10 Criterios de éxito (se fijan una vez al cerrar C3, en validación)
+## C.10 Criterios de éxito
+
+**Configuración confirmatoria** (fijada el 2026-12-15, antes de descargar precios; no se cambia):
+- barra **Crucero 220**;
+- batería de 9 MW / 36 MWh (4 h), η = 85 %, κ = 10 USD/MWh descargado, SoC 0–100 %;
+- horizonte de 48 h con ejecución de 24 h, paso horario, liquidación con el CMg Real Definitivo;
+- muestra: la prueba final completa menos las exclusiones de C.5.9.
+
+Todo lo demás es **descriptivo**.
+
+**Definiciones.**
+- M_s(d) = Σ_t p_t·(d_t − c_t) − κ·Σ_t d_t, con los precios reales y lo ejecutado por s.
+- Captura de s = Σ_d M_s(d) / Σ_d M_S0(d).
+- Diferencia de captura entre a y b = Σ_d [M_a(d) − M_b(d)] / Σ_d M_S0(d).
+- Regret de s = Σ_d [M_S0(d) − M_s(d)].
+- IC 95 % por bootstrap circular pareado de bloques de 7 días (cada día arrastra los márgenes de todas las estrategias y del techo; la razón se recalcula en cada réplica), con B = 10.000, semilla fija y percentil.
+- Robustez: bloques de 14 y 28 días, y DM con HAC. Si discrepan en el signo o en la exclusión del cero, el nivel se redacta "con reserva".
+- Un límite del IC a menos de 0,05·SE del umbral se redacta "no se distingue (límite)".
+
+**Niveles** (jerárquicos; se prueban en orden, cada uno al 5 % bilateral, y la cadena se detiene en el primero que falla):
 
 | Nivel | Criterio |
 |---|---|
-| Bronce | Optimizador con todos los tests; techo reproducido por dos solvers (HiGHS y YALPS); S3 > S1 con IC que excluye el cero en la prueba final |
-| Plata | S4 ≥ 80 % del techo en la prueba final y S4 − S3 ≥ 2 puntos, con IC que excluye el cero |
-| Oro | Plata + S5 con regret ≤ 0,9 × el de S4 (IC que excluye el cero) |
-| Platino | 3 meses de vivo con planes sellados y liquidados, con captura dentro de 5 puntos de la de validación |
+| Bronce | Tests de C.5.11 en verde; techo confirmatorio reproducido por HiGHS y YALPS a < 0,01 %; límite inferior del IC de **S3 − S1b** > 0 |
+| Plata | Captura puntual de S4 ≥ **80 %**; límite inferior del IC de **S4 − S3** > 0; diferencia puntual ≥ **2 puntos** |
+| Oro | Plata + regret(S5) / regret(S4g) puntual ≤ **0,90**, con límite superior del IC < 1; la captura puntual de S5 no queda más de 1 punto bajo la de S4 |
+| Platino | 183 días de vivo con ≥ 97 % de los planes sellados antes de las 08:00 (un día sin sello se liquida con el plan de S3); S4 − S3 puntual > 0 en vivo, e IC > 0 en el agrupado prueba + réplica 2026 + vivo |
+
+**Congelamiento.** Al cerrar C3 se permite **una sola** revisión de los umbrales numéricos (80 %, 2 puntos, 0,90), por escrito, con la razón y el SE medido en la validación que decide. No se pueden cambiar la configuración, el estimando, el bloque ni el orden. Después quedan fijos con su SHA.
+
+**Potencia** (se anota antes de abrir):
+- SE_prueba = SE_val·√(n_val/365) y MDE = 2,8·SE;
+- la revisión estima un MDE de 2 a 4 puntos para S4 − S3. Con un efecto real de 2 puntos, Plata se cumpliría entre el 15 % y el 45 % de las veces;
+- si el MDE de S4 − S3 supera 2 puntos, o el de S5/S4g supera el 10 %, la ficha lo dice antes de abrir, y el análisis confirmatorio de ese nivel pasa a ser el agrupado prueba 2025 + réplica 2026.
 
 **Si no se cumplen:** el valor del arbitraje por barra y año, la regla simple como vara y el costo de equivocarse siguen siendo un resultado publicable y honesto.
 
@@ -1199,14 +1265,14 @@ Astro + Tailwind + ECharts, con taste-skill: sobria, móvil primero, claro y osc
 |---|---|---|
 | C0 | Investigación (8 informes) + esta sección del PLAN | Plan escrito, revisado y con commit |
 | C1 | Ingesta de CMg (exportaciones web + v4 en línea y real) + reporte de calidad (huecos, mínimo ≥ 0, cambio de hora, horas en cero por barra y año) | `make bess-data` y `make bess-data-report` sin alertas abiertas |
-| C2 | Optimizador (Pyomo + HiGHS) con todos los tests de C.5.6 + techo por barra y año | `make bess-test` en verde; techo por barra y año reproducido con YALPS |
-| C3 | S1, S2, S3, S4 (y S6 si hay datos) en walk-forward con compuerta; fichas HC2–HC4; criterios C.10 congelados | Tabla reproducible `make bess-eval` en validación, auditada |
+| C2 | Optimizador (Pyomo + HiGHS) con todos los tests de C.5.11 + techo por barra y año hasta 2024 | `make bess-test` en verde; techo por barra y año reproducido con YALPS |
+| C3 | S1a, S1b, S2, S3, S4 (y S6 si hay datos) en walk-forward con compuerta; fichas HC3 y HC4; potencia anotada; umbrales de C.10 revisados una vez y congelados | Tabla reproducible `make bess-eval` en validación, auditada |
 | C4 | Análisis: duración, barra, año a año, días sin operar, batería real; DFL (S5, HC6) | Fichas cerradas con revisión estadística |
 | C5 | Página web con simulador, día en la vida y curva acumulada | Playwright: carga, cada gráfico con datos, las barras responden, capturas en 390 y 1440 px, claro y oscuro; auditoría del HTML |
 | C6 | Vivo: `bess-plan` y `bess-settle` | Primer plan sellado antes de la compuerta y liquidado |
 | C7 | Chat estilo OptiGuide con evals | Evals publicadas; costo y latencia medidos |
 
-La prueba final (2025) se mira una sola vez, entre C4 y C5, con el mismo protocolo de dos fases del Proyecto B.
+La prueba final (2025) y la réplica (2026-01 a 2026-11) se abren una sola vez y en el mismo acto, entre C4 y C5, con el protocolo de dos fases del Proyecto B y después de congelar el candidato de B que alimenta a S4. Revisión del diseño: `docs/investigacion/bess/REVISION.md` (acepta con reservas; sus 4 bloqueantes y 11 importantes quedaron incorporados el 2026-12-15).
 
 ## C.12 Referencias
 
