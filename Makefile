@@ -17,3 +17,6 @@ lint: ## Ruff
 	uv run ruff check src tests
 
 check: lint test-fast ## Lint + tests rápidos
+
+bess-test: ## Tests del Proyecto C
+	uv run pytest -q tests/bess
