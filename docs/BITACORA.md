@@ -1,17 +1,45 @@
 # Bitácora — energia-demanda
 
 ## Estado actual
-- **Proyecto B** (demanda): B2–B5 hechos (serie objetivo con disponibilidad, clima Single Runs, calendario, baselines,
-  evaluación). Abierto: **qué serie evalúa el Coordinador** (informe 12: suma de retiros, no `demanda_sistema_real` v2);
-  verificación del MAPE oficial en curso. Sin fichas de experimento todavía.
-- **Proyecto C** (baterías): **C0 cerrada** (8 informes + PLAN v4.1, sección PROYECTO C). En curso: C1 (ingesta CMg) y
-  C2 (optimizador). Revisión estadística del diseño en curso.
-- Pendiente de Tomás: (1) exportar del widget Qlik del CEN "Costo Marginal Preliminar/Real" un archivo por año
-  2018–2026 (filtros por defecto: horaria, Real Definitivo, 8 barras de 220 kV) a `data/raw/coordinador/cmg_web/`;
-  (2) decidir si envía `docs/solicitud_cen.md` (el informe 12 la sigue recomendando).
+- **Proyecto B** (demanda): B2–B5 hechos. Abierto: la serie que evalúa el Coordinador. Los retiros R + L + L_D tienen el nivel correcto, pero el MAPE oficial no se reproduce con el v4 ni con la programada v2 (otra emisión). Sin fichas de experimento todavía.
+- **Proyecto C** (baterías): todo construido y probado con datos sintéticos. 281 tests rápidos en verde; CI en verde.
+  - C0: investigación + PLAN v4.1 + revisión estadística incorporada.
+  - C1: ingesta de CMg v4.
+  - C2: optimizador.
+  - C3: estrategias S0–S3, backtest con recalibración y evaluación de C.10.
+  - C3/C4: S4 (LEAR/LightGBM) y las gemelas S4g/S5 (SPO+).
+  - C5: web con simulador, exportador y redacción revisada.
+  - C6: vivo, apagado.
+  - C7: interfaz en lenguaje natural sin desplegar; reglas: 75 % en el set ciego.
+  - Ficha **C01** pre-registrada, con revisión del diseño (acepta con reservas) y dos adendas, y `confirm.py` listo.
+- **En segundo plano:** la historia de `costo-marginal-real/v4` desde 2024-07-15 (lenta: ~15 días por hora, con 403/404 al azar; los días fallidos se rellenan con una segunda pasada) y las series v2 de demanda.
+- **Bloqueado en Tomás:**
+  1. Exportar del widget Qlik del CEN "Costo Marginal Preliminar/Real" un archivo por año, 2018–2026 (filtros por defecto), a `data/raw/coordinador/cmg_web/`. Sin eso no hay ajuste ni validación de C (2018-01 → 2024-07).
+  2. Encender el vivo: llave de despliegue en `energia-datos`, secret `DATA_REPO_KEY`, variables `DATA_REPO` y `BESS_LIVE_ENABLED` (`docs/vivo_bess.md`).
+  3. C7: cuenta de Cloudflare y clave de API en un workspace con tope de US$ 5 (`workers/c7-proxy/README.md`).
+  4. Decidir si envía `docs/solicitud_cen.md`, ampliada con la emisión exacta del pronóstico evaluado.
+  5. Elegir la licencia del repo (no hay LICENSE).
 
 ## Registro
 
+
+### 2026-12-15 (noche) — Proyecto C construido de punta a punta con datos sintéticos
+- **Revisión del diseño de C** (fable, "acepta con reservas"): 4 bloqueantes y 11 importantes incorporados al PLAN:
+  - réplica 2026 protegida;
+  - validación que decide 2024-03-15 → 2024-12-31;
+  - nada de estadísticas de precios de 2025 en adelante;
+  - S1b recalibrada;
+  - gemela S4g;
+  - criterios en Crucero 220 con cadena jerárquica;
+  - encuadre de la web.
+- Construido y verificado (cada entrega con tests y commit): optimizador, ingesta de CMg v4 (`limit` 18.000, 9 llamadas por día, sin filtro por barra), estrategias, backtest, evaluación, pronosticadores S4/S4g/S5, web, exportador, vivo y C7.
+- **Ficha C01** pre-registrada antes de mirar precios. La revisión de su diseño (acepta con reservas, 17 correcciones) quedó incorporada en dos adendas y en el código (`confirm.py`).
+- Decisiones de la sesión principal:
+  - el `Oracle` no lee días protegidos;
+  - el vivo no publica precios pronosticados mientras usen la réplica;
+  - los workflows del vivo están condicionados a `BESS_LIVE_ENABLED`;
+  - el set ciego de C7 queda congelado como prueba.
+- La extracción automática por el motor de Qlik la bloqueó el modo automático; queda como exportación manual de Tomás.
 ### 2026-12-15 (tarde) — Prueba de la serie evaluada por el Coordinador (8 y 21 de dic-2024)
 - Retiros R + L + L_D de `demanda-real-estimada/v4` sumados por hora (`src/energia/data/retiros.py`; informe
   `reports/b_mape_retiros_2024-12.md`). Es la serie con el nivel correcto (sesgo −3,6 % el día 8, como dice el
