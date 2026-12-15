@@ -5,12 +5,14 @@ description = "Pronóstico horario day-ahead de la demanda del SEN contra el pro
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "duckdb>=2.0.1",
+    "highspy>=1.16.1",
     "holidays>=0.110",
     "lightgbm>=4.7.0",
     "numpy>=2.5.5",
     "openpyxl>=3.1.5",
     "pandas>=2.2,<3",
     "pyarrow>=26.0.1",
+    "pyomo>=6.11.0",
     "requests>=2.34.2",
     "scikit-learn>=1.10.0",
     "scipy<1.17",
