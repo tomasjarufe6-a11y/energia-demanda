@@ -1,0 +1,8210 @@
+{
+"1": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-001-2025.pdf",
+"title": "“Desconexión forzada del transformador N°3 110/23 kV de S/E La Portada”",
+"fecha": "01/01/2025",
+"hora": "00:19",
+"mw": "11.1",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.0
+],
+"ens_reg": [
+14.0
+],
+"has_ens_section": true
+},
+"2": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-002-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 66/13.2 kV de S/E Linares Norte”",
+"fecha": "01/01/2025",
+"hora": "19:05",
+"mw": "2.06",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.0
+],
+"ens_reg": [
+2.0
+],
+"has_ens_section": true
+},
+"3": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-003-2025.pdf",
+"title": "“Desconexión forzada de los transformadores N°1 y N°3 110/12 kV de S/E San Joaquín (STM)”",
+"fecha": "02/01/2025",
+"hora": "16:24",
+"mw": "69.64",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.2
+],
+"ens_reg": [
+9.2
+],
+"has_ens_section": true
+},
+"4": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-004-2025.pdf",
+"title": "“Falla en línea 2x44 kV Estancilla - FFCC Andes”",
+"fecha": "03/01/2025",
+"hora": "00:03",
+"mw": "6.81",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+15.7
+],
+"ens_reg": [
+15.7
+],
+"has_ens_section": true
+},
+"5": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-005-2025.pdf",
+"title": "“Falla en línea 110 kV Muelle - Guayaques”",
+"fecha": "04/01/2025",
+"hora": "08:55",
+"mw": "33.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+44.2
+],
+"ens_reg": [
+44.2
+],
+"has_ens_section": true
+},
+"6": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-006-2025.pdf",
+"title": "“Falla en la línea 33 kV Tap Lajuelas - Santa Elisa”",
+"fecha": "04/01/2025",
+"hora": "09:43",
+"mw": "2.67",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.1
+],
+"ens_reg": [
+9.1
+],
+"has_ens_section": true
+},
+"7": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-007-2025.pdf",
+"title": "“Desconexión forzada de la barra 220 kV N°1 de S/E Pan de Azúcar”",
+"fecha": "04/01/2024",
+"hora": "18:08",
+"mw": "49.94",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+31.6
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"8": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-008-2025.pdf",
+"title": "“Falla en línea 66 kV Pelequén - Rosario”",
+"fecha": "05/01/2025",
+"hora": "00:54",
+"mw": "12.71",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+13.2
+],
+"ens_reg": [
+13.1
+],
+"has_ens_section": true
+},
+"9": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-009-2025.pdf",
+"title": "“Falla en línea 154 kV Alto Jahuel - Rancagua - Punta de Cortés N°1”",
+"fecha": "05/01/2025",
+"hora": "11:52",
+"mw": "13.09",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"10": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-010-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52B2 de S/E Central Licantén”",
+"fecha": "06/01/2025",
+"hora": "18:01",
+"mw": "0.4",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"11": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-011-2025.pdf",
+"title": "“Falla en la línea 66 kV Curanilahue - Tres Pinos”",
+"fecha": "07/01/2025",
+"hora": "02:33",
+"mw": "12.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.6
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"12": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-012-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52BT2 de S/E Rancagua”",
+"fecha": "07/01/2025",
+"hora": "16:33",
+"mw": "1.65",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"13": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-013-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C3 de S/E Colo Colo”",
+"fecha": "08/01/2025",
+"hora": "01:24",
+"mw": "0.55",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"14": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-014-2025.pdf",
+"title": "“Desconexión forzada de barra N°3 23 kV de S/E Santa Marta”",
+"fecha": "10/01/2025",
+"hora": "17:16",
+"mw": "14.65",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.2
+],
+"ens_reg": [
+20.2
+],
+"has_ens_section": true
+},
+"15": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-015-2025.pdf",
+"title": "“Desconexión forzada de los transformadores 154/4.16 kV N°1 y N°2",
+"fecha": "10/01/2025",
+"hora": "23:38",
+"mw": "37.74",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+31.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"16": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-016-2025.pdf",
+"title": "“Falla en línea 110 kV Río Toltén - Cunco”",
+"fecha": "11/01/2025",
+"hora": "13:15",
+"mw": "10.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.2
+],
+"ens_reg": [
+5.2
+],
+"has_ens_section": true
+},
+"17": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-017-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 220/66/23 kV de SE Tap Off La Cruz”",
+"fecha": "11/01/2025",
+"hora": "23:36",
+"mw": "5.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+560.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"18": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/01/EAF-018-2025.pdf",
+"title": "“Falla en la línea 66 kV Lucero - Chillán”",
+"fecha": "12/01/2025",
+"hora": "01:06",
+"mw": "3.68",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.1
+],
+"ens_reg": [
+9.1
+],
+"has_ens_section": true
+},
+"19": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-019-2025.pdf",
+"title": "“Desconexión forzada de la línea 220 kV Pan de Azúcar - Minera Teck Carmen de Andacollo”",
+"fecha": "13/01/2025",
+"hora": "12:48",
+"mw": "55.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+38.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"20": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-020-2025.pdf",
+"title": "“Desconexión forzada de la línea 220 kV Pan de Azúcar - Minera Teck Carmen de Andacollo”",
+"fecha": "13/01/2025",
+"hora": "15:30",
+"mw": "55.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+293.3
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"21": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-021-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 66/13.8 kV de S/E Curanilahue”",
+"fecha": "13/01/2025",
+"hora": "23:06",
+"mw": "1.99",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+22.7
+],
+"ens_reg": [
+22.7
+],
+"has_ens_section": true
+},
+"22": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-022-2025.pdf",
+"title": "“Falla en línea 2x110 kV La Ruca - Ovalle N°1”",
+"fecha": "14/01/2025",
+"hora": "07:12",
+"mw": "42.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.4
+],
+"ens_reg": [
+8.4
+],
+"has_ens_section": true
+},
+"23": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-023-2025.pdf",
+"title": "“Desconexión forzada del transformador N°4 23/13.8 kV de S/E Curanilahue”",
+"fecha": "14/01/2025",
+"hora": "12:47",
+"mw": "2.99",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+2.2
+],
+"has_ens_section": true
+},
+"24": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-024-2025.pdf",
+"title": "“Falla en línea 66 kV Rancagua - Codegua”",
+"fecha": "14/01/2025",
+"hora": "14:57",
+"mw": "29.46",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+53.5
+],
+"ens_reg": [
+11.1
+],
+"has_ens_section": true
+},
+"25": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-025-2025.pdf",
+"title": "“Falla en línea 2x44 kV Las Vegas - FFCC Rungue N°2”",
+"fecha": "15/01/2025",
+"hora": "04:34",
+"mw": "0.76",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.4
+],
+"ens_reg": [
+1.4
+],
+"has_ens_section": true
+},
+"26": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-026-2025.pdf",
+"title": "“Falla en la línea 220 kV Punta Colorada - Tres Quebradas”",
+"fecha": "15/01/2025",
+"hora": "14:44",
+"mw": "12.4",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+27.9
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"27": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-027-2025.pdf",
+"title": "“Pérdida de suministro SS/EE Río Blanco y Juncal”",
+"fecha": "15/01/2025",
+"hora": "15:19",
+"mw": "0.49",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"28": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-028-2025.pdf",
+"title": "“Falla en línea 2x44 kV Las Vegas - FFCC Rungue N°2”",
+"fecha": "15/01/2025",
+"hora": "22:28",
+"mw": "1.05",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.0
+],
+"ens_reg": [
+2.0
+],
+"has_ens_section": true
+},
+"29": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-029-2025.pdf",
+"title": "“Falla en línea 154 kV Alto Jahuel - Rancagua - Punta de Cortés N°1”",
+"fecha": "15/01/2025",
+"hora": "23:27",
+"mw": "75.61",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+161.4
+],
+"ens_reg": [
+46.5
+],
+"has_ens_section": true
+},
+"30": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-030-2025.pdf",
+"title": "“Desconexión forzada barra 110 kV S/E Central Laguna Verde”",
+"fecha": "16/01/2025",
+"hora": "06:33",
+"mw": "24.95",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.6
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"31": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-031-2025.pdf",
+"title": "“Falla en línea 110 kV Molinos – El Empalme”",
+"fecha": "16/01/2025",
+"hora": "20:51",
+"mw": "29.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [
+3.4
+],
+"has_ens_section": true
+},
+"32": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-032-2025.pdf",
+"title": "“Pérdida de suministro en la barra 13.2 kV de S/E Mandinga”",
+"fecha": "19/01/2025",
+"hora": "08:59",
+"mw": "10.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.4
+],
+"ens_reg": [
+1.4
+],
+"has_ens_section": true
+},
+"33": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-033-2025.pdf",
+"title": "“Apertura intempestiva del 52E24 de S/E La Reina”",
+"fecha": "19/01/2025",
+"hora": "12:56",
+"mw": "4.11",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"34": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-034-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C4 de S/E Vallenar”",
+"fecha": "20/01/2025",
+"hora": "03:28",
+"mw": "3.42",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.3
+],
+"ens_reg": [
+20.3
+],
+"has_ens_section": true
+},
+"35": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-035-2025.pdf",
+"title": "“Desconexión forzada de la barra 13.8 kV de S/E Puerto Varas”",
+"fecha": "20/01/2025",
+"hora": "14:39",
+"mw": "6.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"36": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-036-2025.pdf",
+"title": "“Falla en línea 66 kV Alonso de Ribera - Colo Colo”",
+"fecha": "21/01/2025",
+"hora": "06:35",
+"mw": "12.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"37": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-037-2025.pdf",
+"title": "“Falla en la línea 66 kV Parinacota - Quiani”",
+"fecha": "21/01/2025",
+"hora": "14:53",
+"mw": "11.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+30.7
+],
+"ens_reg": [
+30.7
+],
+"has_ens_section": true
+},
+"38": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-038-2025.pdf",
+"title": "“Falla en la línea 66 kV Tres Pinos - Lebu”",
+"fecha": "22/01/2025",
+"hora": "5:55",
+"mw": "1.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [
+2.2
+],
+"has_ens_section": true
+},
+"39": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-039-2025.pdf",
+"title": "“Falla en línea 110 kV Río Toltén - Cunco”",
+"fecha": "22/01/2025",
+"hora": "11:28",
+"mw": "10.24",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.3
+],
+"ens_reg": [
+5.3
+],
+"has_ens_section": true
+},
+"40": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-040-2025.pdf",
+"title": "“Falla en la línea 66 kV Chiguayante - Quilacoya”",
+"fecha": "22/01/2025",
+"hora": "14:05",
+"mw": "0.1",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"41": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-041-2025.pdf",
+"title": "“Falla en la línea 66 kV San Javier - Villa Alegre”",
+"fecha": "26/01/2025",
+"hora": "02:20",
+"mw": "4.5",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+1.5
+],
+"has_ens_section": true
+},
+"42": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-042-2025.pdf",
+"title": "“Falla en apertura del interruptor 52C2 de S/E Pillanlelbún”",
+"fecha": "26/01/2025",
+"hora": "10:00",
+"mw": "0.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"43": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-043-2025.pdf",
+"title": "“Falla en línea 110 kV Pan de Azúcar - Las Compañías”",
+"fecha": "28/01/2025",
+"hora": "07:28",
+"mw": "11.29",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"44": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-044-2025.pdf",
+"title": "“Falla en la línea 2x44 kV Las Vegas - FFCC Rungue N°1”",
+"fecha": "29/01/2025",
+"hora": "21:26",
+"mw": "0.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"45": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-045-2025.pdf",
+"title": "“Falla en línea 2x110 kV La Ruca - Ovalle N°2”",
+"fecha": "30/01/2025",
+"hora": "04:31",
+"mw": "38.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.3
+],
+"ens_reg": [
+10.3
+],
+"has_ens_section": true
+},
+"46": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-046-2025.pdf",
+"title": "“Desconexión forzada del circuito N°1 de la línea 2x66 kV Ovalle - Los Molles”",
+"fecha": "30/01/2025",
+"hora": "04:47",
+"mw": "6.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"47": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-047-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Illapel - Ovalle”",
+"fecha": "30/01/2025",
+"hora": "05:00",
+"mw": "27.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.8
+],
+"ens_reg": [
+11.8
+],
+"has_ens_section": true
+},
+"48": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-048-2025.pdf",
+"title": "“Falla en línea 66 kV Los Peumos - Curacautín”",
+"fecha": "30/01/2025",
+"hora": "17:37",
+"mw": "9.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.5
+],
+"ens_reg": [
+7.5
+],
+"has_ens_section": true
+},
+"49": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-049-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52B2 de S/E Lautaro”",
+"fecha": "30/01/2025",
+"hora": "18:22",
+"mw": "43.12",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.7
+],
+"ens_reg": [
+3.7
+],
+"has_ens_section": true
+},
+"50": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-050-2025.pdf",
+"title": "“Falla en línea 66 kV Illapel - Combarbalá”",
+"fecha": "31/01/2025",
+"hora": "15:02",
+"mw": "4.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"51": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-051-2025.pdf",
+"title": "“Falla en línea 44 kV Central Carena - Lo Prado”",
+"fecha": "31/01/2025",
+"hora": "17:29",
+"mw": "4.48",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.4
+],
+"ens_reg": [
+8.4
+],
+"has_ens_section": true
+},
+"52": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-052-2025.pdf",
+"title": "“Falla en línea 154 kV Sauzal - Rancagua”",
+"fecha": "31/01/2024",
+"hora": "18:28",
+"mw": "35.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+111.2
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"53": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-053-2025.pdf",
+"title": "“Desconexión forzada de la barra 13.2 kV de S/E Placilla”",
+"fecha": null,
+"hora": "21:37",
+"mw": "0.042",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+5.6
+],
+"has_ens_section": true
+},
+"54": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-054-2025.pdf",
+"title": "“Desconexión forzada de la barra 13.2 kV de S/E Placilla”",
+"fecha": null,
+"hora": "21:37",
+"mw": "0.015",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+2.5
+],
+"has_ens_section": true
+},
+"55": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-055-2025.pdf",
+"title": "“Desconexión forzada de la barra 23 kV N°3 de S/E La Portada”",
+"fecha": "02/02/2025",
+"hora": "11:27",
+"mw": "7.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [
+2.2
+],
+"has_ens_section": true
+},
+"56": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-056-2025.pdf",
+"title": "“Desconexión forzada del transformador 110/12.5 kV Nº1 de S/E Altamirano”",
+"fecha": "02/02/2025",
+"hora": "21:01",
+"mw": "15.79",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+4.4
+],
+"has_ens_section": true
+},
+"57": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-057-2025.pdf",
+"title": "“Falla en línea 66 kV San Vicente de Tagua Tagua - Las Cabras”",
+"fecha": "03/02/2025",
+"hora": "21:14",
+"mw": "23",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+56.0
+],
+"has_ens_section": true
+},
+"58": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-058-2025.pdf",
+"title": "“Falla en línea 110 kV Pan de Azúcar - Damascal”",
+"fecha": "03/02/2025",
+"hora": "22:24",
+"mw": "9.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"59": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-059-2025.pdf",
+"title": "“Falla en línea 66 kV Los Peumos - Curacautín”",
+"fecha": "04/02/2025",
+"hora": "10:44",
+"mw": "7.97",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.2
+],
+"ens_reg": [
+3.2
+],
+"has_ens_section": true
+},
+"60": null,
+"61": null,
+"62": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-062-2025.pdf",
+"title": "“Operación EDAC-BF en S/E Molycop”",
+"fecha": "07/02/2025",
+"hora": "01:04",
+"mw": "8.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.5
+],
+"ens_reg": [
+5.5
+],
+"has_ens_section": true
+},
+"63": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-063-2025.pdf",
+"title": "“Falla en cierre de interruptor 52C6 de S/E Mahns”",
+"fecha": "07/02/2025",
+"hora": "09:54",
+"mw": "1.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"64": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/02/EAF-064-2025.pdf",
+"title": "“Falla en línea 66 kV Central Chapiquiña - Arica”",
+"fecha": "09/02/2025",
+"hora": "23:56",
+"mw": "4.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+46.6
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"65": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-065-2025.pdf",
+"title": "“Falla en línea 220 kV Charrúa - Celulosa Santa Fe”",
+"fecha": "10/02/2025",
+"hora": "14:02",
+"mw": "41.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+163.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"66": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-066-2025.pdf",
+"title": "“Falla en línea 66 kV San Fernando - Teno”",
+"fecha": "11/02/2025",
+"hora": "00:15",
+"mw": "10.5",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+17.5
+],
+"ens_reg": [
+17.5
+],
+"has_ens_section": true
+},
+"67": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-067-2025.pdf",
+"title": "“Desconexión forzada de la Central Chapiquiña”",
+"fecha": "11/02/2025",
+"hora": "09:38",
+"mw": "2.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"68": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-068-2025.pdf",
+"title": "“Desconexión forzada de la barra 13.2 kV de S/E Fibranova”",
+"fecha": "12/02/2025",
+"hora": "10:43",
+"mw": "9.31",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+63.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"69": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-069-2025.pdf",
+"title": "“Falla en línea 66 kV Cocharcas - Hualte”",
+"fecha": "14/02/2025",
+"hora": "13:56",
+"mw": "12.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+20.1
+],
+"has_ens_section": true
+},
+"70": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-070-2025.pdf",
+"title": "“Desconexión forzada de barra N°2 12.5 kV de S/E Andes (STM)”",
+"fecha": "14/02/2025",
+"hora": "19:51",
+"mw": "10.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.4
+],
+"ens_reg": [
+2.4
+],
+"has_ens_section": true
+},
+"71": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-071-2025.pdf",
+"title": "“Desconexión forzada de línea 154 kV Solís - Itahue N°2”",
+"fecha": "15/02/2025",
+"hora": "15:12",
+"mw": "107.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+15.8
+],
+"ens_reg": [
+8.4
+],
+"has_ens_section": true
+},
+"72": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-072-2025.pdf",
+"title": "“Desconexión forzada de línea 154 kV Charrúa - Concepción”",
+"fecha": "16/02/2025",
+"hora": "08:52",
+"mw": "102.95",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+55.1
+],
+"ens_reg": [
+51.2
+],
+"has_ens_section": true
+},
+"73": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-073-2025.pdf",
+"title": "“Desconexión forzada de la línea 66 kV Santa Elvira - Nueva Aldea”",
+"fecha": "16/02/2025",
+"hora": "09:19",
+"mw": "63.92",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.7
+],
+"ens_reg": [
+7.7
+],
+"has_ens_section": true
+},
+"74": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-074-2025.pdf",
+"title": "“Falla en la línea 66 kV Punta de Cortés - Tuniche”",
+"fecha": "18/02/2025",
+"hora": "04:36",
+"mw": "9.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"75": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-075-2025.pdf",
+"title": "“Desconexión forzada de transformadores 110/12 kV N°1 y N°3 de S/E Brasil”",
+"fecha": "19/02/2025",
+"hora": "00:22",
+"mw": "23.89",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"76": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-076-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°1”",
+"fecha": "19/02/2025",
+"hora": "00:55",
+"mw": "12.92",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.6
+],
+"ens_reg": [
+4.8
+],
+"has_ens_section": true
+},
+"77": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-077-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 110/13.8 kV de S/E San Joaquín (CGE)”",
+"fecha": "19/02/2025",
+"hora": "10:18",
+"mw": "14.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.5
+],
+"ens_reg": [
+11.5
+],
+"has_ens_section": true
+},
+"78": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-078-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C2 de S/E Talcahuano”",
+"fecha": "19/02/2025",
+"hora": "15:41",
+"mw": "7.86",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.5
+],
+"ens_reg": [
+5.5
+],
+"has_ens_section": true
+},
+"79": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-079-2025.pdf",
+"title": "“Falla en línea 220 kV Melipulli - Pargua”",
+"fecha": "19/02/2025",
+"hora": "18:57",
+"mw": "76.15",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"80": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-080-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C1 de S/E Pukará”",
+"fecha": "21/02/2025",
+"hora": "09:00",
+"mw": "1.2",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.8
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"81": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-081-2025.pdf",
+"title": "“Falla en línea 66 kV Central Chapiquiña - Arica”",
+"fecha": "21/02/2025",
+"hora": "11:32",
+"mw": "5.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.5
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"82": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-082-2025.pdf",
+"title": "“Falla en línea 66 kV Los Maquis - Hualañé”",
+"fecha": "21/02/2025",
+"hora": "12:46",
+"mw": "24.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+118.6
+],
+"ens_reg": [
+101.7
+],
+"has_ens_section": true
+},
+"83": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-083-2025.pdf",
+"title": "“Falla en el cierre de interruptor 52E6 de S/E Ovalle”",
+"fecha": "21/02/2025",
+"hora": "14:43",
+"mw": "5.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.5
+],
+"ens_reg": [
+2.5
+],
+"has_ens_section": true
+},
+"84": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-084-2025.pdf",
+"title": "“Falla en línea 66 kV Los Maquis - Hualañé”",
+"fecha": "22/02/2025",
+"hora": "00:17",
+"mw": "15.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+140.8
+],
+"ens_reg": [
+140.8
+],
+"has_ens_section": true
+},
+"85": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-085-2025.pdf",
+"title": "“Falla en línea 154 kV Alto Jahuel - Rancagua - Punta de Cortés Nº2”",
+"fecha": "22/02/2025",
+"hora": "00:18",
+"mw": "78.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.7
+],
+"ens_reg": [
+1.7
+],
+"has_ens_section": true
+},
+"86": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-086-2025.pdf",
+"title": "“Desconexión forzada de la línea 66 kV San Fernando - Teno”",
+"fecha": "23/02/2025",
+"hora": "02:29",
+"mw": "9.91",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"87": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-087-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52AR de S/E Concepción”",
+"fecha": "23/02/2025",
+"hora": "10:49",
+"mw": "71.92",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.6
+],
+"ens_reg": [
+3.6
+],
+"has_ens_section": true
+},
+"88": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-088-2025.pdf",
+"title": "“Desconexión forzada de barra N°1 15 kV de S/E Molina”",
+"fecha": "24/02/2025",
+"hora": "14:23",
+"mw": "18.21",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+21.3
+],
+"ens_reg": [
+21.3
+],
+"has_ens_section": true
+},
+"89": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-089-2025.pdf",
+"title": "“Desconexión forzada de la línea 2x500 kV Nueva Maitencillo - Nueva Pan de Azúcar”",
+"fecha": "25/02/2025",
+"hora": "15:16",
+"mw": "11066.23",
+"calif": "Apagón Total",
+"ens_totals": [
+108885.5
+],
+"ens_reg": [
+50297.9
+],
+"has_ens_section": true
+},
+"90": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-090-2025.pdf",
+"title": "“Falla en línea 110 kV Copiapó - Hernán Fuentes”",
+"fecha": "26/02/2025",
+"hora": "00:34",
+"mw": "30.3",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+344.9
+],
+"ens_reg": [
+344.9
+],
+"has_ens_section": true
+},
+"91": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-091-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 12.5 kV de S/E Santa Marta”",
+"fecha": "26/02/2025",
+"hora": "07:06",
+"mw": "18.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"92": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-092-2025.pdf",
+"title": "“Falla en línea 2x110 kV Cerro Navia - Las Canteras C2”",
+"fecha": "26/02/2025",
+"hora": "13:36",
+"mw": "43.66",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+73.5
+],
+"ens_reg": [
+4.5
+],
+"has_ens_section": true
+},
+"93": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-093-2025.pdf",
+"title": "“Falla en línea 110 kV Cerro Navia - Las Canteras N°1”",
+"fecha": "26/02/2025",
+"hora": "14:41",
+"mw": "30.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+163.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"94": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-094-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°2”",
+"fecha": "27/02/2025",
+"hora": "01:22",
+"mw": "6.33",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.2
+],
+"ens_reg": [
+7.1
+],
+"has_ens_section": true
+},
+"95": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-095-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°2”",
+"fecha": "27/02/2025",
+"hora": "03:37",
+"mw": "4.08",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.8
+],
+"ens_reg": [
+4.8
+],
+"has_ens_section": true
+},
+"96": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-096-2025.pdf",
+"title": "“Falla en línea 110 kV Las Canteras - Las Vegas”",
+"fecha": "27/02/2025",
+"hora": "13:57",
+"mw": "137.79",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+241.7
+],
+"ens_reg": [
+232.9
+],
+"has_ens_section": true
+},
+"97": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-097-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT1 de S/E Coronel”",
+"fecha": "28/02/2025",
+"hora": "04:08",
+"mw": "7.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.3
+],
+"ens_reg": [
+7.3
+],
+"has_ens_section": true
+},
+"98": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-098-2025.pdf",
+"title": "“Falla en línea 220 kV Palpana - Radomiro Tomic”",
+"fecha": "28/02/2025",
+"hora": "07:22",
+"mw": "87.5",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+152.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"99": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-099-2025.pdf",
+"title": "“Falla en la línea 66 kV Lautaro - Llaima”",
+"fecha": "01/03/2025",
+"hora": "00:46",
+"mw": "11.08",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"100": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-100-2025.pdf",
+"title": "“Desconexión forzada de barra 23 kV N°1 de S/E San Antonio”",
+"fecha": "01/03/2025",
+"hora": "01:35",
+"mw": "6.47",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+22.6
+],
+"ens_reg": [
+22.6
+],
+"has_ens_section": true
+},
+"101": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-101-2025.pdf",
+"title": "“Falla en la línea 66 kV Pelequén - Tap Rengo”",
+"fecha": "01/03/2025",
+"hora": "01:52",
+"mw": "15.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+66.7
+],
+"ens_reg": [
+66.7
+],
+"has_ens_section": true
+},
+"102": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-102-2025.pdf",
+"title": "“Falla en línea 66 kV Las Cabras - El Manzano”",
+"fecha": "03/03/2025",
+"hora": "06:54",
+"mw": "4.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+45.1
+],
+"ens_reg": [
+45.1
+],
+"has_ens_section": true
+},
+"103": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-103-2025.pdf",
+"title": "“Desconexión forzada de las barras Nº1 y N°2 de S/E Altamirano”",
+"fecha": "03/03/2025",
+"hora": "07:52",
+"mw": "41.79",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+73.9
+],
+"ens_reg": [
+73.9
+],
+"has_ens_section": true
+},
+"104": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-104-2025.pdf",
+"title": "“Falla en línea 110 kV Cerrillos - Los Loros”",
+"fecha": "03/03/2025",
+"hora": "14:27",
+"mw": "5.14",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+54.6
+],
+"ens_reg": [
+54.6
+],
+"has_ens_section": true
+},
+"105": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-105-2025.pdf",
+"title": "“Falla en línea 66 kV Alto Jahuel - Buin (CGE)”",
+"fecha": "03/03/2025",
+"hora": "19:09",
+"mw": "24.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+48.0
+],
+"ens_reg": [
+48.0
+],
+"has_ens_section": true
+},
+"106": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-106-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 66/15 kV de S/E Molina”",
+"fecha": "03/03/2025",
+"hora": "19:37",
+"mw": "21.21",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"107": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-107-2025.pdf",
+"title": "“Falla en línea 66 kV San Fernando - Teno”",
+"fecha": "06/03/2025",
+"hora": "10:55",
+"mw": "33.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+29.7
+],
+"ens_reg": [
+29.6
+],
+"has_ens_section": true
+},
+"108": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-108-2025.pdf",
+"title": "“Falla en la línea 66 kV Victoria - Collipulli”",
+"fecha": "06/03/2025",
+"hora": "13:46",
+"mw": "25.38",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.6
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"109": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-109-2025.pdf",
+"title": "“Falla en línea 66 kV Los Peumos - Curacautín”",
+"fecha": "07/03/2025",
+"hora": "15:12",
+"mw": "7.98",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.3
+],
+"ens_reg": [
+4.3
+],
+"has_ens_section": true
+},
+"110": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-110-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C5 de S/E Colchagua”",
+"fecha": "07/03/2025",
+"hora": "16:33",
+"mw": "4.33",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"111": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-111-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/15 kV N°2 de S/E Chivilcán”",
+"fecha": "08/03/2025",
+"hora": "06:03",
+"mw": "6.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+2.1
+],
+"has_ens_section": true
+},
+"112": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/03/EAF-112-2025.pdf",
+"title": "“Falla en línea 66 kV Charrúa - Lucero”",
+"fecha": "10/03/2025",
+"hora": "01:09",
+"mw": "7.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+16.3
+],
+"ens_reg": [
+16.3
+],
+"has_ens_section": true
+},
+"113": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-113-2025.pdf",
+"title": "“Falla en la línea 33 kV Chacaya - Tap Off E.B. Algorta Nº2”",
+"fecha": "11/03/2025",
+"hora": "02:14",
+"mw": "5.6",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+46.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"114": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-114-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Diego de Almagro - PFV Javiera”",
+"fecha": "13/03/2025",
+"hora": "17:03",
+"mw": "9.78",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+23.4
+],
+"ens_reg": [
+8.0
+],
+"has_ens_section": true
+},
+"115": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-115-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 110 kV de S/E Altamirano”",
+"fecha": "13/03/2025",
+"hora": "19:18",
+"mw": "27.19",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"116": null,
+"117": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-117-2025.pdf",
+"title": "“Falla en línea 110 kV Uribe - Acceso Norte”",
+"fecha": "14/03/2025",
+"hora": "00:49",
+"mw": "22.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1035.5
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"118": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-118-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Cardones - Refugio”",
+"fecha": "14/03/2025",
+"hora": "08:16",
+"mw": "0.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"119": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-119-2025.pdf",
+"title": "“Desconexión forzada de línea 220 kV Conchi - El Abra”",
+"fecha": "14/03/2025",
+"hora": "11:19",
+"mw": "70.37",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+224.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"120": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-120-2025.pdf",
+"title": "“Falla en línea 154 kV Sauzal - Rancagua”",
+"fecha": "15/03/2025",
+"hora": "04:09",
+"mw": "40.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+402.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"121": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-121-2025.pdf",
+"title": "“Desconexión forzada del transformador N°5 220/110 kV de S/E Calama Nueva”",
+"fecha": "15/03/2025",
+"hora": "10:10",
+"mw": "29.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.8
+],
+"ens_reg": [
+11.8
+],
+"has_ens_section": true
+},
+"122": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-122-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 220 kV de S/E Celulosa Laja”",
+"fecha": "15/03/2025",
+"hora": "14:38",
+"mw": "2.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"123": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-123-2025.pdf",
+"title": "“Desconexión forzada de línea 154 kV Charrúa - Concepción”",
+"fecha": "16/03/2025",
+"hora": "09:58",
+"mw": "31.76",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.0
+],
+"ens_reg": [
+6.0
+],
+"has_ens_section": true
+},
+"124": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-124-2025.pdf",
+"title": "“Falla en línea 66 kV Pelequén - Tap Rengo”",
+"fecha": "17/03/2025",
+"hora": "00:40",
+"mw": "12.4",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+25.1
+],
+"ens_reg": [
+25.1
+],
+"has_ens_section": true
+},
+"125": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-125-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52E4 de S/E La Palma”",
+"fecha": "17/03/2025",
+"hora": "18:02",
+"mw": "0.6",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"126": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-126-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52E4 de S/E La Palma”",
+"fecha": "17/03/2025",
+"hora": "18:02",
+"mw": "0.6",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"127": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-127-2025.pdf",
+"error": "pdftotext failed"
+},
+"128": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-128-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Diego de Almagro - PFV Javiera”",
+"fecha": "21/03/2025",
+"hora": "09:57",
+"mw": "10.48",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.7
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"129": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-129-2025.pdf",
+"title": "“Falla en línea 44 kV Las Vegas - FFCC Rungue N°1”",
+"fecha": "21/03/2025",
+"hora": "20:16",
+"mw": "0.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"130": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-130-2025.pdf",
+"title": "“Falla en línea 44 kV Las Vegas - FFCC Rungue N°1”",
+"fecha": "22/03/2025",
+"hora": "07:46",
+"mw": "0.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.3
+],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"131": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-131-2025.pdf",
+"title": "“Falla en línea 110 kV Pirque - Puente Alto (CMPC)”",
+"fecha": "23/03/2025",
+"hora": "07:40",
+"mw": "31.6",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+91.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"132": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-132-2025.pdf",
+"title": "“Falla en línea 66 kV Villarrica - Pucón”",
+"fecha": null,
+"hora": "9:23",
+"mw": "0.097",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+48.2
+],
+"ens_reg": [
+48.2
+],
+"has_ens_section": true
+},
+"133": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-133-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C8 de S/E Los Ángeles (CGE)”",
+"fecha": "23/03/2025",
+"hora": "13:43",
+"mw": "1.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.3
+],
+"ens_reg": [
+2.3
+],
+"has_ens_section": true
+},
+"134": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-134-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "25/03/2025",
+"hora": "08:34",
+"mw": "0.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"135": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-135-2025.pdf",
+"title": "“Desconexión forzada de la línea 220 kV Pan de Azúcar - Minera Teck Carmen de Andacollo”",
+"fecha": "25/03/2025",
+"hora": "11:37",
+"mw": "48.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+396.0
+],
+"ens_reg": [
+396.0
+],
+"has_ens_section": true
+},
+"136": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-136-2025.pdf",
+"title": "“Desconexión forzada de la barra N°3 66 kV de S/E Las Arañas”",
+"fecha": "28/03/2025",
+"hora": "07:06",
+"mw": "5.86",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"137": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-137-2025.pdf",
+"title": "“Operación del EDAC-CE en el SEN”",
+"fecha": "29/03/2025",
+"hora": "13:39",
+"mw": "436.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+171.6
+],
+"ens_reg": [
+107.3
+],
+"has_ens_section": true
+},
+"138": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-138-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52B1 de S/E Central Diésel Arica”",
+"fecha": "30/03/2025",
+"hora": "05:38",
+"mw": "1.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.4
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"139": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-139-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "30/03/2025",
+"hora": "07:39",
+"mw": "0.3",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"140": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-140-2025.pdf",
+"title": "“Falla en la línea 110 kV Pan de Azúcar - Las Compañías”",
+"fecha": "30/03/2025",
+"hora": "07:50",
+"mw": "10.35",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.6
+],
+"ens_reg": [
+0.6
+],
+"has_ens_section": true
+},
+"141": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-141-2025.pdf",
+"title": "“Falla en línea 110 kV Muelle - Guayaques”",
+"fecha": "30/03/2025",
+"hora": "08:12",
+"mw": "26.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.6
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"142": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-142-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Cerro Navia - San Pablo N°2”",
+"fecha": "30/03/2025",
+"hora": "11:08",
+"mw": "29.53",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+56.5
+],
+"ens_reg": [
+56.5
+],
+"has_ens_section": true
+},
+"143": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-143-2025.pdf",
+"title": "“Desconexión forzada del transformador Nº4 110/12 kV de S/E Central Maitenes”",
+"fecha": "31/03/2025",
+"hora": "02:55",
+"mw": "1.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"144": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-144-2025.pdf",
+"title": "“Falla en línea 110 kV Arica - Pozo Almonte”",
+"fecha": "31/03/2025",
+"hora": "07:21",
+"mw": "2.69",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.4
+],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"145": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-145-2025.pdf",
+"title": "“Falla en línea 110 kV Arica - Pozo Almonte”",
+"fecha": "01/04/2025",
+"hora": "04:33",
+"mw": "2.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.1
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"146": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-146-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52B1 de S/E Central Diésel Arica”",
+"fecha": "01/04/2025",
+"hora": "07:21",
+"mw": "1.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.3
+],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"147": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-147-2025.pdf",
+"title": "“Falla en línea 110 kV Muelle - Guayaques”",
+"fecha": "01/04/2025",
+"hora": "07:58",
+"mw": "30.0",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+25.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"148": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-148-2025.pdf",
+"title": "“Falla en la línea 110 kV Mejillones - El Lince”",
+"fecha": "01/04/2025",
+"hora": "08:01",
+"mw": "9.05",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+19.3
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"149": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-149-2025.pdf",
+"title": "“Desconexión forzada de la barra N°2 13.8 kV de S/E Pukará”",
+"fecha": "03/04/2024",
+"hora": "10:22",
+"mw": "11.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.8
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"150": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-150-2025.pdf",
+"title": "“Operación del EDAC-BF en el SEN”",
+"fecha": "03/04/2025",
+"hora": "11:22",
+"mw": "305.21",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+82.8,
+1.89
+],
+"ens_reg": [
+35.7
+],
+"has_ens_section": true
+},
+"151": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-151-2025.pdf",
+"title": "“Falla en la línea 66 kV Curanilahue - Tres Pinos”",
+"fecha": "03/04/2025",
+"hora": "19:31",
+"mw": "30.05",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.8
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"152": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-152-2025.pdf",
+"title": "“Falla en la línea 2x110 kV Sauzal - Codegua”",
+"fecha": "04/04/2025",
+"hora": "00:24",
+"mw": "0.2",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"153": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-153-2025.pdf",
+"title": "“Falla en la línea 66 kV Villarrica - Pucón”",
+"fecha": "04/04/2025",
+"hora": "04:44",
+"mw": "10.35",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.0
+],
+"ens_reg": [
+20.0
+],
+"has_ens_section": true
+},
+"154": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-154-2025.pdf",
+"title": "“Falla en la línea 33 kV Hualte - Quirihue”",
+"fecha": "04/04/2025",
+"hora": "12:47",
+"mw": "11.45",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+13.7
+],
+"ens_reg": [
+13.7
+],
+"has_ens_section": true
+},
+"155": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-155-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "05/04/2025",
+"hora": "00:39",
+"mw": "57.73",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.7
+],
+"ens_reg": [
+8.7
+],
+"has_ens_section": true
+},
+"156": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-156-2025.pdf",
+"title": "“Falla en línea 110 kV Mejillones - El Lince”",
+"fecha": "05/04/2025",
+"hora": "06:00",
+"mw": "9.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"157": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-157-2025.pdf",
+"title": "“Falla en línea 110 kV Mejillones - El Lince”",
+"fecha": "05/04/2025",
+"hora": "08:31",
+"mw": "1.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"158": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-158-2025.pdf",
+"title": "“Desconexión forzada del transformador 110/23 kV de S/E Vicuña”",
+"fecha": "05/04/2025",
+"hora": "13:58",
+"mw": "5.43",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.9
+],
+"ens_reg": [
+6.9
+],
+"has_ens_section": true
+},
+"159": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-159-2025.pdf",
+"title": "“Operación del EDAC-BF en el SEN”",
+"fecha": "05/04/2025",
+"hora": "14:20",
+"mw": "348.48",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+68.5
+],
+"ens_reg": [
+16.6
+],
+"has_ens_section": true
+},
+"160": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-160-2025.pdf",
+"title": "“Falla en línea 110 kV Mejillones - El Lince”",
+"fecha": "06/04/2025",
+"hora": "00:20",
+"mw": "9.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+15.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"161": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-161-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C12 de S/E Palafitos”",
+"fecha": "06/04/2025",
+"hora": "07:50",
+"mw": "0.95",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"162": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-162-2025.pdf",
+"title": "“Falla en la línea 66 kV Curanilahue - Tres Pinos”",
+"fecha": "06/04/2025",
+"hora": "17:31",
+"mw": "21.76",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.5
+],
+"ens_reg": [
+1.5
+],
+"has_ens_section": true
+},
+"163": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-163-2025.pdf",
+"title": "“Falla en el interruptor 52C4 de S/E Malloco”",
+"fecha": "06/04/2025",
+"hora": "20:56",
+"mw": "5.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+46.2
+],
+"ens_reg": [
+46.2
+],
+"has_ens_section": true
+},
+"164": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-164-2025.pdf",
+"title": "“Falla en línea 110 kV Uribe - Uribe Solar”",
+"fecha": "08/04/2025",
+"hora": "01:36",
+"mw": "19.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+161.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"165": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-165-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 154/15 kV de S/E Mapal”",
+"fecha": "08/04/2025",
+"hora": "10:28",
+"mw": "2.91",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"166": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/04/EAF-166-2025.pdf",
+"title": "“Falla en la línea 66 kV Charrúa - Lucero”",
+"fecha": "08/04/2025",
+"hora": "23:56",
+"mw": "7.37",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [
+2.2
+],
+"has_ens_section": true
+},
+"167": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-167-2025.pdf",
+"title": "“Falla en la línea 66 kV Charrúa - Lucero”",
+"fecha": "09/04/2025",
+"hora": "00:45",
+"mw": "7.39",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.6
+],
+"ens_reg": [
+10.6
+],
+"has_ens_section": true
+},
+"168": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-168-2025.pdf",
+"title": "“Operación de 2 fases del fusible del paño BT1 de S/E Gorbea”",
+"fecha": "10/04/2025",
+"hora": "02:11",
+"mw": "1.26",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.5
+],
+"ens_reg": [
+4.5
+],
+"has_ens_section": true
+},
+"169": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-169-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "13/04/2025",
+"hora": "00:23",
+"mw": "40.75",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.3
+],
+"ens_reg": [
+11.3
+],
+"has_ens_section": true
+},
+"170": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-170-2025.pdf",
+"title": "“Desconexión forzada de los transformadores N°1 y N°2 66/6 kV de S/E Bombeo 3 (SGO)”",
+"fecha": "13/04/2025",
+"hora": "02:41",
+"mw": "6.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+446.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"171": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-171-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "14/04/2025",
+"hora": "06:29",
+"mw": "0.3",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"172": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-172-2025.pdf",
+"title": "“Falla en línea 110 kV Pirque - Puente Alto (CMPC)”",
+"fecha": "15/04/2025",
+"hora": "06:48",
+"mw": "29.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+91.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"173": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-173-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C3 de S/E Graneros”",
+"fecha": "15/04/2025",
+"hora": "11:21",
+"mw": "7.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+5.7
+],
+"has_ens_section": true
+},
+"174": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-174-2025.pdf",
+"title": "“Falla en línea 110 kV Capricornio - Alto Norte”",
+"fecha": "16/04/2025",
+"hora": "05:53",
+"mw": "10.6",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"175": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-175-2025.pdf",
+"title": "“Falla en la línea 110 kV Cardones - Maitencillo”",
+"fecha": "17/04/2025",
+"hora": "02:08",
+"mw": "10.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+401.7
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"176": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-176-2025.pdf",
+"title": "“Falla en la línea 66 kV Charrúa - Lucero”",
+"fecha": "18/04/2025",
+"hora": "01:44",
+"mw": "6.96",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+16.9
+],
+"ens_reg": [
+16.9
+],
+"has_ens_section": true
+},
+"177": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-177-2025.pdf",
+"title": "“Falla en línea 66 kV Las Cabras - El Manzano”",
+"fecha": "19/04/2025",
+"hora": "06:15",
+"mw": "3.58",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+45.8
+],
+"ens_reg": [
+45.8
+],
+"has_ens_section": true
+},
+"178": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-178-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 12 kV de S/E Chacabuco”",
+"fecha": "19/04/2025",
+"hora": "22:06",
+"mw": "17.28",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.0
+],
+"ens_reg": [
+7.0
+],
+"has_ens_section": true
+},
+"179": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-179-2025.pdf",
+"title": "“Desconexión forzada de barra 13.8 kV N°1 de S/E Quiani”",
+"fecha": "20/04/2025",
+"hora": "10:57",
+"mw": "3.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.1
+],
+"ens_reg": [
+4.1
+],
+"has_ens_section": true
+},
+"180": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-180-2025.pdf",
+"title": "“Falla en la línea 110 kV Guardiamarina - La Portada”",
+"fecha": "22/04/2025",
+"hora": "02:34",
+"mw": "17.32",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+36.2
+],
+"ens_reg": [
+36.2
+],
+"has_ens_section": true
+},
+"181": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-181-2025.pdf",
+"title": "“Desconexión forzada de la barra N°3 23 kV de S/E Illapel”",
+"fecha": "24/04/2025",
+"hora": "01:29",
+"mw": "3.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.1
+],
+"ens_reg": [
+3.1
+],
+"has_ens_section": true
+},
+"182": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-182-2025.pdf",
+"title": "“Desconexión forzada de la barra N°3 23 kV de S/E Illapel”",
+"fecha": "24/04/2025",
+"hora": "05:43",
+"mw": "3.39",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.6
+],
+"ens_reg": [
+3.6
+],
+"has_ens_section": true
+},
+"183": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-183-2025.pdf",
+"title": "“Desconexión forzada de la barra N°3 23 kV de S/E Illapel”",
+"fecha": "24/04/2025",
+"hora": "08:34",
+"mw": "3.11",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"184": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-184-2025.pdf",
+"title": "“Falla en la línea 44 kV El Melón - Túnel El Melón”",
+"fecha": "24/04/2025",
+"hora": "09:54",
+"mw": "0.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"185": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-185-2025.pdf",
+"title": "“Falla en línea 66 kV Llollelhue - Los Lagos”",
+"fecha": "24/04/2025",
+"hora": "18:54",
+"mw": "2.96",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+38.5
+],
+"ens_reg": [
+38.5
+],
+"has_ens_section": true
+},
+"186": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-186-2025.pdf",
+"title": "“Desconexión forzada de la línea 66 kV Los Ángeles - Parque Eólico Los Buenos Aires",
+"fecha": "24/04/2025",
+"hora": "19:38",
+"mw": "41.19",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.9
+],
+"ens_reg": [
+3.9
+],
+"has_ens_section": true
+},
+"187": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-187-2025.pdf",
+"title": "“Falla en la barra N°2 66 kV de S/E Concepción”",
+"fecha": "24/04/2025",
+"hora": "20:40",
+"mw": "53.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+43.9
+],
+"ens_reg": [
+42.3
+],
+"has_ens_section": true
+},
+"188": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-188-2025.pdf",
+"title": "“Falla en línea 110 kV Ancud - Chiloé”",
+"fecha": "25/04/2025",
+"hora": "01:41",
+"mw": "9.08",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.6
+],
+"ens_reg": [
+4.6
+],
+"has_ens_section": true
+},
+"189": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-189-2025.pdf",
+"title": "“Falla en línea 110 kV Esmeralda - Sur”",
+"fecha": null,
+"hora": "04:20",
+"mw": "0.093",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+13.0
+],
+"ens_reg": [
+13.0
+],
+"has_ens_section": true
+},
+"190": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-190-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 12 kV de S/E Chacabuco”",
+"fecha": "26/04/2025",
+"hora": "11:45",
+"mw": "28.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+21.0
+],
+"ens_reg": [
+21.0
+],
+"has_ens_section": true
+},
+"191": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-191-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52ER2 de S/E Cabrero”",
+"fecha": "27/04/2025",
+"hora": "13:09",
+"mw": "1.87",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"192": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-192-2025.pdf",
+"title": "“Desconexión forzada de línea 66 kV Rancagua - Codegua”",
+"fecha": "28/04/2025",
+"hora": "18:24",
+"mw": "15.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.7
+],
+"ens_reg": [
+4.7
+],
+"has_ens_section": true
+},
+"193": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-193-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/13.8 kV de S/E Santa Bárbara”",
+"fecha": "29/04/2025",
+"hora": "12:37",
+"mw": "4.01",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.8
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"194": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-194-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/13.8 kV de S/E Santa Bárbara”",
+"fecha": "29/04/2025",
+"hora": "18:05",
+"mw": "2.82",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"195": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-195-2025.pdf",
+"title": "“Falla en transformador N°2 66/13.2 kV de S/E Pitrufquén”",
+"fecha": "30/04/2025",
+"hora": "21:34",
+"mw": "20.38",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.8
+],
+"ens_reg": [
+6.8
+],
+"has_ens_section": true
+},
+"196": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-196-2025.pdf",
+"title": "“Falla en el paño HT2 de S/E Caldera”",
+"fecha": "02/05/2025",
+"hora": "07:50",
+"mw": "7.26",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.8
+],
+"ens_reg": [
+2.8
+],
+"has_ens_section": true
+},
+"197": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-197-2025.pdf",
+"title": "“Falla en el circuito N°2 de la línea 2x66 kV Itahue - Talca”",
+"fecha": "03/05/2025",
+"hora": "23:21",
+"mw": "10.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.0
+],
+"ens_reg": [
+4.0
+],
+"has_ens_section": true
+},
+"198": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-198-2025.pdf",
+"title": "“Desconexión forzada de las barras 12 kV N°1 y N°2 de S/E Santa Raquel”",
+"fecha": "04/05/2025",
+"hora": "04:37",
+"mw": "18.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.9
+],
+"ens_reg": [
+5.9
+],
+"has_ens_section": true
+},
+"199": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-199-2025.pdf",
+"title": "“Apertura intempestiva de interruptor 52CTSA5 de S/E Central Mampil”",
+"fecha": "05/05/2025",
+"hora": "05:00",
+"mw": "0.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.6
+],
+"ens_reg": [
+0.6
+],
+"has_ens_section": true
+},
+"200": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-200-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "05/05/2025",
+"hora": "06:32",
+"mw": "0.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"201": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/05/EAF-201-2025.pdf",
+"title": "“Falla en línea 44 kV Las Vegas - Rungue N°2”",
+"fecha": "08/05/2025",
+"hora": "10:21",
+"mw": "0.91",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.7
+],
+"ens_reg": [
+1.7
+],
+"has_ens_section": true
+},
+"202": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-202-2025.pdf",
+"title": "“Apertura intempestiva de interruptor 52A1 de S/E Coronel”",
+"fecha": "09/05/2025",
+"hora": "19:54",
+"mw": "127.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+66.3
+],
+"ens_reg": [
+60.5
+],
+"has_ens_section": true
+},
+"203": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-203-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°1”",
+"fecha": "11/05/2025",
+"hora": "01:39",
+"mw": "9.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.3
+],
+"ens_reg": [
+3.3
+],
+"has_ens_section": true
+},
+"204": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-204-2025.pdf",
+"title": "“Apertura intempestiva del desconectador 89B3 de S/E Arenas Blancas”",
+"fecha": "11/05/2025",
+"hora": "08:24",
+"mw": "0.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"205": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-205-2025.pdf",
+"title": "“Falla en la línea 154 kV Alto Jahuel - Rancagua - Punta de Cortés N°1”",
+"fecha": "11/05/2025",
+"hora": "23:32",
+"mw": "48.28",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+22.4
+],
+"ens_reg": [
+5.9
+],
+"has_ens_section": true
+},
+"206": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-206-2025.pdf",
+"title": "“Falla en la línea 110 kV Cardones - Refugio”",
+"fecha": "13/05/2025",
+"hora": "08:19",
+"mw": "0.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"207": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-207-2025.pdf",
+"title": "“Falla en línea 66 kV Central Chapiquiña - Arica”",
+"fecha": "14/05/2025",
+"hora": "01:14",
+"mw": "3.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+28.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"208": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-208-2025.pdf",
+"title": "“Apertura intempestiva de interruptor 52CT1 de S/E Panamericana”",
+"fecha": "14/05/2025",
+"hora": "11:28",
+"mw": "20.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.6
+],
+"ens_reg": [
+8.6
+],
+"has_ens_section": true
+},
+"209": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-209-2025.pdf",
+"title": "“Desconexión forzada de transformador 66/23 kV N°2 de S/E Pichirropulli”",
+"fecha": "15/05/2025",
+"hora": "07:21",
+"mw": "7.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+36.0
+],
+"ens_reg": [
+36.0
+],
+"has_ens_section": true
+},
+"210": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-210-2025.pdf",
+"title": "“Falla en cierre del interruptor 52C5 de S/E Piduco”",
+"fecha": "16/05/2025",
+"hora": "04:37",
+"mw": "3.98",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.7
+],
+"ens_reg": [
+11.7
+],
+"has_ens_section": true
+},
+"211": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-211-2025.pdf",
+"title": "“Falla en la línea 66 kV Pan de Azúcar - Marquesa”",
+"fecha": "16/05/2025",
+"hora": "07:38",
+"mw": "15.04",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+46.1
+],
+"ens_reg": [
+46.1
+],
+"has_ens_section": true
+},
+"212": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-212-2025.pdf",
+"title": "“Falla en la línea 110 kV Antillanca - Río Bonito”",
+"fecha": "16/05/2025",
+"hora": "21:53",
+"mw": "0.15",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.0
+],
+"ens_reg": [
+1.0
+],
+"has_ens_section": true
+},
+"213": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-213-2025.pdf",
+"title": "“Falla en línea 66 kV Picarte - Corral”",
+"fecha": "16/05/2025",
+"hora": "22:39",
+"mw": "2.12",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"214": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-214-2025.pdf",
+"title": "“Desconexión forzada de barras N°1 y 2 de 66 kV de S/E Concepción y línea de 66 kV Concepción",
+"fecha": "17/05/2025",
+"hora": "02:07",
+"mw": "47.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.6
+],
+"ens_reg": [
+16.1
+],
+"has_ens_section": true
+},
+"215": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-215-2025.pdf",
+"title": "“Falla en la línea 66 kV Los Peumos - Curacautín”",
+"fecha": "17/05/2025",
+"hora": "02:55",
+"mw": "5.39",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"216": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-216-2025.pdf",
+"title": "“Falla en la línea 66 kV San Javier - Villa Alegre”",
+"fecha": "17/05/2025",
+"hora": "04:13",
+"mw": "11.09",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.4
+],
+"ens_reg": [
+8.4
+],
+"has_ens_section": true
+},
+"217": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-217-2025.pdf",
+"title": "“Falla en la línea 110 kV Cardones - Refugio”",
+"fecha": "17/05/2025",
+"hora": "05:42",
+"mw": "0.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"218": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-218-2025.pdf",
+"title": "“Falla en línea 154 kV Sauzal - Rancagua”",
+"fecha": "17/05/2025",
+"hora": "07:38",
+"mw": "40.97",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+24.4
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"219": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-219-2025.pdf",
+"title": "“Falla en línea 110 kV Buin - Chena - Ochagavía N°2”",
+"fecha": "17/05/2025",
+"hora": "11:45",
+"mw": "143.42",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.8
+],
+"ens_reg": [
+8.8
+],
+"has_ens_section": true
+},
+"220": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-220-2025.pdf",
+"title": "“Apertura intempestiva de interruptor 52CT2 de S/E Mejillones”",
+"fecha": "18/05/2025",
+"hora": "03:03",
+"mw": "5.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+27.5
+],
+"has_ens_section": true
+},
+"221": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-221-2025.pdf",
+"title": "“Desconexión intempestiva de barra N°2 66 kV de S/E Pullinque”",
+"fecha": "18/05/2025",
+"hora": "09:22",
+"mw": "3.84",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"222": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-222-2025.pdf",
+"title": "“Falla en el circuito N°1 de la línea 2x66 kV Itahue - Talca”",
+"fecha": "21/05/2025",
+"hora": "03:03",
+"mw": "9.14",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.4
+],
+"ens_reg": [
+1.4
+],
+"has_ens_section": true
+},
+"223": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-223-2025.pdf",
+"title": "“Falla en línea 154 kV Sauzal - Rancagua”",
+"fecha": "21/05/2025",
+"hora": "06:08",
+"mw": "43.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+37.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"224": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-224-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "23/05/2025",
+"hora": "00:25",
+"mw": "68.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.1
+],
+"ens_reg": [
+6.1
+],
+"has_ens_section": true
+},
+"225": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-225-2025.pdf",
+"title": "“Falla en línea 154 kV Sauzal - Rancagua”",
+"fecha": "23/05/2025",
+"hora": "05:34",
+"mw": "43.4",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+433.3
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"226": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-226-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "25/05/2025",
+"hora": "07:14",
+"mw": "0.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"227": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-227-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/15 kV N°2 de S/E Graneros”",
+"fecha": "26/05/2025",
+"hora": "11:50",
+"mw": "11.12",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"228": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-228-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52E1 de S/E Mejillones”",
+"fecha": "26/05/2025",
+"hora": "12:39",
+"mw": "4.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"229": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-229-2025.pdf",
+"title": "“Falla en la línea 110 kV Muelle - Guayaques”",
+"fecha": "26/05/2025",
+"hora": "18:47",
+"mw": "31.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"230": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-230-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Magnetita”",
+"fecha": "27/05/2025",
+"hora": "16:30",
+"mw": "0.15",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"231": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-231-2025.pdf",
+"title": "“Falla en línea 220 kV O’Higgins - Domeyko”",
+"fecha": "28/05/2025",
+"hora": "06:31",
+"mw": "20.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+242.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"232": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-232-2025.pdf",
+"title": "“Falla en la línea 66 kV Charrúa - Lucero”",
+"fecha": "29/05/2025",
+"hora": "01:33",
+"mw": "1.54",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+5.8
+],
+"has_ens_section": true
+},
+"233": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-233-2025.pdf",
+"title": "“Falla en la línea 66 kV Hualañé - Licantén”",
+"fecha": "29/05/2025",
+"hora": "23:33",
+"mw": "4.05",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.9
+],
+"ens_reg": [
+5.3
+],
+"has_ens_section": true
+},
+"234": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-234-2025.pdf",
+"title": "“Falla en línea 66 kV Linares - Parral”",
+"fecha": "30/05/2025",
+"hora": "00:05",
+"mw": "6.52",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.1
+],
+"ens_reg": [
+6.0
+],
+"has_ens_section": true
+},
+"235": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-235-2025.pdf",
+"title": "“Falla en la línea 44 kV El Melón - Túnel El Melón”",
+"fecha": "30/05/2025",
+"hora": "11:30",
+"mw": "4.61",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.0
+],
+"ens_reg": [
+6.0
+],
+"has_ens_section": true
+},
+"236": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-236-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C7 S/E Santa Elvira”",
+"fecha": "31/05/2025",
+"hora": "11:47",
+"mw": "2.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.7
+],
+"ens_reg": [
+5.7
+],
+"has_ens_section": true
+},
+"237": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-237-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C25 de SE Marga Marga”",
+"fecha": "31/05/2025",
+"hora": "22:31",
+"mw": "0.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.3
+],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"238": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-238-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Cardones - Refugio”",
+"fecha": "01/06/2025",
+"hora": "06:30",
+"mw": "0.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.6
+],
+"has_ens_section": true
+},
+"239": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-239-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CTSA5 de S/E Central Mampil”",
+"fecha": "02/06/2025",
+"hora": "21:44",
+"mw": "0.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"240": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-240-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/23 kV de S/E Llaima”",
+"fecha": "04/06/2025",
+"hora": "00:08",
+"mw": "5.78",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.7
+],
+"ens_reg": [
+1.7
+],
+"has_ens_section": true
+},
+"241": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-241-2025.pdf",
+"title": "“Pérdida de suministro en S/E Portal GCM”",
+"fecha": "04/06/2025",
+"hora": "01:07",
+"mw": "2.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"242": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-242-2025.pdf",
+"title": "“Falla en la línea 66 kV Charrúa - Laja”",
+"fecha": "04/06/2025",
+"hora": "08:09",
+"mw": "8.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.7
+],
+"ens_reg": [
+1.7
+],
+"has_ens_section": true
+},
+"243": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-243-2025.pdf",
+"title": "“Falla en línea 66 kV Linares - Parral”",
+"fecha": "05/06/2025",
+"hora": "01:06",
+"mw": "5.63",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.7
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"244": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-244-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Travesía”",
+"fecha": "05/06/2025",
+"hora": "07:02",
+"mw": "9.84",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+112.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"245": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-245-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 110/23 kV de S/E Chirre”",
+"fecha": "05/06/2025",
+"hora": "18:01",
+"mw": "8.34",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.1
+],
+"ens_reg": [
+1.1
+],
+"has_ens_section": true
+},
+"246": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-246-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 220/23 kV de S/E Cerro Negro Norte”",
+"fecha": "06/06/2025",
+"hora": "13:15",
+"mw": "24.3",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.7
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"247": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-247-2025.pdf",
+"title": "“Desconexión forzada del transformador N°4 110/13.8 kV de S/E Copiapó”",
+"fecha": "06/06/2025",
+"hora": "13:16",
+"mw": "12.0",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+12.5
+],
+"ens_reg": [
+12.5
+],
+"has_ens_section": true
+},
+"248": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-248-2025.pdf",
+"title": "“Falla en línea 110 kV Mejillones - Guardiamarina”",
+"fecha": "07/06/2025",
+"hora": "10:46",
+"mw": "33.08",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.8
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"249": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-249-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 110/23 kV de S/E Chirre”",
+"fecha": "07/06/2025",
+"hora": "11:03",
+"mw": "7.07",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"250": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-250-2025.pdf",
+"title": "“Falla en línea 66 kV Los Maquis - Hualañé”",
+"fecha": "08/06/2025",
+"hora": "03:53",
+"mw": "6.55",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+74.7
+],
+"ens_reg": [
+70.3
+],
+"has_ens_section": true
+},
+"251": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/06/EAF-251-2025.pdf",
+"title": "“Desconexión forzada de barra N°1 12 kV de S/E Macul”",
+"fecha": "08/06/2025",
+"hora": "05:52",
+"mw": "3.92",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"252": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-252-2025.pdf",
+"title": "“Desconexión forzada de barra auxiliar 12 kV N°1 de S/E Pajaritos”",
+"fecha": "09/06/2025",
+"hora": "07:14",
+"mw": "37.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+26.7
+],
+"has_ens_section": true
+},
+"253": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-253-2025.pdf",
+"title": "“Desconexión forzada de barras 12 kV N°1 y N°3 de S/E La Cisterna”",
+"fecha": "09/06/2025",
+"hora": "09:58",
+"mw": "48.95",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+24.9
+],
+"ens_reg": [
+24.9
+],
+"has_ens_section": true
+},
+"254": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-254-2025.pdf",
+"title": "“Falla en la línea 110 kV Esmeralda - Sur”",
+"fecha": "09/06/2025",
+"hora": "11:49",
+"mw": "12.46",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.2
+],
+"ens_reg": [
+1.2
+],
+"has_ens_section": true
+},
+"255": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-255-2025.pdf",
+"title": "“Falla en línea 44 kV FFCC Andes - Hermanos Clark N°1”",
+"fecha": "09/06/2025",
+"hora": "16:01",
+"mw": "0.68",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"256": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-256-2025.pdf",
+"title": "“Falla en línea 110 kV Muelle - Guayaques”",
+"fecha": "09/06/2025",
+"hora": "18:13",
+"mw": "28.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"257": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-257-2025.pdf",
+"title": "“Falla en línea 110 kV Codegua - Alto Jahuel N°2”",
+"fecha": "09/06/2025",
+"hora": "23:13",
+"mw": "11.78",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.2
+],
+"ens_reg": [
+4.2
+],
+"has_ens_section": true
+},
+"258": null,
+"259": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-259-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "11/06/2025",
+"hora": "06:04",
+"mw": "0.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+1.7
+],
+"has_ens_section": true
+},
+"260": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-260-2025.pdf",
+"title": "“Falla en la línea 110 kV PFV Javiera - Taltal”",
+"fecha": "11/06/2025",
+"hora": "08:35",
+"mw": "10.08",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.2
+],
+"ens_reg": [
+5.1
+],
+"has_ens_section": true
+},
+"261": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-261-2025.pdf",
+"title": "“Apertura intempestiva de los interruptores 52CT1 y 52CT2 de S/E Linares Norte”",
+"fecha": "11/06/2025",
+"hora": "22:40",
+"mw": "8.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.8
+],
+"ens_reg": [
+11.8
+],
+"has_ens_section": true
+},
+"262": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-262-2025.pdf",
+"title": "“Falla en la línea 66 kV Picarte - Corral”",
+"fecha": "12/06/2025",
+"hora": "04:17",
+"mw": "0.75",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.3
+],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"263": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-263-2025.pdf",
+"title": "“Desconexión forzada de transformadores N°1 y N°3 110/12.5 kV de S/E Brasil”",
+"fecha": "12/06/2025",
+"hora": "10:27",
+"mw": "41.37",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.5
+],
+"ens_reg": [
+1.5
+],
+"has_ens_section": true
+},
+"264": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-264-2025.pdf",
+"title": "“Falla en línea 2x44 kV FFCC Los Andes - Hermanos Clark N°2”",
+"fecha": "12/06/2024",
+"hora": "13:20",
+"mw": "0.88",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"265": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-265-2025.pdf",
+"title": "“Falla en línea 2x44 kV FFCC Los Andes - Hermanos Clark N°2”",
+"fecha": "12/06/2024",
+"hora": "15:24",
+"mw": "0.86",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.4
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"266": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-266-2025.pdf",
+"title": "“Falla del transformador 110/12 kV de S/E Florida”",
+"fecha": "13/06/2025",
+"hora": "23:50",
+"mw": "10.67",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"267": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-267-2025.pdf",
+"title": "“Falla en la línea 110 kV Central Diesel Tamaya - A”",
+"fecha": "14/06/2025",
+"hora": "11:47",
+"mw": "3.01",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.6
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"268": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-268-2025.pdf",
+"title": "“Falla en línea 66 kV Victoria - Collipulli”",
+"fecha": "14/06/2025",
+"hora": "16:27",
+"mw": "22.11",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [
+2.2
+],
+"has_ens_section": true
+},
+"269": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-269-2025.pdf",
+"title": "“Desconexión forzada de la línea 66 kV Pullinque - Panguipulli”",
+"fecha": "14/06/2025",
+"hora": "18:19",
+"mw": "14.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.1
+],
+"ens_reg": [
+6.1
+],
+"has_ens_section": true
+},
+"270": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-270-2025.pdf",
+"title": "“Falla en línea 66 kV Licanco - Las Violetas”",
+"fecha": "14/06/2025",
+"hora": "18:25",
+"mw": "16.66",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+46.9
+],
+"ens_reg": [
+46.9
+],
+"has_ens_section": true
+},
+"271": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-271-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52B1 de S/E Central Parque Eólico Los Buenos Aires”",
+"fecha": "14/06/2025",
+"hora": "18:34",
+"mw": "47.54",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.6
+],
+"ens_reg": [
+5.6
+],
+"has_ens_section": true
+},
+"272": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-272-2025.pdf",
+"title": "“Falla en línea 66 kV Victoria - Traiguén”",
+"fecha": "14/06/2025",
+"hora": "18:42",
+"mw": "5.46",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+45.3
+],
+"has_ens_section": true
+},
+"273": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-273-2025.pdf",
+"title": "“Falla en la línea 66 kV Los Peumos - Curacautín”",
+"fecha": "14/06/2025",
+"hora": "19:07",
+"mw": "11.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+24.1
+],
+"ens_reg": [
+24.1
+],
+"has_ens_section": true
+},
+"274": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-274-2025.pdf",
+"title": "“Falla en línea 66 kV Los Ángeles - El Avellano”",
+"fecha": "14/06/2025",
+"hora": "20:00",
+"mw": "28.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+87.1
+],
+"ens_reg": [
+87.1
+],
+"has_ens_section": true
+},
+"275": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-275-2025.pdf",
+"title": "“Falla en línea 110 kV Río Toltén - Cunco”",
+"fecha": "14/06/2025",
+"hora": "20:03",
+"mw": "9.65",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+228.2
+],
+"ens_reg": [
+228.2
+],
+"has_ens_section": true
+},
+"276": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-276-2025.pdf",
+"title": "“Falla en línea 66 kV Las Violetas - Imperial”",
+"fecha": "14/06/2025",
+"hora": "20:40",
+"mw": "2.91",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.6
+],
+"ens_reg": [
+14.6
+],
+"has_ens_section": true
+},
+"277": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-277-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT1 de S/E Pumahue”",
+"fecha": "14/06/2025",
+"hora": "20:43",
+"mw": "17.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"278": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-278-2025.pdf",
+"title": "“Falla en la línea 66 kV Cauquenes - La Vega”",
+"fecha": "14/06/2025",
+"hora": "21:56",
+"mw": "3.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.0
+],
+"ens_reg": [
+6.0
+],
+"has_ens_section": true
+},
+"279": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-279-2025.pdf",
+"title": "“Falla en la línea 220 kV Rucúe - Mampil”",
+"fecha": "14/06/2025",
+"hora": "22:47",
+"mw": "0.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.5
+],
+"ens_reg": [
+4.5
+],
+"has_ens_section": true
+},
+"280": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-280-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C1 de S/E Manso de Velasco”",
+"fecha": "14/06/2025",
+"hora": "23:04",
+"mw": "3.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.1
+],
+"ens_reg": [
+3.1
+],
+"has_ens_section": true
+},
+"281": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-281-2025.pdf",
+"title": "“Falla en línea 66 kV Charrúa - Cabrero”",
+"fecha": "14/06/2025",
+"hora": "23:05",
+"mw": "32.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+57.4
+],
+"ens_reg": [
+33.8
+],
+"has_ens_section": true
+},
+"282": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-282-2025.pdf",
+"title": "“Falla en línea 66 kV Licanco - Las Violetas”",
+"fecha": "15/06/2025",
+"hora": "00:35",
+"mw": "3.31",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+20.2
+],
+"has_ens_section": true
+},
+"283": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-283-2025.pdf",
+"title": "“Falla en línea 66 kV Duqueco - Santa Bárbara”",
+"fecha": "15/06/2025",
+"hora": "01:38",
+"mw": "1.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.1
+],
+"ens_reg": [
+20.1
+],
+"has_ens_section": true
+},
+"284": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-284-2025.pdf",
+"title": "“Desconexión forzada del transformador N°141 110/5 kV de S/E Central Tocopilla”",
+"fecha": "15/06/2025",
+"hora": "07:29",
+"mw": "4.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+13.9
+],
+"ens_reg": [
+13.9
+],
+"has_ens_section": true
+},
+"285": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-285-2025.pdf",
+"title": "“Falla en el circuito N°1 de la línea 2x66 kV Itahue - Talca”",
+"fecha": "15/06/2025",
+"hora": "09:07",
+"mw": "10.92",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [
+2.1
+],
+"has_ens_section": true
+},
+"286": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-286-2025.pdf",
+"title": "“Falla en línea 66 kV Licanco - Las Violetas”",
+"fecha": "15/06/2025",
+"hora": "16:27",
+"mw": "13.44",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+43.4
+],
+"ens_reg": [
+43.4
+],
+"has_ens_section": true
+},
+"287": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-287-2025.pdf",
+"title": "“Falla en la línea 66 kV Central Laguna Verde - Litoral Central N°2”",
+"fecha": "16/06/2025",
+"hora": "02:10",
+"mw": "8.85",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"288": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-288-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52E1 S/E Central Maitenes”",
+"fecha": "16/06/2025",
+"hora": "09:52",
+"mw": "1.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.1
+],
+"ens_reg": [
+1.1
+],
+"has_ens_section": true
+},
+"289": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-289-2025.pdf",
+"title": "“Falla en línea 44 kV FFCC Andes - Hermanos Clark N°1”",
+"fecha": "16/06/2025",
+"hora": "12:41",
+"mw": "1.04",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"290": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-290-2025.pdf",
+"title": "“Falla en línea 44 kV FFCC Andes - Hermanos Clark N°1”",
+"fecha": "16/06/2025",
+"hora": "13:05",
+"mw": "0.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"291": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-291-2025.pdf",
+"title": "“Falla en línea 33 kV Chacaya – Tap Off E.B. Algorta N°2”",
+"fecha": "17/06/2025",
+"hora": "03:54",
+"mw": "5.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+36.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"292": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-292-2025.pdf",
+"title": "“Falla en la línea 66 kV San Javier - Constitución”",
+"fecha": "18/06/2025",
+"hora": "09:40",
+"mw": "24.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.1
+],
+"ens_reg": [
+4.1
+],
+"has_ens_section": true
+},
+"293": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-293-2025.pdf",
+"title": "“Desconexión forzada del transformador 110/13.8 kV de S/E Alto Hospicio”",
+"fecha": "18/06/2025",
+"hora": "15:11",
+"mw": "18.66",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+84.6
+],
+"ens_reg": [
+84.6
+],
+"has_ens_section": true
+},
+"294": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-294-2025.pdf",
+"title": "“Desconexión forzada de línea 110 kV Chacaya - Mejillones”",
+"fecha": "19/06/2025",
+"hora": "16:57",
+"mw": "1.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"295": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-295-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "20/06/2025",
+"hora": "21:43",
+"mw": "47.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.9
+],
+"ens_reg": [
+11.9
+],
+"has_ens_section": true
+},
+"296": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-296-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 66/23 kV de S/E Las Violetas”",
+"fecha": "21/06/2025",
+"hora": "17:35",
+"mw": "9.61",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+5.0
+],
+"has_ens_section": true
+},
+"297": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-297-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C4 de S/E Cauquenes”",
+"fecha": "21/06/2025",
+"hora": "23:25",
+"mw": "4.47",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.0
+],
+"ens_reg": [
+1.0
+],
+"has_ens_section": true
+},
+"298": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-298-2025.pdf",
+"title": "“Falla en línea 66 kV Los Maitenes - San Francisco N°1”",
+"fecha": "22/06/2025",
+"hora": "09:45",
+"mw": "17.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+13.1
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"299": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-299-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT1 de S/E Lord Cochrane”",
+"fecha": "22/06/2025",
+"hora": "20:39",
+"mw": "22.61",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+3.0
+],
+"has_ens_section": true
+},
+"300": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-300-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "23/06/2025",
+"hora": "22:27",
+"mw": "46.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.0
+],
+"ens_reg": [
+7.0
+],
+"has_ens_section": true
+},
+"301": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-301-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT3 de S/E Quiani”",
+"fecha": "25/06/2025",
+"hora": "06:15",
+"mw": "5.63",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"302": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-302-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 66/15 kV de S/E Penco”",
+"fecha": "25/06/2025",
+"hora": "08:30",
+"mw": "4.45",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.1
+],
+"ens_reg": [
+5.1
+],
+"has_ens_section": true
+},
+"303": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-303-2025.pdf",
+"title": "“Falla en línea 220 kV Andes - Laberinto”",
+"fecha": "25/06/2025",
+"hora": "16:07",
+"mw": "21.1",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+29.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"304": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-304-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "26/06/2025",
+"hora": "19:54",
+"mw": "51.3",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.2
+],
+"ens_reg": [
+9.2
+],
+"has_ens_section": true
+},
+"305": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-305-2025.pdf",
+"title": "“Operación EDAC-BF en el paño E3 de S/E Negrete”",
+"fecha": "27/06/2025",
+"hora": "06:56",
+"mw": "0.84",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"306": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-306-2025.pdf",
+"title": "“Falla en el banco de condensadores N°1 12 kV de S/E Los Placeres”",
+"fecha": "27/06/2025",
+"hora": "10:15",
+"mw": "3.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.1
+],
+"ens_reg": [
+6.1
+],
+"has_ens_section": true
+},
+"307": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-307-2025.pdf",
+"title": "“Falla en línea 154 kV Monterrico - Parral”",
+"fecha": "28/06/2025",
+"hora": "01:43",
+"mw": "0.281",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+8.7
+],
+"ens_reg": [
+8.7
+],
+"has_ens_section": true
+},
+"308": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-308-2025.pdf",
+"title": "“Operación EDAC-BF en el paño E3 de S/E Negrete”",
+"fecha": "28/06/2025",
+"hora": "05:20",
+"mw": "0.02",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"309": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-309-2025.pdf",
+"title": "“Pérdida de suministro en alimentador Michilla de S/E El Lince”",
+"fecha": "28/06/2025",
+"hora": "18:37",
+"mw": "0.05",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"310": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-310-2025.pdf",
+"title": "“Falla en la línea 66 kV Las Cabras - El Manzano”",
+"fecha": "29/06/2025",
+"hora": "03:14",
+"mw": "3.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+13.9
+],
+"ens_reg": [
+13.9
+],
+"has_ens_section": true
+},
+"311": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-311-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 115/24 kV de S/E El Empalme”",
+"fecha": "30/06/2025",
+"hora": "05:42",
+"mw": "2.36",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [
+3.4
+],
+"has_ens_section": true
+},
+"312": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-312-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 115/24 kV de S/E El Empalme”",
+"fecha": "30/06/2025",
+"hora": "05:46",
+"mw": "5.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.1
+],
+"ens_reg": [
+1.1
+],
+"has_ens_section": true
+},
+"313": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-313-2025.pdf",
+"title": "“Desconexión forzada de la central PAM”",
+"fecha": "30/06/2025",
+"hora": "10:49",
+"mw": "5.2",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"314": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-314-2025.pdf",
+"title": "“Apertura intempestiva de interruptores 52E1 y 52E2 de S/E Central Maitenes”",
+"fecha": "30/06/2025",
+"hora": "18:38",
+"mw": "2.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.6
+],
+"ens_reg": [
+5.0
+],
+"has_ens_section": true
+},
+"315": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-315-2025.pdf",
+"title": "“Falla en línea 110 kV Muelle - Guayaques”",
+"fecha": "02/07/2025",
+"hora": "10:02",
+"mw": "9.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"316": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-316-2025.pdf",
+"title": "“Desconexión forzada de transformadores 220/66 kV N°1 y N°3 de S/E Los Maitenes”",
+"fecha": "03/07/2025",
+"hora": "13:14",
+"mw": "25.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"317": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-317-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "04/07/2025",
+"hora": "06:08",
+"mw": "0.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"318": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-318-2025.pdf",
+"title": "“Desconexión forzada de barra 23 kV S/E Mejillones”",
+"fecha": "04/07/2025",
+"hora": "08:50",
+"mw": "6.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.7
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"319": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/07/EAF-319-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "09/07/2025",
+"hora": "07:07",
+"mw": "0.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"320": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-320-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT1 de S/E Masisa”",
+"fecha": "10/07/2025",
+"hora": "03:17",
+"mw": "7.16",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.5
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"321": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-321-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT1 de S/E Masisa”",
+"fecha": "10/07/2025",
+"hora": "08:22",
+"mw": "5.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.9
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"322": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-322-2025.pdf",
+"title": "“Falla en línea 66 kV Central Chapiquiña - Arica”",
+"fecha": "12/07/2025",
+"hora": "01:01",
+"mw": "2.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+32.1
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"323": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-323-2025.pdf",
+"title": "“Falla en el cierre del desconectador de puesta a tierra 89H1-2T de S/E Las Compañías”",
+"fecha": "12/07/2025",
+"hora": "07:35",
+"mw": "14.36",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+128.9
+],
+"ens_reg": [
+128.9
+],
+"has_ens_section": true
+},
+"324": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-324-2025.pdf",
+"title": "“Falla en línea 66 kV Chiguayante - Quilacoya”",
+"fecha": "17/07/2025",
+"hora": "12:37",
+"mw": "0.1",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.2
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"325": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-325-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 66/15 kV de S/E Perales”",
+"fecha": "17/07/2025",
+"hora": "20:04",
+"mw": "20.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+15.1
+],
+"ens_reg": [
+15.1
+],
+"has_ens_section": true
+},
+"326": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-326-2025.pdf",
+"title": "“Falla en la línea 66 kV Victoria - Traiguén”",
+"fecha": "18/07/2025",
+"hora": "02:12",
+"mw": "4.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.6
+],
+"ens_reg": [
+6.4
+],
+"has_ens_section": true
+},
+"327": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-327-2025-1.pdf",
+"title": "“Desconexión forzada de la línea 220 kV Punta Colorada - Tres Quebradas”",
+"fecha": "18/07/2025",
+"hora": "05:50",
+"mw": "12.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+35.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"328": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-328-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "18/07/2025",
+"hora": "08:00",
+"mw": "0.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.3
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"329": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-329-2025.pdf",
+"title": "“Falla en línea 154 kV Empalme Teno - Teno”",
+"fecha": "19/07/2025",
+"hora": "06:33",
+"mw": "0.632",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+27.7
+],
+"ens_reg": [
+22.0
+],
+"has_ens_section": true
+},
+"330": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-330-2025.pdf",
+"title": "“Operación del EDACxCE en S/E El Totoral”",
+"fecha": "19/07/2025",
+"hora": "08:09",
+"mw": "3.5",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"331": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-331-2025.pdf",
+"title": "“Falla en el transformador Nº1 66/15 kV de S/E Piduco”",
+"fecha": "19/07/2025",
+"hora": "10:52",
+"mw": "21.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.0
+],
+"ens_reg": [
+9.0
+],
+"has_ens_section": true
+},
+"332": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-332-2025.pdf",
+"title": "“Falla en línea 154 kV Maule - Parral”",
+"fecha": "19/07/2025",
+"hora": "22:31",
+"mw": "39.28",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.1
+],
+"ens_reg": [
+8.1
+],
+"has_ens_section": true
+},
+"333": null,
+"334": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-334-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/13.2 kV N°3 de S/E Traiguén”",
+"fecha": "23/07/2025",
+"hora": "18:21",
+"mw": "6.51",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"335": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-335-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "24/07/2025",
+"hora": "03:11",
+"mw": "31.18",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.8
+],
+"ens_reg": [
+11.8
+],
+"has_ens_section": true
+},
+"336": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-336-2025.pdf",
+"title": "“Pérdida de suministro en S/E R2”",
+"fecha": "25/07/2025",
+"hora": "21:10",
+"mw": "10.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"337": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-337-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°1”",
+"fecha": "26/07/2025",
+"hora": "02:12",
+"mw": "27.02",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.7
+],
+"ens_reg": [
+8.6
+],
+"has_ens_section": true
+},
+"338": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-338-2025.pdf",
+"title": "“Falla en línea 66 kV Pozo Almonte - Tamarugal”",
+"fecha": "27/07/2025",
+"hora": "03:22",
+"mw": "3.56",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+74.8
+],
+"ens_reg": [
+34.2
+],
+"has_ens_section": true
+},
+"339": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-339-2025.pdf",
+"title": "“Falla en línea 110 kV Huasco - Maitencillo N°1”",
+"fecha": null,
+"hora": null,
+"mw": "0.236",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+14.2
+],
+"ens_reg": [
+4.3
+],
+"has_ens_section": true
+},
+"340": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-340-2025.pdf",
+"title": "“Operación del EDACxCE en S/E Curacaví”",
+"fecha": "29/07/2025",
+"hora": "13:32",
+"mw": "10.11",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.4
+],
+"ens_reg": [
+6.4
+],
+"has_ens_section": true
+},
+"341": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-341-2025.pdf",
+"title": "“Falla en línea 110 kV Huasco - Maitencillo N°1”",
+"fecha": null,
+"hora": "14:29",
+"mw": "0.129",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+2.3
+],
+"ens_reg": [
+1.3
+],
+"has_ens_section": true
+},
+"342": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-342-2025.pdf",
+"title": "“Falla en línea 154 kV Maule - Parral”",
+"fecha": "30/07/2025",
+"hora": "20:29",
+"mw": "103.85",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.4
+],
+"ens_reg": [
+14.4
+],
+"has_ens_section": true
+},
+"343": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-343-2025.pdf",
+"title": "“Falla en línea 66 kV Los Peumos - Curacautín”",
+"fecha": "31/07/2025",
+"hora": "01:00",
+"mw": "5.48",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.1
+],
+"ens_reg": [
+7.1
+],
+"has_ens_section": true
+},
+"344": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-344-2025.pdf",
+"title": "“Falla en línea 2x220 kV Norgener - Crucero”",
+"fecha": "31/07/2025",
+"hora": "06:55",
+"mw": "7.1",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+55.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"345": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-345-2025.pdf",
+"title": "“Falla en las líneas 2x220 kV Andes - Monte Mina y 220 kV Andes - Laberinto”",
+"fecha": "31/07/2025",
+"hora": "10:11",
+"mw": "2.81",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"346": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-346-2025.pdf",
+"title": "“Falla en línea 66 kV Illapel - Combarbalá”",
+"fecha": "31/07/2025",
+"hora": "15:32",
+"mw": "1.25",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"347": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-347-2025.pdf",
+"title": "“Falla en línea 220 kV Andes - Laberinto”",
+"fecha": "31/07/2025",
+"hora": "16:10",
+"mw": "8.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+137.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"348": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-348-2025.pdf",
+"title": "“Desconexión forzada de los transformadores N°1 y N°2 220/33 kV y de la barra N°3 33 kV de",
+"fecha": "31/07/2025",
+"hora": "16:10",
+"mw": "130.77",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+188.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"349": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-349-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 154/66 kV de S/E San Fernando”",
+"fecha": "31/07/2025",
+"hora": "18:10",
+"mw": "34.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+3.8
+],
+"has_ens_section": true
+},
+"350": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-350-2025.pdf",
+"title": "“Desconexión forzada de barra 15 kV N°2 de S/E Colchagua”",
+"fecha": "01/08/2025",
+"hora": "03:33",
+"mw": "6.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.9
+],
+"ens_reg": [
+9.9
+],
+"has_ens_section": true
+},
+"351": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-351-2025.pdf",
+"title": "“Desconexión forzada de barra 15 kV N°2 de S/E Colchagua”",
+"fecha": "01/08/2025",
+"hora": "05:30",
+"mw": "5.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.4
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"352": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-352-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C1 de S/E Talca”",
+"fecha": "01/08/2025",
+"hora": "03:49",
+"mw": "4.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.1
+],
+"ens_reg": [
+20.1
+],
+"has_ens_section": true
+},
+"353": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-353-2025.pdf",
+"title": "“Falla en línea 2x66 kV Ovalle - Los Molles”",
+"fecha": "01/08/2025",
+"hora": "12:42",
+"mw": "2.8",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+30.1
+],
+"ens_reg": [
+30.1
+],
+"has_ens_section": true
+},
+"354": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-354-2025.pdf",
+"title": "“Falla en línea 2x66 kV Ovalle - Los Molles N°1”",
+"fecha": "01/08/2025",
+"hora": "12:52",
+"mw": "1.8",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.2
+],
+"ens_reg": [
+8.2
+],
+"has_ens_section": true
+},
+"355": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-355-2025.pdf",
+"title": "“Falla en línea 220 kV Carrera Pinto - La Coipa”",
+"fecha": "01/08/2025",
+"hora": "14:58",
+"mw": "17.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+70.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"356": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-356-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C2 de S/E Monte Patria”",
+"fecha": "01/08/2025",
+"hora": "17:22",
+"mw": "1.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.7
+],
+"ens_reg": [
+1.7
+],
+"has_ens_section": true
+},
+"357": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-357-2025.pdf",
+"title": "“Desconexión forzada de barra 220 kV de S/E Spence”",
+"fecha": "02/08/2025",
+"hora": "11:49",
+"mw": "41.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"358": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-358-2025.pdf",
+"title": "“Falla en línea 110 kV Cóndores - Cerro Dragón”",
+"fecha": "04/08/2025",
+"hora": "09:29",
+"mw": "31.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.6
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"359": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-359-2025.pdf",
+"title": "“Desconexión forzada del transformador N°3 66/15 kV de S/E Chumaquito”",
+"fecha": "07/08/2025",
+"hora": "16:58",
+"mw": "2.7",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.3
+],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"360": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/08/EAF-360-2025.pdf",
+"title": "“Desconexión forzada de la barra N°2 23 kV de S/E Puquios”",
+"fecha": "07/08/2025",
+"hora": "18:14",
+"mw": "10.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"361": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-361-2025.pdf",
+"title": "“Desconexión forzada de la línea 66 kV Tap Off Paso Hondo - Paso Hondo”",
+"fecha": "08/08/2025",
+"hora": "15:28",
+"mw": "0.13",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"362": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-362-2025.pdf",
+"title": "“Operación EDAC-BF en S/E Osorno”",
+"fecha": "08/08/2025",
+"hora": "23:12",
+"mw": "9.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"363": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-363-2025.pdf",
+"title": "“Falla en línea 154 kV Maule - Parral”",
+"fecha": "09/08/2025",
+"hora": "02:08",
+"mw": "19.74",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.3
+],
+"ens_reg": [
+1.3
+],
+"has_ens_section": true
+},
+"364": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-364-2025.pdf",
+"title": "“Falla en línea 154 kV Maule - Parral”",
+"fecha": "10/08/2025",
+"hora": "02:20",
+"mw": "28.18",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.6
+],
+"ens_reg": [
+5.6
+],
+"has_ens_section": true
+},
+"365": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-365-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52H2 de S/E Tap Off Alto Melipilla”",
+"fecha": "11/08/2025",
+"hora": "11:43",
+"mw": "7.08",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.3
+],
+"ens_reg": [
+1.3
+],
+"has_ens_section": true
+},
+"366": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-366-2025.pdf",
+"title": "“Falla en línea 66 kV Aihuapi - Los Negros”",
+"fecha": "12/08/2025",
+"hora": "13:50",
+"mw": "1.54",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"367": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-367-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT3 de S/E La Pintana”",
+"fecha": "13/08/2025",
+"hora": "03:21",
+"mw": "10.78",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"368": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-368-2025.pdf",
+"title": "“Falla en línea 66 kV Bajo Melipilla - El Maitén”",
+"fecha": "13/08/2025",
+"hora": "11:19",
+"mw": "28.53",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+16.1
+],
+"ens_reg": [
+16.1
+],
+"has_ens_section": true
+},
+"369": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-369-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "14/08/2025",
+"hora": "07:44",
+"mw": "0.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"370": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-370-2025.pdf",
+"title": "“Falla en línea 66 kV Concepción - Penco”",
+"fecha": "14/08/2025",
+"hora": "09:56",
+"mw": "18.64",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.4
+],
+"ens_reg": [
+7.4
+],
+"has_ens_section": true
+},
+"371": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-371-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 220/66/13.8 kV de S/E Parinacota”",
+"fecha": "14/08/2025",
+"hora": "11:02",
+"mw": "42.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [
+2.2
+],
+"has_ens_section": true
+},
+"372": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-372-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C21 S/E Cerro Dragón”",
+"fecha": "16/08/2025",
+"hora": "03:40",
+"mw": "2.36",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.0
+],
+"ens_reg": [
+1.0
+],
+"has_ens_section": true
+},
+"373": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-373-2025.pdf",
+"title": "“Falla en la línea 110 kV Cardones - Refugio”",
+"fecha": "17/08/2025",
+"hora": "03:58",
+"mw": "0.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"374": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-374-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Refugio”",
+"fecha": "18/08/2025",
+"hora": "12:38",
+"mw": "0.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"375": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-375-2025.pdf",
+"title": "“Falla en la línea 110 kV Diego de Almagro - Manto Verde”",
+"fecha": "18/08/2025",
+"hora": "18:48",
+"mw": "57.2",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+160.2
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"376": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-376-2025.pdf",
+"title": "“Falla en línea 66 kV Caitan - Bombeo N°2 (SGO)”",
+"fecha": "18/08/2025",
+"hora": "22:35",
+"mw": "6.7",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"377": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-377-2025.pdf",
+"title": "“Falla en línea 66 kV Codegua - San Francisco de Mostazal”",
+"fecha": null,
+"hora": "00:40",
+"mw": "0.129",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+0.6
+],
+"ens_reg": [
+0.6
+],
+"has_ens_section": true
+},
+"378": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-378-2025.pdf",
+"title": "“Desconexión forzada de la barra de 110 kV de S/E Antillanca”",
+"fecha": "19/08/2025",
+"hora": "10:25",
+"mw": "15.38",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.5
+],
+"ens_reg": [
+4.5
+],
+"has_ens_section": true
+},
+"379": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-379-2025.pdf",
+"title": "“Desconexión forzada del transformador N°5 66/23 kV de S/E Pullinque”",
+"fecha": "21/08/2025",
+"hora": "02:05",
+"mw": "1.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+7.4
+],
+"has_ens_section": true
+},
+"380": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-380-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 66/15 kV de S/E Puchoco”",
+"fecha": "21/08/2025",
+"hora": "04:13",
+"mw": "5.13",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.2
+],
+"ens_reg": [
+11.2
+],
+"has_ens_section": true
+},
+"381": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-381-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 12.5 kV de S/E Apoquindo”",
+"fecha": "21/08/2025",
+"hora": "06:48",
+"mw": "18.87",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.1
+],
+"ens_reg": [
+8.1
+],
+"has_ens_section": true
+},
+"382": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-382-2025.pdf",
+"title": "“Desconexión forzada de las barras N°1 y N°2 66 kV de S/E Litoral Central”",
+"fecha": "21/08/2025",
+"hora": "16:38",
+"mw": "13.34",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+18.0
+],
+"ens_reg": [
+18.0
+],
+"has_ens_section": true
+},
+"383": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-383-2025.pdf",
+"title": "“Falla en línea 220 kV Polpaico - Los Maitenes”",
+"fecha": "21/08/2025",
+"hora": "22:06",
+"mw": "42",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+150.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"384": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-384-2025.pdf",
+"title": "“Falla en línea 66 kV Villarrica - Pucón”",
+"fecha": null,
+"hora": "04:12",
+"mw": "0.103",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+53.8
+],
+"ens_reg": [
+53.8
+],
+"has_ens_section": true
+},
+"385": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-385-2025.pdf",
+"title": "“Falla en línea 2x44 kV Las Vegas - FFCC Rungue N°2”",
+"fecha": "22/08/2025",
+"hora": "05:43",
+"mw": "0.86",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.4
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"386": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-386-2025.pdf",
+"title": "“Falla en línea 110 kV Alfalfal - Alto Maipo”",
+"fecha": "22/08/2025",
+"hora": "08:43",
+"mw": "36.78",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+95.4
+],
+"ens_reg": [
+95.4
+],
+"has_ens_section": true
+},
+"387": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-387-2025.pdf",
+"title": "“Falla en línea 2x44 kV Las Vegas - FFCC Rungue N°1”",
+"fecha": "22/08/2025",
+"hora": "08:47",
+"mw": "0.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"388": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-388-2025.pdf",
+"title": "“Falla en línea 2x44 kV Las Vegas - FFCC Rungue N°2”",
+"fecha": "22/08/2025",
+"hora": "08:52",
+"mw": "1.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [
+3.4
+],
+"has_ens_section": true
+},
+"389": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-389-2025.pdf",
+"title": "“Falla en línea 44 kV FFCC Los Andes - Juncal N°2”",
+"fecha": "22/08/2025",
+"hora": "9:06",
+"mw": "0.47",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.0
+],
+"ens_reg": [
+1.0
+],
+"has_ens_section": true
+},
+"390": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-390-2025.pdf",
+"title": "“Falla en línea 44 kV FFCC Los Andes - Juncal N°1”",
+"fecha": "22/08/2025",
+"hora": "16:10",
+"mw": "0.36",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.2
+],
+"ens_reg": [
+1.2
+],
+"has_ens_section": true
+},
+"391": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-391-2025.pdf",
+"title": "“Desconexión forzada de la barra N°3 23 kV de S/E Isla de Maipo”",
+"fecha": "23/08/2025",
+"hora": "14:00",
+"mw": "11.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+21.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"392": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-392-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Cerro Navia - San Pablo N°1”",
+"fecha": "23/08/2025",
+"hora": "16:32",
+"mw": "40.74",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.7
+],
+"ens_reg": [
+4.7
+],
+"has_ens_section": true
+},
+"393": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-393-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 13.2 kV de S/E Bollenar”",
+"fecha": "24/08/2025",
+"hora": "02:00",
+"mw": "3.66",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.1
+],
+"ens_reg": [
+10.1
+],
+"has_ens_section": true
+},
+"394": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-394-2025.pdf",
+"title": "“Desconexión forzada de barras 23 kV N°1 y N°2 de S/E El Empalme”",
+"fecha": "24/08/2025",
+"hora": "03:26",
+"mw": "2.37",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.0
+],
+"ens_reg": [
+1.0
+],
+"has_ens_section": true
+},
+"395": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-395-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 23 kV de S/E Padre Hurtado”",
+"fecha": "24/08/2025",
+"hora": "08:11",
+"mw": "18.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.3
+],
+"ens_reg": [
+1.3
+],
+"has_ens_section": true
+},
+"396": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-396-2025.pdf",
+"title": "“Desconexión transformador N°1 66/66 kV S/E Reguladora Rapel”",
+"fecha": "26/08/2025",
+"hora": "14:24",
+"mw": "13.44",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+13.3
+],
+"ens_reg": [
+13.3
+],
+"has_ens_section": true
+},
+"397": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-397-2025.pdf",
+"title": "“Falla en pararrayos del paño B1 de S/E Hospital”",
+"fecha": "26/08/2025",
+"hora": "18:10",
+"mw": "8.51",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.3
+],
+"ens_reg": [
+6.2
+],
+"has_ens_section": true
+},
+"398": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-398-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52F10 de S/E Central Parque Eólico Taltal”",
+"fecha": "27/08/2025",
+"hora": "02:47",
+"mw": "0.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+226.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"399": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-399-2025.pdf",
+"title": "“Falla en la línea 220 kV Duqueco - Los Peumos”",
+"fecha": "27/08/2025",
+"hora": "11:44",
+"mw": "67.98",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.8
+],
+"ens_reg": [
+8.8
+],
+"has_ens_section": true
+},
+"400": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-400-2025.pdf",
+"title": "“Falla en línea 2x66 kV Pilmaiquén - Osorno N°2”",
+"fecha": "27/08/2025",
+"hora": "17:28",
+"mw": "3.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.5
+],
+"ens_reg": [
+2.5
+],
+"has_ens_section": true
+},
+"401": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-401-2025.pdf",
+"title": "“Desconexión forzada de barra N°3 13.2 kV de S/E Bajo Melipilla”",
+"fecha": "29/08/2025",
+"hora": "08:06",
+"mw": "9.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.3
+],
+"ens_reg": [
+3.3
+],
+"has_ens_section": true
+},
+"402": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-402-2025.pdf",
+"title": "“Apertura del interruptor 52CT3 de S/E Chiguayante”",
+"fecha": "29/08/2025",
+"hora": "09:45",
+"mw": "5.3",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.4
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"403": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-403-2025.pdf",
+"title": "“Desconexión forzada del transformador N°3 66/13.8 kV de S/E Reguladora Rapel”",
+"fecha": "29/08/2025",
+"hora": "14:54",
+"mw": "7.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.2
+],
+"ens_reg": [
+1.2
+],
+"has_ens_section": true
+},
+"404": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-404-2025.pdf",
+"title": "“Falla en la línea 110 kV Las Luces - Taltal”",
+"fecha": "31/08/2025",
+"hora": "02:41",
+"mw": "2.49",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.2
+],
+"ens_reg": [
+7.2
+],
+"has_ens_section": true
+},
+"405": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-405-2025.pdf",
+"title": "“Desconexión forzada de barra N°1 23 kV de S/E Constitución”",
+"fecha": "31/08/2025",
+"hora": "17:22",
+"mw": "3.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.9
+],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"406": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-406-2025.pdf",
+"title": "“Desconexión forzada de barra 15 kV de S/E Talca”",
+"fecha": "31/08/2025",
+"hora": "18:23",
+"mw": "20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [
+3.4
+],
+"has_ens_section": true
+},
+"407": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-407-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 66/15.3 kV de S/E La Ronda”",
+"fecha": "01/09/2025",
+"hora": "08:56",
+"mw": "5.46",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.2
+],
+"ens_reg": [
+2.2
+],
+"has_ens_section": true
+},
+"408": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-408-2025.pdf",
+"title": "“Desconexión forzada de los transformadores 154/4.16 kV N°1 y N°2 y del",
+"fecha": "02/09/2025",
+"hora": "01:55",
+"mw": "39.28",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+17.1
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"409": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-409-2025.pdf",
+"title": "“Pérdida de suministro en S/E Minera Valle Central”",
+"fecha": "02/09/2025",
+"hora": "19:22",
+"mw": "41.84",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+12.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"410": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/09/EAF-410-2025.pdf",
+"title": "“Falla en línea 33 kV Quilmo II - Ciruelito”",
+"fecha": "04/09/2025",
+"hora": "09:52",
+"mw": "2.73",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+12.8
+],
+"ens_reg": [
+12.8
+],
+"has_ens_section": true
+},
+"411": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-411-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 66/15 kV de S/E La Ronda”",
+"fecha": "08/09/2025",
+"hora": "08:13",
+"mw": "3.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.0
+],
+"ens_reg": [
+7.0
+],
+"has_ens_section": true
+},
+"412": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-412-2025.pdf",
+"title": "“Falla en línea 66 kV Licanco - Las Violetas”",
+"fecha": "09/09/2025",
+"hora": "00:12",
+"mw": "12.75",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.2
+],
+"ens_reg": [
+8.2
+],
+"has_ens_section": true
+},
+"413": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-413-2025.pdf",
+"title": "“Falla en la línea 66 kV Victoria - Traiguén”",
+"fecha": "09/09/2025",
+"hora": "00:49",
+"mw": "3.93",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"414": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-414-2025.pdf",
+"title": "“Falla en línea 66 kV Picarte - Corral”",
+"fecha": "09/09/2025",
+"hora": "04:08",
+"mw": "1.78",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+27.1
+],
+"ens_reg": [
+27.1
+],
+"has_ens_section": true
+},
+"415": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-415-2025.pdf",
+"title": "“Desconexión forzada del transformador 69/13.8 kV N°1 de S/E 401”",
+"fecha": "09/09/2025",
+"hora": "20:42",
+"mw": "2.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"416": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-416-2025.pdf",
+"title": "“Falla en la línea 220 kV Colbún - Procart”",
+"fecha": "11/09/2025",
+"hora": "02:55",
+"mw": "64.56",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+153.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"417": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-417-2025.pdf",
+"title": "“Falla en línea 66 kV Picarte - Corral”",
+"fecha": "11/09/2025",
+"hora": "04:20",
+"mw": "1.68",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.0
+],
+"ens_reg": [
+3.0
+],
+"has_ens_section": true
+},
+"418": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-418-2025.pdf",
+"title": "“Desconexión forzada de la línea 154 kV Alto Jahuel - Punta de Cortés N°1”",
+"fecha": "13/09/2025",
+"hora": "04:22",
+"mw": "28.98",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.1
+],
+"ens_reg": [
+4.7
+],
+"has_ens_section": true
+},
+"419": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-419-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52E6 de S/E Panamericana”",
+"fecha": "13/09/2025",
+"hora": "15:26",
+"mw": "0.01",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.04
+],
+"ens_reg": [
+0.04
+],
+"has_ens_section": true
+},
+"420": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-420-2025.pdf",
+"title": "“Desconexión forzada de transformador 220/23 kV N°4 de S/E Central Rucúe”",
+"fecha": "14/09/2025",
+"hora": "01:07",
+"mw": "1.0",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.8
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"421": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-421-2025.pdf",
+"title": "“Falla en línea 2x66 kV Pitrufquén - Padre Las Casas N°1”",
+"fecha": "14/09/2025",
+"hora": "10:17",
+"mw": "31.12",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.9
+],
+"ens_reg": [
+1.9
+],
+"has_ens_section": true
+},
+"422": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-422-2025.pdf",
+"title": "“Operación del EDACxCE en S/E Collahuasi”",
+"fecha": "15/09/2025",
+"hora": "15:48",
+"mw": "3.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"423": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-423-2025.pdf",
+"title": "“Falla en línea 154 kV Alto Jahuel - Rancagua - Punta de Cortés N°2”",
+"fecha": "15/09/2025",
+"hora": "23:48",
+"mw": "72.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+15.7
+],
+"ens_reg": [
+1.4
+],
+"has_ens_section": true
+},
+"424": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-424-2025.pdf",
+"title": "“Falla en línea 66 kV Bombeo 2 - Bombeo 3”",
+"fecha": "18/09/2025",
+"hora": "05:20",
+"mw": "6.7",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.3
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"425": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-425-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 154/23 kV de S/E Pueblo Seco”",
+"fecha": "19/09/2025",
+"hora": "23:19",
+"mw": "3.58",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+13.2
+],
+"ens_reg": [
+13.2
+],
+"has_ens_section": true
+},
+"426": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-426-2025.pdf",
+"title": "“Falla en línea 220 kV Tres Quebradas - Lama”",
+"fecha": "20/09/2025",
+"hora": "09:07",
+"mw": "10.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+32.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"427": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-427-2025.pdf",
+"title": "“Falla del transformador 110/12 kV de S/E Florida”",
+"fecha": "21/09/2025",
+"hora": "04:35",
+"mw": "5.21",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.8
+],
+"ens_reg": [
+2.0
+],
+"has_ens_section": true
+},
+"428": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-428-2025.pdf",
+"title": "“Falla en línea 220 kV Rahue - Antillanca”",
+"fecha": "21/09/2025",
+"hora": "18:33",
+"mw": "24.19",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.6
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"429": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-429-2025.pdf",
+"title": "“Falla en línea 66 kV Pozo Almonte - La Cascada HMC (Sagasca)”",
+"fecha": "23/09/2025",
+"hora": "08:31",
+"mw": "0.01",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"430": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-430-2025.pdf",
+"title": "“Desconexión forzada de transformador N°2 66/23 kV de S/E Pichirropulli”",
+"fecha": "23/09/2025",
+"hora": "17:35",
+"mw": "14.06",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.3
+],
+"ens_reg": [
+4.3
+],
+"has_ens_section": true
+},
+"431": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-431-2025.pdf",
+"title": "“Falla en línea 154 kV Maule - Parral”",
+"fecha": null,
+"hora": "03:00",
+"mw": "0.325",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+15.8
+],
+"ens_reg": [
+15.8
+],
+"has_ens_section": true
+},
+"432": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-432-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C6 de S/E Quintero”",
+"fecha": "24/09/2025",
+"hora": "08:03",
+"mw": "0.81",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.1
+],
+"ens_reg": [
+2.1
+],
+"has_ens_section": true
+},
+"433": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-433-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C3 de S/E Pukará”",
+"fecha": "25/09/2025",
+"hora": "14:30",
+"mw": "2.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.1
+],
+"ens_reg": [
+2.1
+],
+"has_ens_section": true
+},
+"434": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-434-2025.pdf",
+"title": "“Desconexión forzada de barra 110 kV de S/E Centro”",
+"fecha": "26/09/2025",
+"hora": "10:40",
+"mw": "36.76",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+87.0
+],
+"ens_reg": [
+87.0
+],
+"has_ens_section": true
+},
+"435": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-435-2025.pdf",
+"title": "“Falla en línea 2x110 kV La Ruca - Ovalle”",
+"fecha": "26/09/2025",
+"hora": "13:50",
+"mw": "43.12",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+14.4
+],
+"has_ens_section": true
+},
+"436": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-436-2025.pdf",
+"title": "“Apertura automática del interruptor 52CT1 de S/E Sur”",
+"fecha": "26/09/2025",
+"hora": "14:23",
+"mw": "13.33",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.7
+],
+"ens_reg": [
+3.7
+],
+"has_ens_section": true
+},
+"437": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-437-2025.pdf",
+"title": "“Falla en línea 110 kV Pirque - Puente Alto (CMPC)”",
+"fecha": "26/09/2025",
+"hora": "16:45",
+"mw": "31.86",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+122.3
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"438": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-438-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°2”",
+"fecha": "28/09/2025",
+"hora": "05:04",
+"mw": "6.1",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.3
+],
+"ens_reg": [
+1.3
+],
+"has_ens_section": true
+},
+"439": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-439-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT1 de S/E Malloa”",
+"fecha": "28/09/2025",
+"hora": "11:06",
+"mw": "15.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.0
+],
+"ens_reg": [
+4.0
+],
+"has_ens_section": true
+},
+"440": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-440-2025.pdf",
+"title": "“Desconexión forzada de la barra N°3 12 kV de S/E Quilicura”",
+"fecha": "28/09/2025",
+"hora": "14:17",
+"mw": "11.84",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.8
+],
+"ens_reg": [
+1.8
+],
+"has_ens_section": true
+},
+"441": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-441-2025.pdf",
+"title": "“Falla en línea 66 kV Parral - Cauquenes”",
+"fecha": "30/09/2025",
+"hora": "12:01",
+"mw": "37.49",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+87.8
+],
+"ens_reg": [
+87.8
+],
+"has_ens_section": true
+},
+"442": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-442-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Cardones - Travesía”",
+"fecha": "30/09/2025",
+"hora": "12:45",
+"mw": "8.98",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+15.4
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"443": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-443-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/15 kV N°1 de S/E Ejército”",
+"fecha": "01/10/2025",
+"hora": "00:16",
+"mw": "20.22",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.3
+],
+"ens_reg": [
+1.3
+],
+"has_ens_section": true
+},
+"444": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-444-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 110/23 kV de S/E La Negra”",
+"fecha": "01/10/2025",
+"hora": "10:38",
+"mw": "7.94",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+25.7
+],
+"ens_reg": [
+11.3
+],
+"has_ens_section": true
+},
+"445": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-445-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 66/23 kV de S/E San Javier”",
+"fecha": "01/10/2025",
+"hora": "11:03",
+"mw": "0.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"446": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-446-2025.pdf",
+"title": "“Apertura automática del interruptor 52CT1 de S/E Lo Aguirre”",
+"fecha": "01/10/2025",
+"hora": "14:50",
+"mw": "3.94",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"447": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-447-2025.pdf",
+"title": "“Falla en la línea 66 kV Curanilahue - Tres Pinos”",
+"fecha": "02/10/2025",
+"hora": "14:05",
+"mw": "19.23",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+1.2
+],
+"has_ens_section": true
+},
+"448": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-448-2025.pdf",
+"title": "“Falla en línea 154 kV Alto Jahuel - Rancagua - Punta de Cortés N°1”",
+"fecha": "03/10/2025",
+"hora": "04:23",
+"mw": "64.52",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.6
+],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"449": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-449-2025.pdf",
+"title": "“Falla en cierre del interruptor 52C4 de S/E La Ronda”",
+"fecha": "04/10/2025",
+"hora": "15:48",
+"mw": "3.43",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.0
+],
+"ens_reg": [
+4.0
+],
+"has_ens_section": true
+},
+"450": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-450-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52F10 de S/E Central Parque Eólico Taltal”",
+"fecha": "05/10/2025",
+"hora": "01:56",
+"mw": "0.60",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"451": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-451-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT de S/E Pelequén”",
+"fecha": "05/10/2025",
+"hora": "09:25",
+"mw": "0.04",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"452": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-452-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C2 de S/E Andacollo”",
+"fecha": "05/10/2025",
+"hora": "19:21",
+"mw": "0.8",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.6
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"453": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-453-2025.pdf",
+"title": "“Desconexión forzada del transformador N°4 220/23 kV de S/E Nueva Lampa”",
+"fecha": "07/10/2025",
+"hora": "07:50",
+"mw": "4.32",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"454": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-454-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 110/12 kV de S/E Maipú”",
+"fecha": "07/10/2025",
+"hora": "17:30",
+"mw": "10.67",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.4
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"455": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-455-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52B2 de S/E Negrete”",
+"fecha": "07/10/2025",
+"hora": "18:57",
+"mw": "13.15",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"456": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-456-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 66/12 kV de S/E Isla de Maipo”",
+"fecha": "08/10/2025",
+"hora": "07:11",
+"mw": "10.21",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.4
+],
+"ens_reg": [
+10.4
+],
+"has_ens_section": true
+},
+"457": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-457-2025.pdf",
+"title": "“Pérdida de suministro en la barra 13.2 kV de S/E Lihueimo”",
+"fecha": "08/10/2025",
+"hora": "10:18",
+"mw": "12.58",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+23.5
+],
+"has_ens_section": true
+},
+"458": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-458-2025.pdf",
+"title": "“Falla en línea 110 kV Cerro Navia - Lo Aguirre N°2”",
+"fecha": "08/10/2025",
+"hora": "12:19",
+"mw": "44.29",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.6
+],
+"ens_reg": [
+3.6
+],
+"has_ens_section": true
+},
+"459": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/10/EAF-459-2025.pdf",
+"title": "“Falla en línea 110 kV Cerro Navia - Lo Aguirre N°2”",
+"fecha": "09/10/2025",
+"hora": "07:16",
+"mw": "33.32",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.9
+],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"460": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-460-2025.pdf",
+"title": "“Falla en línea 66 kV Punitaqui - El Sauce”",
+"fecha": "10/10/2025",
+"hora": "12:26",
+"mw": "0.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.1
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"461": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-461-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°2”",
+"fecha": "13/10/2025",
+"hora": "02:16",
+"mw": "3.62",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.3
+],
+"ens_reg": [
+2.3
+],
+"has_ens_section": true
+},
+"462": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-462-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C10 de S/E Molina”",
+"fecha": "13/10/2025",
+"hora": "10:25",
+"mw": "4.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.0
+],
+"ens_reg": [
+3.0
+],
+"has_ens_section": true
+},
+"463": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-463-2025.pdf",
+"title": "“Falla en línea 2x44 kV Las Vegas - FFCC Rungue N°2”",
+"fecha": "18/10/2025",
+"hora": "09:47",
+"mw": "1.62",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.8
+],
+"ens_reg": [
+3.8
+],
+"has_ens_section": true
+},
+"464": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-464-2025.pdf",
+"title": "“Falla en línea 66 kV San Fernando - Teno”",
+"fecha": "19/10/2025",
+"hora": "00:54",
+"mw": "6.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.0
+],
+"ens_reg": [
+2.0
+],
+"has_ens_section": true
+},
+"465": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-465-2025.pdf",
+"title": "“Desconexión forzada del transformador 230/13.8 kV de S/E Cholguán”",
+"fecha": "19/10/2025",
+"hora": "11:06",
+"mw": "15.40",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"466": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-466-2025.pdf",
+"title": "“Desconexión forzada de la barra 23 kV N°1 de S/E Ovalle”",
+"fecha": "19/10/2025",
+"hora": "15:51",
+"mw": "8.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"467": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-467-2025.pdf",
+"title": "“Desconexión forzada del transformador Nº1 220/6.9 kV de S/E Oyarvide”",
+"fecha": "20/10/2025",
+"hora": "11:34",
+"mw": "10.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"468": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-468-2025.pdf",
+"title": "“Falla en la línea 2x110 kV Alto Maipo - Florida”",
+"fecha": "20/10/2025",
+"hora": "15:42",
+"mw": "617.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+240.7
+],
+"ens_reg": [
+239.1
+],
+"has_ens_section": true
+},
+"469": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-469-2025.pdf",
+"title": "“Falla en la línea 110 kV Guardiamarina - La Portada”",
+"fecha": "21/10/2025",
+"hora": "10:01",
+"mw": "20.36",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.2
+],
+"ens_reg": [
+3.2
+],
+"has_ens_section": true
+},
+"470": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-470-2025.pdf",
+"title": "“Falla en línea 44 kV Los Ángeles - Cerro Negro”",
+"fecha": "21/10/2025",
+"hora": "17:45",
+"mw": "3.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+63.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"471": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-471-2025.pdf",
+"title": "“Desconexión forzada del transformador 110/66 kV N°2 de S/E Bajo Melipilla”",
+"fecha": "22/10/2025",
+"hora": "06:48",
+"mw": "19.75",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+17.4
+],
+"ens_reg": [
+17.4
+],
+"has_ens_section": true
+},
+"472": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-472-2025.pdf",
+"title": "“Desconexión forzada de la línea 220 kV Angamos - Estación de Bombeo Sierra Gorda Nº1”",
+"fecha": "23/10/2025",
+"hora": "19:12",
+"mw": "23.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1201.3
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"473": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-473-2025.pdf",
+"title": "“Falla en línea 44 kV Catemu - Los Ángeles”",
+"fecha": "24/10/2025",
+"hora": "07:27",
+"mw": "3.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+26.4
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"474": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-474-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52E1 de S/E Isla de Maipo”",
+"fecha": "25/10/2025",
+"hora": "02:21",
+"mw": "0.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.0
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"475": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-475-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52B1 de S/E Pelequén”",
+"fecha": "28/10/2025",
+"hora": "09:31",
+"mw": "22.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+19.8
+],
+"ens_reg": [
+19.8
+],
+"has_ens_section": true
+},
+"476": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-476-2025.pdf",
+"title": "“Falla en línea 66 kV El Ruil - Central San Ignacio”",
+"fecha": "28/10/2025",
+"hora": "17:18",
+"mw": "55.95",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+20.7
+],
+"ens_reg": [
+20.7
+],
+"has_ens_section": true
+},
+"477": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-477-2025.pdf",
+"title": "“Falla en línea 66 kV Caitan - Bombeo 2 (SGO)”",
+"fecha": "28/10/2025",
+"hora": "21:02",
+"mw": "11.13",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+38.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"478": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-478-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52H3 de S/E Cardones”",
+"fecha": "02/11/2025",
+"hora": "11:53",
+"mw": "132.11",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.0
+],
+"ens_reg": [
+12.6
+],
+"has_ens_section": true
+},
+"479": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-479-2025.pdf",
+"title": "“Desconexión forzada de la barra 13.2 kV de S/E Tres Esquinas”",
+"fecha": "04/11/2025",
+"hora": "00:57",
+"mw": "3.56",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.3
+],
+"ens_reg": [
+0.3
+],
+"has_ens_section": true
+},
+"480": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-480-2025.pdf",
+"title": "“Desconexión forzada de la barra 23 kV de S/E Los Negros”",
+"fecha": "04/11/2025",
+"hora": "13:51",
+"mw": "4.52",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.2
+],
+"ens_reg": [
+6.2
+],
+"has_ens_section": true
+},
+"481": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-481-2025.pdf",
+"title": "“Desconexión forzada del transformador N°2 110/66 kV de S/E Bajo Melipilla”",
+"fecha": "05/11/2025",
+"hora": "07:22",
+"mw": "18.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.2
+],
+"ens_reg": [
+8.2
+],
+"has_ens_section": true
+},
+"482": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-482-2025.pdf",
+"title": "“Falla en línea 66 kV San Carlos - San Gregorio”",
+"fecha": "05/11/2025",
+"hora": "19:05",
+"mw": "5.92",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.1
+],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"483": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-483-2025.pdf",
+"title": "“Desconexión forzada del trasformador N°1 220/23 kV de S/E Cerro Negro Norte”",
+"fecha": "06/11/2025",
+"hora": "10:01",
+"mw": "24.9",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+5.0
+],
+"has_ens_section": true
+},
+"484": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-484-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C6 de S/E Ejército”",
+"fecha": "06/11/2025",
+"hora": "15:22",
+"mw": "5.88",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.2
+],
+"ens_reg": [
+4.2
+],
+"has_ens_section": true
+},
+"485": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-485-2025.pdf",
+"title": "“Falla en línea 2x66 kV Maule - Talca N°2”",
+"fecha": null,
+"hora": "20:33",
+"mw": "0.086",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+10.5
+],
+"ens_reg": [
+10.5
+],
+"has_ens_section": true
+},
+"486": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-486-2025.pdf",
+"title": "“Falla en línea 220 kV Cóndores - Parinacota”",
+"fecha": null,
+"hora": "13:48",
+"mw": "0.400",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+11.3
+],
+"ens_reg": [
+11.3
+],
+"has_ens_section": true
+},
+"487": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-487-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C4 de S/E Vallenar”",
+"fecha": "09/11/2025",
+"hora": "05:03",
+"mw": "0.87",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.9
+],
+"ens_reg": [
+1.9
+],
+"has_ens_section": true
+},
+"488": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-488-2025.pdf",
+"title": "“Desconexión forzada de barra 13.2 kV N°1 de S/E Curanilahue”",
+"fecha": "09/11/2025",
+"hora": "13:32",
+"mw": "3.32",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+36.6
+],
+"ens_reg": [
+36.6
+],
+"has_ens_section": true
+},
+"489": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/11/EAF-489-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 66/13.2 kV de S/E Longaví”",
+"fecha": "09/11/2025",
+"hora": "22:33",
+"mw": "6.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.7
+],
+"ens_reg": [
+1.7
+],
+"has_ens_section": true
+},
+"490": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-490-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT2 de S/E Chacahuín”",
+"fecha": "10/11/2025",
+"hora": "22:47",
+"mw": "14.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.2
+],
+"ens_reg": [
+9.2
+],
+"has_ens_section": true
+},
+"491": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-491-2025.pdf",
+"title": "“Falla en línea 66 kV Malloa - Quinta de Tilcoco”",
+"fecha": "11/11/2025",
+"hora": "15:34",
+"mw": "13.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.7
+],
+"ens_reg": [
+8.7
+],
+"has_ens_section": true
+},
+"492": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-492-2025.pdf",
+"title": "“Falla en la línea 66 kV San Fernando - Tap Rengo”",
+"fecha": "12/11/2025",
+"hora": "03:11",
+"mw": "9.82",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.0
+],
+"ens_reg": [
+7.9
+],
+"has_ens_section": true
+},
+"493": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-493-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C8 de S/E Pan de Azúcar”",
+"fecha": "12/11/2025",
+"hora": "06:15",
+"mw": "2.27",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.9
+],
+"ens_reg": [
+0.9
+],
+"has_ens_section": true
+},
+"494": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-494-2025.pdf",
+"title": "“Desconexión forzada de la línea 220 kV Laberinto - Lomas Bayas”",
+"fecha": "12/11/2025",
+"hora": "11:24",
+"mw": "39.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+146.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"495": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-495-2025.pdf",
+"title": "“Falla en línea 66 kV Ovalle - Punitaqui”",
+"fecha": "12/11/2025",
+"hora": "14:56",
+"mw": "4.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"496": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-496-2025.pdf",
+"title": "“Falla en la línea 66 kV Charrúa - Laja”",
+"fecha": "13/11/2025",
+"hora": "01:26",
+"mw": "5.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.2
+],
+"ens_reg": [
+0.2
+],
+"has_ens_section": true
+},
+"497": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-497-2025.pdf",
+"title": "“Falla en el cierre de los interruptores 52F2, 52F3 y 52F4 de S/E Los Andes (FFCC)”",
+"fecha": "14/11/2025",
+"hora": "01:51",
+"mw": "0.52",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.0
+],
+"ens_reg": [
+2.0
+],
+"has_ens_section": true
+},
+"498": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-498-2025.pdf",
+"title": "“Falla en línea 66 kV Collipulli - Victoria”",
+"fecha": "14/11/2025",
+"hora": "09:48",
+"mw": "29.13",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.3
+],
+"ens_reg": [
+4.3
+],
+"has_ens_section": true
+},
+"499": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-499-2025.pdf",
+"title": "“Falla en la línea 33 kV Quilmo II - Ciruelito - Recinto”",
+"fecha": "14/11/2025",
+"hora": "17:34",
+"mw": "2.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.1
+],
+"ens_reg": [
+14.1
+],
+"has_ens_section": true
+},
+"500": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-500-2025.pdf",
+"title": "“Falla en línea 66 kV Tap Off Palestina - El Peñón”",
+"fecha": "16/11/2025",
+"hora": "02:25",
+"mw": "13",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+84.7
+],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"501": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-501-2025.pdf",
+"title": "“Desconexión forzada del transformador N°5 66/15 kV de S/E Los Ángeles (CGE)”",
+"fecha": "16/11/2025",
+"hora": "04:30",
+"mw": "5.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.0
+],
+"ens_reg": [
+11.0
+],
+"has_ens_section": true
+},
+"502": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-502-2025.pdf",
+"title": "“Falla en línea 110 kV Mejillones - El Lince”",
+"fecha": "18/11/2025",
+"hora": "10:07",
+"mw": "9.33",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.6
+],
+"ens_reg": [
+3.0
+],
+"has_ens_section": true
+},
+"503": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-503-2025.pdf",
+"title": "“Desconexión forzada de la línea 110 kV Maipo - Pirque”",
+"fecha": "18/11/2025",
+"hora": "15:28",
+"mw": "33.91",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+166.6
+],
+"ens_reg": [
+27.0
+],
+"has_ens_section": true
+},
+"504": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-504-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 220/66/13.8 kV de S/E Parinacota”",
+"fecha": null,
+"hora": "12:24",
+"mw": "0.374",
+"calif": "b. Identificación instalación afectada",
+"ens_totals": [
+10.2
+],
+"ens_reg": [
+10.2
+],
+"has_ens_section": true
+},
+"505": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-505-2025.pdf",
+"title": "“Falla en línea 66 kV Escuadrón - Arenas Blancas”",
+"fecha": "20/11/2025",
+"hora": "05:52",
+"mw": "24.20",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.1
+],
+"ens_reg": [
+1.0
+],
+"has_ens_section": true
+},
+"506": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-506-2025.pdf",
+"title": "“Falla en la línea 66 kV Paranal - Armazones”",
+"fecha": "20/11/2025",
+"hora": "06:48",
+"mw": "0.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.3
+],
+"ens_reg": [
+8.3
+],
+"has_ens_section": true
+},
+"507": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-507-2025.pdf",
+"title": "“Desconexión forzada de la barra 23 kV N°1 de S/E Pozo Almonte”",
+"fecha": "20/11/2025",
+"hora": "07:01",
+"mw": "7.75",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [
+0.0
+],
+"has_ens_section": true
+},
+"508": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-508-2025.pdf",
+"title": "“Desconexión forzada de transformadores N°2 y N°3 66/23 kV de S/E Tres Pinos”",
+"fecha": "21/11/2025",
+"hora": "22:39",
+"mw": "4.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.6
+],
+"ens_reg": [
+0.6
+],
+"has_ens_section": true
+},
+"509": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-509-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52HT1 de S/E Quelentaro”",
+"fecha": "22/11/2025",
+"hora": "13:09",
+"mw": "234.63",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+514.3
+],
+"ens_reg": [
+514.3
+],
+"has_ens_section": true
+},
+"510": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-510-2025.pdf",
+"title": "“Falla en línea 110 kV Muelle - Guayaques”",
+"fecha": "22/11/2025",
+"hora": "20:23",
+"mw": "36.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"511": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-511-2025.pdf",
+"title": "“Desconexión forzada de la línea 66 kV El Ruil - La Palma”",
+"fecha": "23/11/2025",
+"hora": "00:34",
+"mw": "20.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.8
+],
+"ens_reg": [
+2.8
+],
+"has_ens_section": true
+},
+"512": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-512-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/13.2 kV de S/E SPPC”",
+"fecha": "23/11/2025",
+"hora": "18:20",
+"mw": "3.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+27.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"513": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-513-2025.pdf",
+"title": "“Falla en línea 44 kV Los Ángeles - Cerro Negro”",
+"fecha": "25/11/2025",
+"hora": "00:54",
+"mw": "3.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.1
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"514": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-514-2025.pdf",
+"title": "“Falla en línea 44 kV Catemu - Tap Off Los Ángeles”",
+"fecha": "26/11/2025",
+"hora": "08:38",
+"mw": "3.23",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+18.9
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"515": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-515-2025.pdf",
+"title": "“Falla en línea 66 kV San Javier - Constitución”",
+"fecha": "26/11/2025",
+"hora": "22:59",
+"mw": "8.30",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [
+3.4
+],
+"has_ens_section": true
+},
+"516": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-516-2025.pdf",
+"title": "“Desconexión forzada del transformador 66/23 kV N°2 de S/E Pichirropulli”",
+"fecha": "30/11/2025",
+"hora": "13:31",
+"mw": "4.09",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"517": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-517-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 110/23 kV de S/E Castro”",
+"fecha": "01/12/2025",
+"hora": "06:50",
+"mw": "8.53",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.5
+],
+"ens_reg": [
+3.5
+],
+"has_ens_section": true
+},
+"518": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-518-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Talca N°2”",
+"fecha": "01/12/2025",
+"hora": "11:27",
+"mw": "23.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.3
+],
+"ens_reg": [
+8.3
+],
+"has_ens_section": true
+},
+"519": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-519-2025.pdf",
+"title": "“Falla en línea 66 kV Las Cabras - El Manzano”",
+"fecha": "01/12/2025",
+"hora": "15:28",
+"mw": "10.35",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+60.7
+],
+"ens_reg": [
+60.7
+],
+"has_ens_section": true
+},
+"520": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-520-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C1 de S/E Centro”",
+"fecha": "02/12/2025",
+"hora": "11:13",
+"mw": "5.79",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.7
+],
+"ens_reg": [
+9.7
+],
+"has_ens_section": true
+},
+"521": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-521-2025.pdf",
+"title": "“Desconexión forzada del transformador Nº1 110/13.8 kV de S/E Puchuncaví”",
+"fecha": "02/12/2025",
+"hora": "14:44",
+"mw": "0.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"522": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-522-2025.pdf",
+"title": "“Desconexión forzada del transformador 220/110 kV de S/E Antillanca”",
+"fecha": "03/12/2025",
+"hora": "10:22",
+"mw": "19.54",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+11.2
+],
+"ens_reg": [
+11.2
+],
+"has_ens_section": true
+},
+"523": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-523-2025.pdf",
+"title": "“Desconexión forzada de la barra N°1 23 kV de S/E Central Rucúe”",
+"fecha": "05/12/2025",
+"hora": "16:29",
+"mw": "3.98",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.5
+],
+"ens_reg": [
+3.5
+],
+"has_ens_section": true
+},
+"524": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-524-2025.pdf",
+"title": "“Apertura automática del interruptor 52C1 de S/E Centro”",
+"fecha": "06/12/2025",
+"hora": "09:20",
+"mw": "6.0",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+9.8
+],
+"ens_reg": [
+9.8
+],
+"has_ens_section": true
+},
+"525": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-525-2025.pdf",
+"title": "“Apertura automática del interruptor 52C1 de S/E Centro”",
+"fecha": "06/12/2025",
+"hora": "14:04",
+"mw": "6.0",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.3
+],
+"ens_reg": [
+6.3
+],
+"has_ens_section": true
+},
+"526": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-526-2025.pdf",
+"title": "“Desconexión forzada de la barra Nº4 13.8 kV de S/E Curicó”",
+"fecha": "06/12/2025",
+"hora": "15:21",
+"mw": "11.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.7
+],
+"ens_reg": [
+8.7
+],
+"has_ens_section": true
+},
+"527": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-527-2025.pdf",
+"title": "“Falla en cierre del interruptor 52C2 de S/E Talcahuano”",
+"fecha": "06/12/2025",
+"hora": "18:43",
+"mw": "3.7",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.5
+],
+"ens_reg": [
+2.5
+],
+"has_ens_section": true
+},
+"528": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-528-2025.pdf",
+"title": "“Desconexión forzada de la barra 23 kV de S/E Quirihue”",
+"fecha": "07/12/2025",
+"hora": "00:09",
+"mw": "2.06",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.7
+],
+"ens_reg": [
+0.7
+],
+"has_ens_section": true
+},
+"529": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-529-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 110/13.8 kV de S/E Puchuncaví”",
+"fecha": "07/12/2025",
+"hora": "15:15",
+"mw": "0.09",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"530": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-530-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C8 de S/E Curicó”",
+"fecha": "07/12/2025",
+"hora": "18:21",
+"mw": "6.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.5
+],
+"ens_reg": [
+3.5
+],
+"has_ens_section": true
+},
+"531": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-531-2025.pdf",
+"title": "“Falla en línea 66 kV Penco - Lirquén”",
+"fecha": "08/12/2025",
+"hora": "06:21",
+"mw": "4.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.4
+],
+"ens_reg": [
+4.4
+],
+"has_ens_section": true
+},
+"532": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-532-2025.pdf",
+"title": "“Falla en el pararrayos del paño H1 de S/E Antillanca”",
+"fecha": "08/12/2025",
+"hora": "14:25",
+"mw": "7.98",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.0
+],
+"ens_reg": [
+2.0
+],
+"has_ens_section": true
+},
+"533": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-533-2025.pdf",
+"title": "“Falla en línea 110 kV Codegua - Alto Jahuel N°2”",
+"fecha": "08/12/2025",
+"hora": "23:49",
+"mw": "25.65",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.0
+],
+"ens_reg": [
+1.6
+],
+"has_ens_section": true
+},
+"534": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-534-2025.pdf",
+"title": "“Falla en línea 66 kV Alonso de Ribera - Colo Colo”",
+"fecha": "09/12/2025",
+"hora": "06:28",
+"mw": "12.08",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.4
+],
+"ens_reg": [
+3.4
+],
+"has_ens_section": true
+},
+"535": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2025/12/EAF-535-2025.pdf",
+"title": "“Apertura intempestiva de interruptor 52HT de S/E El Lince”",
+"fecha": "09/12/2025",
+"hora": "22:50",
+"mw": "8.54",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+55.2
+],
+"ens_reg": [
+0.1
+],
+"has_ens_section": true
+},
+"536": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-536-2025.pdf",
+"title": "“Operación del EDACxCE en la S/E Coronel”",
+"fecha": "11/12/2025",
+"hora": "04:13",
+"mw": "30.68",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.7
+],
+"ens_reg": [
+6.4
+],
+"has_ens_section": true
+},
+"537": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-537-2025.pdf",
+"title": "“Falla en línea 66 kV Itahue - Curicó N°2”",
+"fecha": "11/12/2025",
+"hora": "05:33",
+"mw": "13.10",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+23.1
+],
+"ens_reg": [
+23.1
+],
+"has_ens_section": true
+},
+"538": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-538-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT2 de S/E Molina”",
+"fecha": "12/12/2025",
+"hora": "04:14",
+"mw": "27.41",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.9
+],
+"ens_reg": [
+7.9
+],
+"has_ens_section": true
+},
+"539": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-539-2025.pdf",
+"title": "“Falla en línea 110 kV Maipo - Pirque”",
+"fecha": "12/12/2025",
+"hora": "06:22",
+"mw": "33.79",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+113.0
+],
+"ens_reg": [
+8.2
+],
+"has_ens_section": true
+},
+"540": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-540-2025.pdf",
+"title": "“Falla en línea 110 kV Quelentaro - La Estrella”",
+"fecha": "15/12/2025",
+"hora": "18:51",
+"mw": "102.80",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+209.9
+],
+"ens_reg": [
+209.9
+],
+"has_ens_section": true
+},
+"541": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-541-2025.pdf",
+"title": "“Desconexión forzada de las barras N°2 y Auxiliar 12 kV de S/E San Cristóbal”",
+"fecha": "15/12/2025",
+"hora": "21:42",
+"mw": "25.47",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+98.4
+],
+"ens_reg": [
+98.4
+],
+"has_ens_section": true
+},
+"542": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-542-2025.pdf",
+"title": "“Falla en línea 66 kV Cocharcas - Hualte”",
+"fecha": "16/12/2025",
+"hora": "10:07",
+"mw": "18.90",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+8.9
+],
+"ens_reg": [
+8.9
+],
+"has_ens_section": true
+},
+"543": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-543-2025.pdf",
+"title": "“Desconexión forzada de la barra 23 kV N°1 de S/E Castro”",
+"fecha": "16/12/2025",
+"hora": "13:55",
+"mw": "12.19",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.2
+],
+"ens_reg": [
+1.2
+],
+"has_ens_section": true
+},
+"544": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-544-2025.pdf",
+"title": "“Falla en línea 44 kV Lo Prado - Curacaví N°1”",
+"fecha": "18/12/2025",
+"hora": "06:28",
+"mw": "5.63",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.9
+],
+"ens_reg": [
+3.9
+],
+"has_ens_section": true
+},
+"545": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-545-2025.pdf",
+"title": "“Falla en línea 220 kV Colbún - Central Machicura”",
+"fecha": "19/12/2025",
+"hora": "03:40",
+"mw": "5.24",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+10.7
+],
+"ens_reg": [
+1.4
+],
+"has_ens_section": true
+},
+"546": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-546-2025.pdf",
+"title": "“Desconexión forzada del transformador N°1 110/13.8 kV de S/E Plantas”",
+"fecha": "19/12/2025",
+"hora": "09:25",
+"mw": "10.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+7.4
+],
+"ens_reg": [
+7.4
+],
+"has_ens_section": true
+},
+"547": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-547-2025.pdf",
+"title": "“Falla en la línea 66 kV Victoria - Collipulli”",
+"fecha": "20/12/2025",
+"hora": "15:36",
+"mw": "24.06",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.2
+],
+"ens_reg": [
+3.2
+],
+"has_ens_section": true
+},
+"548": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-548-2025.pdf",
+"title": "“Falla en línea 110 kV Tap Off Alto Melipilla - Alto Melipilla”",
+"fecha": "20/12/2025",
+"hora": "18:40",
+"mw": "7.65",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.1
+],
+"ens_reg": [
+6.1
+],
+"has_ens_section": true
+},
+"549": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-549-2025.pdf",
+"title": "“Desconexión forzada de transformadores N°1 y N°2 66/15 kV de S/E Malloa”",
+"fecha": "21/12/2025",
+"hora": "03:21",
+"mw": "4.13",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+61.4
+],
+"ens_reg": [
+61.4
+],
+"has_ens_section": true
+},
+"550": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-550-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C2 de S/E San Joaquín (CGE)”",
+"fecha": "21/12/2025",
+"hora": "14:23",
+"mw": "4.96",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.4
+],
+"ens_reg": [
+0.4
+],
+"has_ens_section": true
+},
+"551": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-551-2025.pdf",
+"title": "“Desconexión forzada de S/E Fundición Paipote”",
+"fecha": "22/12/2025",
+"hora": "04:40",
+"mw": "0.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.6
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"552": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-552-2025.pdf",
+"title": "“Desconexión forzada de barra 110 kV de S/E Antillanca”",
+"fecha": "22/12/2025",
+"hora": "21:05",
+"mw": "24.65",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+14.1
+],
+"ens_reg": [
+14.1
+],
+"has_ens_section": true
+},
+"553": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-553-2025.pdf",
+"title": "“Falla en línea 2x44 kV FFCC Los Andes - Hermanos Clark N°2”",
+"fecha": "23/12/2025",
+"hora": "06:15",
+"mw": "0.22",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.3
+],
+"ens_reg": [
+1.3
+],
+"has_ens_section": true
+},
+"554": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-554-2025.pdf",
+"title": "“Falla en el cierre del interruptor 52C1 de S/E Loma Colorada”",
+"fecha": "23/12/2025",
+"hora": "13:25",
+"mw": "6.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+2.7
+],
+"ens_reg": [
+2.7
+],
+"has_ens_section": true
+},
+"555": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-555-2025.pdf",
+"title": "“Falla en línea 44 kV El Melón - Túnel El Melón”",
+"fecha": "23/12/2025",
+"hora": "14:55",
+"mw": "1.3",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.5
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"556": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-556-2025.pdf",
+"title": "“Falla en línea 66 kV Reguladora Rapel - Tap Off Nihue”",
+"fecha": "23/12/2025",
+"hora": "15:07",
+"mw": "5.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+6.1
+],
+"ens_reg": [
+6.1
+],
+"has_ens_section": true
+},
+"557": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-557-2025.pdf",
+"title": "“Desconexión forzada de las líneas 110 kV Quelentaro - La Estrella y 110 kV Quelentaro - Las",
+"fecha": "23/12/2025",
+"hora": "15:34",
+"mw": "237.03",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+153.1
+],
+"ens_reg": [
+153.1
+],
+"has_ens_section": true
+},
+"558": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-558-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52H2 de S/E Quelentaro”",
+"fecha": "23/12/2025",
+"hora": "16:22",
+"mw": "173.94",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+106.2
+],
+"ens_reg": [
+106.2
+],
+"has_ens_section": true
+},
+"559": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-559-2025.pdf",
+"title": "“Falla en línea 110 kV Quelentaro - Las Arañas”",
+"fecha": "24/12/2025",
+"hora": "14:12",
+"mw": "88.63",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+78.6
+],
+"ens_reg": [
+78.6
+],
+"has_ens_section": true
+},
+"560": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-560-2025.pdf",
+"title": "“Falla en línea 66 kV El Ruil - La Palma”",
+"fecha": "24/12/2025",
+"hora": "15:20",
+"mw": "55.63",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.5
+],
+"ens_reg": [
+3.5
+],
+"has_ens_section": true
+},
+"561": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-561-2025.pdf",
+"title": "“Falla en línea 2x44 kV Las Vegas - FFCC Rungue N°2”",
+"fecha": "26/12/2025",
+"hora": "06:21",
+"mw": "0.72",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.8
+],
+"ens_reg": [
+0.8
+],
+"has_ens_section": true
+},
+"562": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-562-2025.pdf",
+"title": "“Falla en línea 66 kV Punta de Cortés - Tuniche”",
+"fecha": "26/12/2025",
+"hora": "15:39",
+"mw": "24.59",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+27.3
+],
+"ens_reg": [
+27.3
+],
+"has_ens_section": true
+},
+"563": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-563-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT3 de S/E San Joaquín (STM)”",
+"fecha": "27/12/2025",
+"hora": "13:21",
+"mw": "27.34",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+4.1
+],
+"ens_reg": [
+4.1
+],
+"has_ens_section": true
+},
+"564": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-564-2025.pdf",
+"title": "“Falla en línea 66 kV Bombeo 2 - Bombeo 3”",
+"fecha": "27/12/2025",
+"hora": "23:41",
+"mw": "6.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [],
+"ens_reg": [],
+"has_ens_section": true
+},
+"565": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-565-2025.pdf",
+"title": "“Falla en la línea 154 kV Maule - Parral”",
+"fecha": "28/12/2025",
+"hora": "16:07",
+"mw": "58.86",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+21.6
+],
+"ens_reg": [
+21.6
+],
+"has_ens_section": true
+},
+"566": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-566-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C21 de S/E Cerro Dragón”",
+"fecha": "29/12/2025",
+"hora": "12:49",
+"mw": "4.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+0.5
+],
+"ens_reg": [
+0.5
+],
+"has_ens_section": true
+},
+"567": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-567-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT de S/E El Manzano”",
+"fecha": "30/12/2025",
+"hora": "20:40",
+"mw": "8.50",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+3.2
+],
+"ens_reg": [
+3.2
+],
+"has_ens_section": true
+},
+"568": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-568-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52C1 de S/E El Peñón”",
+"fecha": "31/12/2025",
+"hora": "09:16",
+"mw": "7.70",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+1.4
+],
+"ens_reg": [
+1.4
+],
+"has_ens_section": true
+},
+"569": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-569-2025.pdf",
+"title": "“Apertura intempestiva del interruptor 52CT2 de S/E Puente Alto (TEC)”",
+"fecha": "31/12/2025",
+"hora": "10:36",
+"mw": "4.14",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+5.8
+],
+"ens_reg": [
+5.8
+],
+"has_ens_section": true
+},
+"570": {
+"url": "https://www.coordinador.cl/wp-content/uploads/2026/01/EAF-570-2025.pdf",
+"title": "“Falla en línea 110 kV Cardones - Planta Matta”",
+"fecha": "31/12/2025",
+"hora": "13:23",
+"mw": "5.00",
+"calif": "No aplica (porcentaje de desconexión < 10%)",
+"ens_totals": [
+16.1
+],
+"ens_reg": [],
+"has_ens_section": true
+},
+"571": null,
+"572": null,
+"573": null,
+"574": null,
+"575": null,
+"576": null,
+"577": null,
+"578": null,
+"579": null,
+"580": null,
+"581": null,
+"582": null,
+"583": null,
+"584": null,
+"585": null,
+"586": null,
+"587": null,
+"588": null,
+"589": null,
+"590": null,
+"591": null,
+"592": null,
+"593": null,
+"594": null,
+"595": null,
+"596": null,
+"597": null,
+"598": null,
+"599": null,
+"600": null,
+"601": null,
+"602": null,
+"603": null,
+"604": null,
+"605": null,
+"606": null,
+"607": null,
+"608": null,
+"609": null,
+"610": null,
+"611": null,
+"612": null,
+"613": null,
+"614": null,
+"615": null,
+"616": null,
+"617": null,
+"618": null,
+"619": null,
+"620": null
+}

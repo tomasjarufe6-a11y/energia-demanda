@@ -220,6 +220,16 @@ el SHA congelado.
   (`test_load_prices_shape`).
 - **Exclusiones:** el recurso `energia-no-suministrada` de la API devuelve vacío (incluso el 25-02-2025), así que la
   lista sale de los informes de falla (EAF) publicados por el CEN, buscados sin mirar precios.
+  - Revisión exhaustiva (2026-12-16): EAF 001–570/2025 y 001–578/2026, tabla "Estimación de la energía no
+    suministrada" de cada PDF. Lista en `data/reference/bess_exclusiones_eaf.csv`; evidencia en
+    `docs/investigacion/bess/eaf/`.
+  - Regla de aplicación, fijada ahora: se excluyen **todos los días** desde el inicio de la falla hasta la normalización
+    de los consumos según el EAF; no cuentan las colas menores a 1 MW (p. ej., un alimentador de 0,2 MW).
+  - Se aplica el umbral tal como se escribió (≥ 500 MWh), aunque casi todos los eventos son cortes a un solo cliente
+    minero con reconexión lenta y no shocks del sistema. Cambiarlo ahora sería un grado de libertad. "Sin" decide de
+    todos modos y "con" se publica.
+  - Límite conocido: los EAF de fallas del 23 al 30-11-2026 no estaban publicados el 2026-12-16; la lista de la
+    réplica queda cerrada sin ellos. Faltan además 14 EAF sin PDF y 2 PDF dañados, sin indicios de ENS ≥ 500 MWh.
 
 ### Anotaciones previas a la apertura (se completan una vez, con commit antes de abrir)
 - SHA del código congelado:
