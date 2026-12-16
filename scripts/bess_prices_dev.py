@@ -6,6 +6,7 @@ frase de `BESS_FINAL_TEST`) escribe `crucero_full.parquet` hasta `split.REPLICA_
 No calcula estadísticas.
 """
 
+import json
 import sys
 from datetime import timedelta
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from energia.bess import split
+from energia.bess.prices import fill_isolated_hours
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "interim" / "bess" / "cmg_hourly.parquet"
@@ -29,8 +31,12 @@ h = h[h["barra"] == BARRA]
 ts = pd.to_datetime(h["ts_local_inicio"])
 end = pd.Timestamp(LAST + timedelta(days=1), tz=ts.dt.tz)
 h = h[ts < end]
-out = h.set_index("ts_local_inicio")[["cmg_usd_mwh"]].rename(columns={"cmg_usd_mwh": "cmg"})
-out = out.sort_index()
+raw = h.set_index("ts_local_inicio")["cmg_usd_mwh"].sort_index()
+filled, imputed = fill_isolated_hours(raw, raw.index.min().date(), LAST)
+out = filled.rename("cmg").to_frame()
+out.index.name = "ts_local_inicio"
 assert out.index.max() < end
 out.to_parquet(OUT)
-print(f"{OUT}: {len(out)} horas, {out.index.min()} -> {out.index.max()}")
+OUT.with_suffix(".imputadas.json").write_text(json.dumps(imputed, indent=1), encoding="utf-8")
+print(f"{OUT}: {len(out)} horas, {out.index.min()} -> {out.index.max()}; "
+      f"{len(imputed)} horas imputadas (regla de la adenda 5): {imputed}")

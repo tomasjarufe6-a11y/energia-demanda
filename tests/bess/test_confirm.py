@@ -52,7 +52,7 @@ def test_rename_columns_to_roles_and_fail_if_missing():
 
 def test_real_ficha_annotations_are_read_and_still_empty():
     ann = cf.read_annotations(cf.FICHA.read_text(encoding="utf-8"))
-    assert len(ann) == 10 and "S4 elegido" in ann
+    assert len(ann) == 11 and "S4 elegido" in ann
     with pytest.raises(cf.ConfirmError, match="vacías"):
         cf.check_annotations(ann)
 
@@ -370,3 +370,30 @@ def test_mde_for_samples_uses_sample_size():
               "Oro": pd.DataFrame(index=range(658))}
     m = cf.mde_for_samples(fr, frames)
     assert m["S4-S3"] < m["S3-S1b"]  # más días, MDE menor
+
+
+def test_exclusions_csv_expands_ranges_and_must_match(tmp_path):
+    p = tmp_path / "x.csv"
+    p.write_text("eaf,inicio,fin\na,2025-01-11,2025-01-13\nb,2025-02-25,2025-02-26\n",
+                 encoding="utf-8")
+    days = cf.exclusions_from_csv(p)
+    assert len(days) == 5 and days[0] == date(2025, 1, 11)
+    cf.check_exclusions_match(cf.parse_exclusions(" ".join(map(str, days))), days)
+    with pytest.raises(cf.ConfirmError):  # un rango anotado como extremos no basta
+        cf.check_exclusions_match(cf.parse_exclusions("2025-01-11 → 2025-01-13"), days)
+
+
+def test_check_complete_hours_detects_missing_dst_hour():
+    from energia.bess.contracts import day_index
+
+    idx = day_index(date(2024, 4, 6), 2)  # incluye el día de 25 h
+    s = pd.Series(1.0, index=idx)
+    cf.check_complete_hours(s, date(2024, 4, 6), date(2024, 4, 7))
+    with pytest.raises(cf.ConfirmError, match="faltan 1 horas"):
+        cf.check_complete_hours(s.drop(s.index[24]), date(2024, 4, 6), date(2024, 4, 7))
+
+
+def test_lags_annotation_must_match_cli():
+    cf.check_lags_annotation({"Versión de los rezagos (x)": "en línea (CMg en línea)"}, "online")
+    with pytest.raises(cf.ConfirmError):
+        cf.check_lags_annotation({"Versión de los rezagos (x)": "en línea"}, "noise")

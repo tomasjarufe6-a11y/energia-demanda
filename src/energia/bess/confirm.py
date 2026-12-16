@@ -82,6 +82,10 @@ FROZEN = REPORTS / "C01_congelado.json"
 CONSTANCIA = REPORTS / "C01_constancia.json"
 SYN_RESULT = REPORTS / "C01_resultado_sintetico.json"
 MIRADAS = ROOT / "reports" / "miradas.json"
+OPENED = REPORTS / "C01_abierta.json"
+MARGINS_OUT = REPORTS / "C01_margenes.parquet"
+EXCLUSIONS_CSV = ROOT / "data" / "reference" / "bess_exclusiones_eaf.csv"
+FROZEN_SHA_LABEL = "sha256 de C01_congelado.json"
 MIRADA_TRAMO = "bess-prueba"
 
 ROLES_ALL = ("S0", "S1b", "S3", "S4", "S4g", "S5")
@@ -209,6 +213,72 @@ def check_annotations_match(ann: Mapping[str, str], frozen: Mapping) -> None:
 def parse_exclusions(text: str) -> list[date]:
     """Fechas AAAA-MM-DD de la anotación de exclusiones EAF/ENS."""
     return sorted({date.fromisoformat(m) for m in re.findall(r"\d{4}-\d{2}-\d{2}", text)})
+
+
+def exclusions_from_csv(path: Path = EXCLUSIONS_CSV) -> list[date]:
+    """Días de la lista EAF/ENS: cada evento de `inicio` a `fin`, ambos incluidos."""
+    df = pd.read_csv(path)
+    out: set[date] = set()
+    for a, b in zip(df["inicio"], df["fin"], strict=True):
+        d, e = date.fromisoformat(str(a)), date.fromisoformat(str(b))
+        if e < d:
+            raise ConfirmError(f"evento con fin < inicio: {a} → {b}")
+        while d <= e:
+            out.add(d)
+            d += timedelta(days=1)
+    return sorted(out)
+
+
+def check_exclusions_match(annotated: Sequence[date], csv_days: Sequence[date]) -> None:
+    """La anotación debe listar exactamente los días del CSV (no rangos ni referencias)."""
+    a, c = set(annotated), set(csv_days)
+    if a != c:
+        raise ConfirmError(f"las exclusiones anotadas no son las del CSV: faltan "
+                           f"{sorted(c - a)[:5]}…, sobran {sorted(a - c)[:5]}…")
+
+
+def check_clean_tree(paths: Sequence[Path]) -> None:
+    """Nada de lo que decide la corrida puede tener cambios sin commit."""
+    rel = [str(p.relative_to(ROOT)) if p.is_absolute() else str(p) for p in paths]
+    r = subprocess.run(["git", "status", "--porcelain", "--", *rel], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode != 0 or r.stdout.strip():
+        raise ConfirmError("hay cambios sin commit en lo que decide la corrida:\n" + r.stdout)
+
+
+def file_sha256(path: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_frozen_annotation(ann: Mapping[str, str], frozen_path: Path, frozen: Mapping) -> None:
+    """El sha256 del congelado y la muestra de Plata y Oro deben coincidir con la ficha."""
+    if file_sha256(frozen_path) not in _find(ann, FROZEN_SHA_LABEL):
+        raise ConfirmError("el sha256 anotado no es el de C01_congelado.json")
+    se_line = _find(ann, "SE_val y MDE")
+    for lv in ("Plata", "Oro"):
+        if f"{lv} {frozen['samples'][lv]}" not in se_line:
+            raise ConfirmError(f"la muestra anotada de {lv} no es la del congelado")
+
+
+def check_lags_annotation(ann: Mapping[str, str], lags: str) -> None:
+    v = _find(ann, "Versión de los rezagos").lower()
+    want = "en línea" if lags == "online" else "ruido"
+    if want not in v:
+        raise ConfirmError(f"--lags {lags} no coincide con la anotación de rezagos ({v!r})")
+
+
+def check_complete_hours(prices: pd.Series, start: date, end: date) -> None:
+    """Todas las horas locales de [start, end] (con cambios de hora) deben tener precio; si no,
+    la corrida no se abre (la regla de imputación va en el recorte, antes de abrir)."""
+    from energia.bess.contracts import day_index
+
+    want = day_index(start, (end - start).days + 1)
+    miss = want[~want.isin(prices.dropna().index)]
+    if len(miss):
+        raise ConfirmError(f"faltan {len(miss)} horas de precio en {start}→{end} "
+                           f"(p. ej. {[str(t) for t in miss[:4]]})")
 
 
 def check_mirada(path: Path = MIRADAS, *, check_git: bool = True) -> dict:
@@ -407,6 +477,7 @@ def annotation_lines(frozen: Mapping, *, b_version: str, exclusions: str, lags: 
         f"- Lista de exclusiones EAF/ENS 2025–2026 (fechas y fuente): {exclusions}",
         f"- Versión de los rezagos (en línea, o ruido inyectado / sin ruido): {lags}",
         f"- Revisión única de umbrales (C.10), si la hubo, con su razón: {thresholds}",
+        f"- {FROZEN_SHA_LABEL}: {file_sha256(FROZEN) if FROZEN.exists() else '<sha256>'}",
     ]
 
 
@@ -463,8 +534,10 @@ def online_history(
     hist = prices.astype(float).copy()
     common = hist.index.intersection(online.index)
     hist.loc[common] = online.loc[common]
+    missing = idx[~idx.isin(online.index)]
     return hist, {"version": "online", "coverage": cov, "online_from": str(online.index.min()),
-                  "online_hours_used": int(len(common))}
+                  "online_hours_used": int(len(common)),
+                  "hours_with_definitive_lags": [str(t) for t in missing]}
 
 
 def run_period(
@@ -674,6 +747,7 @@ def confirm(
     highs_yalps_ok: bool,
     periods: Periods = REAL_PERIODS,
     settings: Settings | None = None,
+    margins_out: Path | None = None,
 ) -> dict:
     """Corre 2025 y 2026, arma las muestras por nivel, el veredicto y la redacción."""
     st = settings or Settings()
@@ -703,6 +777,8 @@ def confirm(
     raw_r, s0r_r = run_period(prices, hooks, frozen, r0, r1, st, hist)
     test = rename_columns(raw_t, names)
     rep = rename_columns(raw_r, names)
+    if margins_out is not None:  # antes del veredicto: un error después no obliga a recalcular
+        pd.concat({"2025": test, "2026": rep}, names=["corrida"]).to_parquet(margins_out)
     ex = list(exclusions)
     samples = dict(frozen["samples"])
 
@@ -776,8 +852,8 @@ def confirm(
         "replica": replica,
         "live_strategy": live,
         "figures": figs,
-        "capture_2025": {c: capture(test, c) for c in ROLES_ALL[1:]},
-        "capture_2026": {c: capture(rep, c) for c in ROLES_ALL[1:]},
+        "capture_2025_sin_excluir": {c: capture(test, c) for c in ROLES_ALL[1:]},
+        "capture_2026_sin_excluir": {c: capture(rep, c) for c in ROLES_ALL[1:]},
         "s0r_over_s0": {"2025": float(s0r_t.sum() / test["S0"].sum()),
                         "2026": float(s0r_r.sum() / rep["S0"].sum())},
         "n_days": {"2025": len(test), "2026": len(rep)},
@@ -808,8 +884,12 @@ def open_and_run(
             raise ConfirmError(f"{out} ya existe: una mirada por versión")
     elif out == RESULT:
         raise ConfirmError("el ensayo sintético nunca escribe el resultado real")
+    st = settings or Settings()
     if not synthetic:
+        if OPENED.exists():
+            raise ConfirmError(f"{OPENED} existe: la prueba ya se abrió una vez")
         check_mirada()
+        check_clean_tree([ROOT / "src", ficha, frozen_path, EXCLUSIONS_CSV, MIRADAS])
     git_sha = None if synthetic else code_fingerprint()["git_sha"]
     pre = check_preconditions(constancia, run_tests=run_tests, git_sha=git_sha)
     ann = read_annotations(ficha.read_text(encoding="utf-8"))
@@ -818,11 +898,19 @@ def open_and_run(
     check_annotations_match(ann, frozen)
     exclusions = sorted(set(parse_exclusions(_find(ann, "Lista de exclusiones"))))
     if not synthetic:
+        check_frozen_annotation(ann, frozen_path, frozen)
+        check_lags_annotation(ann, st.lags)
+        check_exclusions_match(exclusions, exclusions_from_csv())
+        check_complete_hours(prices, periods.test[0], periods.replica[1])
         exclusions = sorted(set(exclusions) | set(EXCLUSIONS_D12))
+        OPENED.parent.mkdir(parents=True, exist_ok=True)
+        OPENED.write_text(json.dumps({"abierta_utc": pd.Timestamp.now(tz="UTC").isoformat(),
+                                      "git_sha": git_sha, "lags": st.lags}, indent=2),
+                          encoding="utf-8")
     res = confirm(
         prices, hooks, frozen, exclusions,
         tests_green=bool(pre["tests_green"]), highs_yalps_ok=bool(pre["highs_yalps_ok"]),
-        periods=periods, settings=settings,
+        periods=periods, settings=st, margins_out=None if synthetic else MARGINS_OUT,
     )
     res = {"synthetic": synthetic, "annotations": ann, "preconditions": pre, **res}
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -941,10 +1029,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     if args.stage is None or not args.prices:
         ap.print_help()
         return
-    online = _load_prices(args.online_prices, args.column) if args.online_prices else None
-    st = Settings(lags=args.lags, noise_sd=args.noise_sd, online_prices=online)
     if args.stage == "run":
         require_phrase()  # antes de cargar nada
+    online = _load_prices(args.online_prices, args.column) if args.online_prices else None
+    st = Settings(lags=args.lags, noise_sd=args.noise_sd, online_prices=online)
     prices, hooks = _load_prices(args.prices, args.column), _load_hooks(args.hook)
     if args.stage == "prepare":
         frozen = prepare(prices, hooks, REAL_PERIODS, st)

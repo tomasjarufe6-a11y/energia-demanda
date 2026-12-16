@@ -258,6 +258,28 @@ el SHA congelado.
 - En la validación que decide, S3 quedó 0,7 puntos bajo S1b y el cociente S5/S4g ≈ 1,03: lo más probable es que la
   cadena se detenga en Bronce. **No se cambia nada por esto.**
 
+**Adenda 5 (2026-12-16, auditoría de fugas pre-apertura "no apto todavía", sin fuga encontrada; antes de abrir):**
+- **Horas faltantes de liquidación** (4 en Crucero dentro de 2025–2026: la 23:00 repetida de 2025-04-05 y de 2026-04-04,
+  2026-10-30 05:00 y 2026-10-31 23:00; conteo de integridad, sin precios): una hora faltante **aislada** se rellena con
+  el promedio de la anterior y la siguiente; un hueco de 2 o más horas, o en un borde, hace fallar el recorte
+  (`energia.bess.prices.fill_isolated_hours`). Se aplica a la serie única, igual para todas las estrategias, y las horas
+  imputadas quedan en `crucero_full.imputadas.json`. En desarrollo no hay ninguna (la selección no cambia).
+- **Exclusiones:** la corrida exige que la anotación liste exactamente los días de `bess_exclusiones_eaf.csv`
+  (expandido de inicio a fin); un rango o una referencia ya no pasan en silencio.
+- **Apertura endurecida** (`open_and_run`): árbol limpio en `src/`, la ficha, el congelado, el CSV y `miradas.json`; el
+  sha256 de `C01_congelado.json` y la muestra de Plata/Oro deben coincidir con la anotación; `--lags` debe coincidir con
+  la anotación de rezagos; todas las horas de 2025-01-01 → 2026-11-30 con precio; un sello `C01_abierta.json` se escribe
+  antes de calcular y bloquea una segunda corrida aunque se borre el resultado; los márgenes diarios se guardan
+  (`C01_margenes.parquet`) antes del veredicto.
+- **CMg en línea:** `make bess-online` verifica la alineación horaria contra el definitivo solo en 2024-11-27 →
+  2024-12-31 (desarrollo; el desfase de mínimo error debe ser 0 h); el resultado registra las horas que quedaron con
+  rezago definitivo.
+- Las capturas por año sin exclusiones se rotulan `capture_*_sin_excluir`; decide "sin".
+- **Fechas de fin de los EAF:** salen de la lectura de cada informe (hora de normalización de los consumos). Se publican
+  siempre los resultados "con" y "sin" exclusiones.
+- La constancia HiGHS/YALPS usa 30 techos diarios de desarrollo (adenda 2), no el LP único del techo confirmatorio.
+- "SHA del código congelado" se anota con los dos: el de la selección (0e3c35c) y el de la apertura.
+
 ### Anotaciones previas a la apertura (se completan una vez, con commit antes de abrir)
 - SHA del código congelado:
 - SHA de la versión de B usada (o "ingenuo semanal"):
@@ -269,6 +291,7 @@ el SHA congelado.
 - Lista de exclusiones EAF/ENS 2025–2026 (fechas y fuente):
 - Versión de los rezagos (en línea, o ruido inyectado / sin ruido):
 - Revisión única de umbrales (C.10), si la hubo, con su razón:
+- sha256 de C01_congelado.json:
 
 ---
 
