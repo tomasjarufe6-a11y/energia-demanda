@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Hole from '../components/Hole.astro';
 import Section from '../components/Section.astro';
-import { FUTBOL_URL, href } from '../lib/site';
+import MiniDay from '../components/MiniDay.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
+import { FUTBOL_URL, PREDICTIONS_URL, href } from '../lib/site';
 
 // Las tres tarjetas. El número titular es un hueco explícito hasta que exista un resultado auditado:
 // cuando lo haya, `value` lo trae ya formateado con lib/format.ts desde los JSON de cada proyecto.
@@ -22,9 +24,10 @@ const cards: Card[] = [
     link: { label: 'Ver el ensayo', url: href('futbol') } },
 ];
 
-const rules = [
+const rules: { t: string; d: string; link?: { label: string; url: string } }[] = [
   { t: 'Pre-registro', d: 'Escribo la hipótesis, la métrica y qué cuenta como éxito antes de mirar los datos de prueba, con fecha y hash.' },
-  { t: 'Registro sellado', d: 'Cada pronóstico y cada plan quedan en un commit antes de que exista el resultado. No se reescribe.' },
+  { t: 'Registro sellado', d: 'Cada pronóstico y cada plan quedan en un commit antes de que exista el resultado. No se reescribe.',
+    link: { label: 'Ver los planes sellados', url: PREDICTIONS_URL } },
   { t: 'Walk-forward', d: 'Avanzo día a día usando solo lo que se sabía a la hora de decidir, como si estuviera en vivo.' },
   { t: 'Tests de fuga en CI', d: 'Un test revisa que ninguna variable use información posterior, y un mutante con fuga confirma que el test la detecta.' },
   { t: 'Auditoría independiente', d: 'Ninguna cifra llega a esta web sin pasar por una revisión que busca fugas y errores, también en el HTML publicado.' },
@@ -32,20 +35,32 @@ const rules = [
 ];
 ---
 <Base title="Del pronóstico a la decisión, medido honestamente" description="Portafolio de Tomás Jarufe: optimización de baterías, pronóstico de demanda eléctrica y un ensayo de fútbol, con resultados sellados y auditados.">
-  <header class="wrap pb-12 pt-12 md:pb-16 md:pt-20" data-enter>
-    <p class="eyebrow mb-4">Portafolio · ciencia de datos aplicada a energía</p>
-    <h1 class="max-w-[20ch] text-[2.5rem] leading-[1.02] md:text-[4.25rem]">Del pronóstico a la decisión, medido honestamente.</h1>
-    <div class="prose-site mt-7 max-w-[60ch] text-[1.0625rem] leading-relaxed text-muted">
-      <p>
-        Hago tres proyectos con la misma disciplina: decido antes de ver el resultado, lo dejo sellado y lo comparo con una vara difícil.
-        Uno decide cuándo cargar una batería, otro pronostica la demanda eléctrica de Chile, y el de fútbol fue el ensayo donde aprendí a medir.
-      </p>
-      <p>Todavía no publico cifras: ninguna pasó la auditoría. Donde irá cada número, hoy lo digo.</p>
+  <section aria-label="Presentación" class="hero wrap grid gap-10 pb-16 pt-12 md:pt-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12" data-enter>
+    <div class="lg:col-span-7">
+      <p class="eyebrow mb-5">Portafolio · ciencia de datos aplicada a energía</p>
+      <h1 class="max-w-[17ch] text-[2.5rem] leading-[1.02] md:text-[4.25rem]">Del pronóstico a la decisión, medido honestamente.</h1>
+      <div class="prose-site mt-7 max-w-[56ch] text-[1.0625rem] leading-relaxed text-muted">
+        <p>
+          Hago tres proyectos con la misma disciplina: decido antes de ver el resultado, lo dejo sellado y lo comparo con una vara difícil.
+          Uno decide cuándo cargar una batería, otro pronostica la demanda eléctrica de Chile, y el de fútbol fue el ensayo donde aprendí a medir.
+        </p>
+        <p>Todavía no publico cifras: ninguna pasó la auditoría. Donde irá cada número, hoy lo digo.</p>
+      </div>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a class="btn-main" href={href('baterias')}>Ver el optimizador de baterías <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn-quiet min-h-12" href={href('metodo')}>Leer cómo mido</a>
+      </div>
     </div>
-  </header>
+    <div class="lg:col-span-5">
+      <MiniDay />
+    </div>
+  </section>
 
-  <section class="wrap" aria-labelledby="proyectos-h">
-    <h2 id="proyectos-h" class="sr-only">Proyectos</h2>
+  <section class="wrap py-8" aria-labelledby="proyectos-h">
+    <div class="mb-8 flex flex-col gap-2 border-t border-line-strong pt-5 md:flex-row md:items-baseline md:justify-between md:gap-8">
+      <h2 id="proyectos-h" class="text-[1.625rem] leading-tight md:text-[2rem]">Tres proyectos, un mismo método</h2>
+      <p class="max-w-[52ch] text-[0.9375rem] text-muted md:text-right">Cada tarjeta dice qué número publicaré y en qué estado está.</p>
+    </div>
     <ul class="grid gap-4 md:grid-cols-3">
       {cards.map((c) => (
         <li>
@@ -58,11 +73,32 @@ const rules = [
               <span class:list={['num rounded-sm border px-2 py-0.5 text-[0.7rem] uppercase tracking-wide',
                 c.stateTone === 'build' ? 'border-dashed border-line-strong text-muted' : 'border-line-strong text-ink']}>{c.state}</span>
             </div>
+            <div class="mt-5 h-16 border-b border-line pb-3 text-muted" aria-hidden="true">
+              {c.id === 'baterias' && (
+                <svg viewBox="0 0 240 52" class="h-full w-full" preserveAspectRatio="xMinYMid meet">
+                  <line x1="0" x2="240" y1="26" y2="26" stroke="var(--line-strong)" />
+                  {[0, 1, 2, 3].map((i) => <rect x={60 + i * 14} y="26" width="10" height={[14, 20, 20, 16][i]} rx="1" fill="var(--c-charge)" class="transition-transform duration-300 group-hover:translate-y-0.5" />)}
+                  {[0, 1, 2, 3].map((i) => <rect x={160 + i * 14} y={26 - [16, 22, 22, 12][i]!} width="10" height={[16, 22, 22, 12][i]} rx="1" fill="var(--c-discharge)" class="transition-transform duration-300 group-hover:-translate-y-0.5" />)}
+                </svg>
+              )}
+              {c.id === 'demanda' && (
+                <svg viewBox="0 0 240 52" class="h-full w-full" preserveAspectRatio="xMinYMid meet">
+                  <path d="M0 34 C30 36 45 40 70 30 S110 10 140 14 S190 34 240 22" fill="none" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <path d="M0 36 C30 38 45 36 70 28 S110 14 140 16 S190 30 240 24" fill="none" stroke="var(--accent)" stroke-width="2" />
+                </svg>
+              )}
+              {c.id === 'futbol' && (
+                <svg viewBox="0 0 240 52" class="h-full w-full" preserveAspectRatio="xMinYMid meet">
+                  <line x1="0" y1="50" x2="240" y2="2" stroke="var(--line-strong)" stroke-dasharray="4 4" />
+                  {[[24, 44], [60, 39], [96, 30], [132, 26], [168, 17], [204, 12]].map(([x, y]) => <circle cx={x} cy={y} r="4" fill="var(--c-futbol)" />)}
+                </svg>
+              )}
+            </div>
             <p class="mt-4 leading-snug">{c.question}</p>
             <div class="mt-auto pt-8">
               <p class="text-sm text-muted">{c.metric}</p>
               <p class="mt-2 min-h-10">{c.value ? <span class="num text-[2rem] leading-none">{c.value}</span> : <Hole size="lg" />}</p>
-              <p class="mt-6 inline-flex items-center gap-2 text-sm font-medium">
+              <p class="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium">
                 {c.link.label}
                 <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
               </p>
@@ -74,17 +110,22 @@ const rules = [
   </section>
 
   <Section title="Cómo sé que no me engaño" id="metodo" note="Las mismas seis reglas en los tres proyectos y en sus repositorios.">
-    <ol class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    <FlowDiagram />
+    <ol class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {rules.map((r, i) => (
         <li class="border-t border-line pt-4">
           <p class="num text-xs text-muted">{String(i + 1).padStart(2, '0')}</p>
           <h3 class="mt-2 text-lg leading-snug">{r.t}</h3>
-          <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{r.d}</p>
+          <p class="mt-2 leading-relaxed text-muted">{r.d}</p>
+          {r.link && <a class="link mt-1 inline-flex min-h-11 items-center text-sm" href={r.link.url}>{r.link.label}</a>}
         </li>
       ))}
     </ol>
-    <p class="mt-10 max-w-[64ch] text-muted">
-      El ensayo de fútbol tiene su propio sitio: <a class="link" href={FUTBOL_URL}>predicción de fútbol</a>.
-    </p>
+    <div class="mt-16 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-[60ch] text-muted">
+        El ensayo de fútbol tiene su propio sitio: <a class="link" href={FUTBOL_URL}>predicción de fútbol</a>.
+      </p>
+      <a class="btn-main self-start sm:self-auto" href={href('metodo')}>Leer el método completo <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </Section>
 </Base>

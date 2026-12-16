@@ -5,8 +5,9 @@ import type { EChartsType } from 'echarts/core';
 import { isDays, type BessDay, type BessDays, type JumpKey } from '../lib/bess-contracts';
 import { dayLabel, fmt, hourLabel, pct, unit, usd } from '../lib/format';
 import { axis, dataUrl, flagSynthetic, onTheme, palette, reducedMotion, tooltipBase, type Pal } from './theme';
+import { paintRange } from './chrome';
 
-const STEP_MS = 500;
+const STEP_MS = 420;
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 
 export async function mountDay(root: HTMLElement): Promise<void> {
@@ -18,6 +19,14 @@ export async function mountDay(root: HTMLElement): Promise<void> {
   const live = root.querySelector<HTMLElement>('[data-live]');
   const why = root.querySelector<HTMLElement>('[data-why]');
   const jumps = [...root.querySelectorAll<HTMLButtonElement>('[data-jump]')];
+  const now = {
+    hour: root.querySelector<HTMLElement>('[data-now-hour]'), act: root.querySelector<HTMLElement>('[data-now-act]'),
+    price: root.querySelector<HTMLElement>('[data-now-price]'), soc: root.querySelector<HTMLElement>('[data-now-soc]'),
+    cell: root.querySelector<HTMLElement>('[data-now-cell]'),
+  };
+  const playIcon = root.querySelector<SVGElement>('[data-play-icon]');
+  const PLAY = '<path d="M2 1.5v9l8-4.5z" fill="currentColor" />';
+  const PAUSE = '<rect x="2" y="1.5" width="2.6" height="9" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" fill="currentColor"/>';
   if (!box || !playBtn || !hourIn || !dateIn || !readout) return;
 
   let data: BessDays;
@@ -81,17 +90,11 @@ export async function mountDay(root: HTMLElement): Promise<void> {
         ...ax, nameTextStyle: { ...ax.nameTextStyle, align: 'left' as const, padding: [0, 0, 0, -left + 4] },
         axisLabel: { ...ax.axisLabel, formatter: (v: number) => pct(v) } },
     ];
-    const upTo = <T,>(arr: T[]) => arr.map((v, h) => (h <= hour ? v : null));
-    const dim = hour < 23;
-    const ghost = 0.22;
-    const mark = {
-      silent: true, symbol: 'none', animation: false,
-      lineStyle: { color: p.ink, width: 1, type: 'solid' as const },
-      label: { show: false }, data: [{ xAxis: String(hour) }],
-    };
     return {
       animation: !reduced,
-      animationDurationUpdate: reduced ? 0 : 220,
+      animationDuration: reduced ? 0 : 500,
+      animationDurationUpdate: reduced ? 0 : 260,
+      animationEasingUpdate: 'cubicOut' as const,
       aria: { enabled: true, label: { description: `Día ${dayLabel(day.date)}: precio, carga y descarga, y nivel de la batería, hora a hora.` } },
       textStyle: { fontFamily: p.sans, color: p.muted },
       axisPointer: { link: [{ xAxisIndex: 'all' }], lineStyle: { color: p.axis } },
@@ -110,7 +113,20 @@ export async function mountDay(root: HTMLElement): Promise<void> {
       grid: grids,
       xAxis: xAxes,
       yAxis: yAxes,
-      series: [
+      series: series(p),
+    };
+  }
+
+  function series(p: Pal) {
+    const upTo = <T,>(arr: T[]) => arr.map((v, h) => (h <= hour ? v : null));
+    const dim = hour < 23;
+    const ghost = 0.22;
+    const mark = {
+      silent: true, symbol: 'none', animation: false,
+      lineStyle: { color: p.ink, width: 1, type: 'solid' as const },
+      label: { show: false }, data: [{ xAxis: String(hour) }],
+    };
+    return [
         // Fantasmas: el día completo, atenuado mientras se reproduce.
         { type: 'line', xAxisIndex: 0, yAxisIndex: 0, step: 'middle', data: day.price, showSymbol: false, silent: true,
           lineStyle: { width: 2, color: p.ink, opacity: dim ? ghost : 0 }, z: 1 },
@@ -125,15 +141,14 @@ export async function mountDay(root: HTMLElement): Promise<void> {
           lineStyle: { width: 1.5, type: 'dashed', color: p.muted }, z: 2 }] : []),
         // Lo transcurrido, encima.
         { name: 'Precio', type: 'line', xAxisIndex: 0, yAxisIndex: 0, step: 'middle', data: upTo(day.price), showSymbol: false,
-          lineStyle: { width: 2, color: p.ink }, z: 3, markLine: dim ? mark : undefined },
+          lineStyle: { width: 2, color: p.ink }, z: 3, markLine: dim ? mark : { data: [] } },
         { name: 'Descarga', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: upTo(day.discharge), stack: 'p', barCategoryGap: '22%', barGap: '-100%',
-          itemStyle: { color: p.discharge, borderRadius: [3, 3, 0, 0] }, z: 3, markLine: dim ? mark : undefined },
+          itemStyle: { color: p.discharge, borderRadius: [3, 3, 0, 0] }, z: 3, markLine: dim ? mark : { data: [] } },
         { name: 'Carga', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: upTo(day.charge.map((v) => -v)), stack: 'p',
           itemStyle: { color: p.charge, borderRadius: [0, 0, 3, 3] }, z: 3 },
         { name: 'Nivel', type: 'line', xAxisIndex: 2, yAxisIndex: 2, data: upTo(day.soc), showSymbol: false,
-          lineStyle: { width: 2, color: p.soc }, areaStyle: { color: p.soc, opacity: 0.16 }, z: 3, markLine: dim ? mark : undefined },
-      ],
-    };
+          lineStyle: { width: 2, color: p.soc }, areaStyle: { color: p.soc, opacity: 0.16 }, z: 3, markLine: dim ? mark : { data: [] } },
+    ];
   }
 
   function text(h: number): string {
@@ -154,10 +169,30 @@ export async function mountDay(root: HTMLElement): Promise<void> {
     set('battery', `${unit(P, 'MW')} · ${unit(E, 'MWh')}`);
   }
 
-  function paint(announce = false): void {
-    chart.setOption(option(palette()), { notMerge: true });
+  function panel(h: number): void {
+    const c = day.charge[h] ?? 0, d = day.discharge[h] ?? 0, soc = day.soc[h] ?? 0;
+    if (now.hour) now.hour.textContent = hourLabel(h);
+    if (now.act) {
+      const [txt, cls] = d > 0.01 ? [`vende ${unit(d, 'MW', 1)}`, 'border-discharge text-discharge'] : c > 0.01 ? [`compra ${unit(c, 'MW', 1)}`, 'border-charge text-charge'] : ['en espera', 'border-line-strong text-muted'];
+      now.act.textContent = txt;
+      now.act.className = `num rounded-sm border px-2 py-1 text-sm ${cls}`;
+    }
+    if (now.price) now.price.textContent = unit(day.price[h], 'US$/MWh');
+    if (now.soc) now.soc.textContent = pct(soc);
+    if (now.cell) {
+      now.cell.style.width = `${Math.max(0, Math.min(1, soc)) * 100}%`;
+      now.cell.style.backgroundColor = d > 0.01 ? 'var(--c-discharge)' : c > 0.01 ? 'var(--c-charge)' : 'var(--c-soc)';
+    }
+  }
+
+  /** full: redibuja todo (cambio de día o de tema); si no, solo funde las series (reproducción fluida). */
+  function paint(announce = false, full = true): void {
+    if (full) chart.setOption(option(palette()), { notMerge: true });
+    else chart.setOption({ series: series(palette()) });
     readout!.textContent = text(hour);
     hourIn!.value = String(hour);
+    paintRange(hourIn!);
+    panel(hour);
     if (announce && live) live.textContent = text(hour);
   }
 
@@ -177,26 +212,28 @@ export async function mountDay(root: HTMLElement): Promise<void> {
     if (timer) window.clearInterval(timer);
     timer = undefined;
     playBtn!.setAttribute('aria-pressed', 'false');
-    if (!reduced) playBtn!.querySelector('[data-play-label]')!.textContent = 'Reproducir';
+    if (playIcon) playIcon.innerHTML = PLAY;
+    if (!reduced) playBtn!.querySelector('[data-play-label]')!.textContent = 'Reproducir el día';
   }
 
   function tick(): void {
-    if (hour >= 23) { stop(); paint(true); return; }
+    if (hour >= 23) { stop(); paint(true, false); return; }
     hour += 1;
-    paint();
+    paint(false, false);
   }
 
   playBtn.addEventListener('click', () => {
-    if (reduced) { hour = hour >= 23 ? 0 : hour + 1; paint(true); return; }
-    if (playing) { stop(); paint(true); return; }
+    if (reduced) { hour = hour >= 23 ? 0 : hour + 1; paint(true, false); return; }
+    if (playing) { stop(); paint(true, false); return; }
     playing = true;
     playBtn.setAttribute('aria-pressed', 'true');
     playBtn.querySelector('[data-play-label]')!.textContent = 'Pausar';
+    if (playIcon) playIcon.innerHTML = PAUSE;
     if (hour >= 23) hour = 0;
-    paint();
+    paint(false, false);
     timer = window.setInterval(tick, STEP_MS);
   });
-  hourIn.addEventListener('input', () => { stop(); hour = Number(hourIn.value); paint(true); });
+  hourIn.addEventListener('input', () => { stop(); hour = Number(hourIn.value); paint(true, false); });
   dateIn.addEventListener('change', () => {
     const d = byDate.get(dateIn.value);
     if (d) setDay(d);
@@ -217,4 +254,18 @@ export async function mountDay(root: HTMLElement): Promise<void> {
 
   setDay(day, urlDay ? undefined : data.jumps.typical?.date === day.date ? 'typical' : undefined);
   root.dataset.ready = 'true';
+
+  // El momento de la página: la primera vez que el día se ve entero, se reproduce solo (nunca con movimiento reducido).
+  // Cualquier interacción previa lo cancela.
+  let touched = false;
+  root.addEventListener('pointerdown', () => { touched = true; }, { once: true, capture: true });
+  root.addEventListener('keydown', () => { touched = true; }, { once: true, capture: true });
+  if (!reduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      if (!touched && !playing) playBtn.click();
+    }, { threshold: 0.6 });
+    io.observe(box);
+  }
 }

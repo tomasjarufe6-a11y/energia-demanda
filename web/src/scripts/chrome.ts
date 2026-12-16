@@ -11,7 +11,28 @@ function paintToggle(btn: HTMLElement, t: Theme): void {
   btn.querySelector('.theme-icon-moon')?.classList.toggle('hidden', t === 'dark');
 }
 
+/** Pinta el tramo recorrido de cada barra (variable --fill de .range). */
+export function paintRange(el: HTMLInputElement): void {
+  const min = Number(el.min || 0), max = Number(el.max || 100), v = Number(el.value);
+  const f = max > min ? ((v - min) / (max - min)) * 100 : 0;
+  el.style.setProperty('--fill', `${Math.max(0, Math.min(100, f))}%`);
+}
+
+function paintRangesIn(root: ParentNode): void {
+  root.querySelectorAll<HTMLInputElement>('input.range').forEach(paintRange);
+}
+
 export function initChrome(): void {
+  paintRangesIn(document);
+  // Cualquier input (también los que el código dispara sobre el formulario) repinta sus barras.
+  document.addEventListener('input', (e) => {
+    const t = e.target as HTMLElement | null;
+    if (!t) return;
+    if (t instanceof HTMLInputElement && t.classList.contains('range')) paintRange(t);
+    else paintRangesIn(t.closest('form') ?? t);
+  }, true);
+  window.addEventListener('load', () => paintRangesIn(document));
+
   const toggle = document.querySelector<HTMLElement>('[data-theme-toggle]');
   if (toggle) {
     paintToggle(toggle, currentTheme());

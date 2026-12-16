@@ -48,7 +48,7 @@
   --line: #2a2f2b;
   --line-strong: #434a45;
   --ink: #ecede8;
-  --muted: #a2a8a1;
+  --muted: #aeb4ad;
   --accent: #e59a5e;
   --accent-ink: #160b04;
   --accent-soft: #2c1b10;
@@ -123,7 +123,7 @@
 }
 
 @layer components {
-  .wrap { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: 1.25rem; }
+  .wrap { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
 
   .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
@@ -224,6 +224,19 @@
   .btn-quiet:active:not(:disabled) { transform: translateY(1px); }
   .btn-quiet:disabled { opacity: 0.4; cursor: not-allowed; }
 
+  /* Acción principal: una por pantalla. */
+  .btn-main {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0 1.15rem; border-radius: 2px; white-space: nowrap;
+    background: var(--ink); color: var(--bg); font-size: 0.95rem; font-weight: 500;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .btn-main:hover { background: var(--accent); color: var(--accent-ink); }
+  .btn-main:active { transform: translateY(1px); }
+  .btn-main .arrow, .btn-quiet .arrow { transition: transform 160ms ease; }
+  .btn-main:hover .arrow, .btn-quiet:hover .arrow { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .btn-main:hover .arrow, .btn-quiet:hover .arrow { transform: none; } }
+
   .lift { transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease; }
   .lift:hover { transform: translateY(-2px); }
   @media (prefers-reduced-motion: reduce) { .lift:hover { transform: none; } }
@@ -231,7 +244,30 @@
 
 @layer components {
   /* Barras del simulador y de la hora: nativas, con el color de energía. */
-  .range { width: 100%; accent-color: var(--accent); min-height: 2.75rem; cursor: pointer; }
+  /* Barras grandes y táctiles: pista de 6 px, perilla de 26 px y área de toque de 48 px. */
+  .range {
+    -webkit-appearance: none; appearance: none; width: 100%; min-height: 3rem; background: transparent; cursor: pointer;
+    --fill: 50%;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 999px;
+    background: linear-gradient(to right, var(--accent) 0 var(--fill), var(--line) var(--fill) 100%);
+  }
+  .range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--line); }
+  .range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent); }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 999px;
+    background: var(--raised); border: 2px solid var(--accent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+    transition: transform 140ms ease;
+  }
+  .range::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 999px; background: var(--raised); border: 2px solid var(--accent);
+    transition: transform 140ms ease;
+  }
+  .range:hover::-webkit-slider-thumb { transform: scale(1.08); }
+  .range:active::-webkit-slider-thumb { transform: scale(1.16); }
+  .range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .range:focus-visible::-moz-range-thumb { outline: 2px solid var(--accent); outline-offset: 3px; }
   .input {
     min-height: 2.75rem; width: 100%; padding: 0 0.75rem;
     border: 1px solid var(--line-strong); border-radius: 2px; background: var(--raised); color: var(--ink);
@@ -247,10 +283,41 @@
     color: var(--muted); font-family: var(--font-mono); font-size: 0.8em; letter-spacing: 0;
   }
 
-  .day-box { width: 100%; height: 34rem; }
-  @media (min-width: 768px) { .day-box { height: 36rem; } }
+  .day-box { width: 100%; height: 26rem; }
+  @media (min-width: 768px) { .day-box { height: 30rem; } }
   .mini-box { width: 100%; height: 14rem; }
 
   details.assume > summary { list-style: none; }
   details.assume > summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  /* Pulso que recorre el diagrama del flujo: 3 vueltas y se detiene. */
+  .flow-pulse { stroke-dasharray: 10 990; animation: flow-run 3.2s linear 0.4s 3 both; }
+  @keyframes flow-run { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+
+  /* Curva de la portada: se dibuja una vez al cargar. */
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-in 1.6s cubic-bezier(.3,.7,.2,1) 0.25s forwards; }
+  @keyframes draw-in { to { stroke-dashoffset: 0; } }
+  .grow { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: grow-in 0.5s ease-out forwards; }
+  .grow-down { transform-origin: 50% 0%; }
+  @keyframes grow-in { to { transform: scaleY(1); } }
+
+  [data-enter] > * { animation: enter-up 0.6s cubic-bezier(.2,.7,.2,1) both; }
+  [data-enter] > *:nth-child(2) { animation-delay: 60ms; }
+  [data-enter] > *:nth-child(3) { animation-delay: 120ms; }
+  [data-enter] > *:nth-child(4) { animation-delay: 180ms; }
+  [data-enter] > *:nth-child(n+5) { animation-delay: 240ms; }
+  @keyframes enter-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-pulse { animation: none; opacity: 0; }
+    .draw { animation: none; stroke-dashoffset: 0; }
+    .grow { animation: none; transform: none; }
+    [data-enter] > * { animation: none; }
+  }
+
+  /* Pila de la batería en "un día en la vida". */
+  .cell-fill { transition: width 420ms cubic-bezier(.3,.7,.2,1), background-color 200ms ease; }
+  @media (prefers-reduced-motion: reduce) { .cell-fill { transition: none; } }
 }

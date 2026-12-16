@@ -1,0 +1,225 @@
+---
+// Página del método: cómo mido, en lenguaje simple y en primera persona.
+// Las fechas y umbrales vienen de PLAN.md (C.0, C.4, C.5, C.6 y C.7); no hay resultados aquí.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
+import { PREDICTIONS_URL, REPO_URL, href } from '../lib/site';
+import { pct } from '../lib/format';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+function readAcc(name: string): number | null {
+  try { return (JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'evals', name), 'utf8')) as { exactitud_pregunta: number }).exactitud_pregunta; } catch { return null; }
+}
+const own = readAcc('results-rules.json');
+const blind = readAcc('results-rules-blind.json');
+
+// Particiones del Proyecto C (PLAN C.5.4), fijadas antes de mirar precios. Ancho proporcional a los meses.
+const parts = [
+  { k: 'Ajuste', span: '2018 – 2022', months: 60, tone: 'fit' },
+  { k: 'Validación', span: '2023 – mar 2024', months: 14.5, tone: 'val' },
+  { k: 'Decide', span: 'mar – dic 2024', months: 9.5, tone: 'decide' },
+  { k: 'Prueba final', span: '2025', months: 12, tone: 'test' },
+  { k: 'Réplica', span: 'ene – nov 2026', months: 11, tone: 'test' },
+] as const;
+const total = parts.reduce((a, p) => a + p.months, 0);
+
+// Walk-forward: tres días seguidos; cada fila usa solo lo anterior a la compuerta.
+const DAYS = 14;
+---
+<Base title="Método: cómo mido sin engañarme" current="metodo"
+  description="Cómo trabajo en los tres proyectos: compuerta de información, walk-forward, registro sellado en GitHub, prueba final mirada una sola vez, auditorías independientes y decision-focused learning.">
+  <PageHeader eyebrow="Método · el mismo en los tres proyectos" title="Cómo mido sin engañarme.">
+    <p>
+      Es fácil construir un modelo que se ve bien en el pasado. Lo difícil es que siga viéndose bien cuando no sabe lo que viene.
+      Esta página explica, sin fórmulas, las reglas que me pongo para que mis números digan lo que pasaría en vivo y no lo que me gustaría que pasara.
+      Todo parte de una hora: las 08:00 del día anterior.
+    </p>
+  </PageHeader>
+
+  <section class="wrap py-8" aria-labelledby="flujo-h">
+    <h2 id="flujo-h" class="sr-only">El flujo de cada día</h2>
+    <FlowDiagram />
+  </section>
+
+  <Section title="La compuerta" id="compuerta" note="La hora en que se corta la información.">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="prose-site max-w-[62ch] text-[1.0625rem] leading-relaxed lg:col-span-7">
+        <p>
+          Cada pronóstico tiene una hora de corte. En baterías y demanda es a las <strong class="font-medium">08:00 del día anterior</strong>:
+          a esa hora una batería tiene que informar al Coordinador su programa del día siguiente (Norma Técnica de Programación, art. 2-118).
+          Lo que no se sabía a esa hora, mi modelo no lo puede usar.
+        </p>
+        <p>
+          A las 08:00 de ayer conozco el costo marginal hasta el final de anteayer, y nada del día en curso. Por eso cada variable
+          lleva su <code>disponible_desde</code>, y un test en la integración continua revisa que ninguna se use antes de tiempo.
+        </p>
+        <p class="text-muted">
+          Para saber si ese test sirve, le meto a propósito una variable con fuga (un "mutante") y confirmo que el test la detecta.
+          Un test que nunca falla no prueba nada.
+        </p>
+      </div>
+      <aside class="self-start rounded-sm border border-line bg-raised p-5 lg:col-span-5" aria-label="Qué sé a las 08:00">
+        <p class="eyebrow">A las 08:00 del día D−1</p>
+        <ul class="mt-4 space-y-3 text-[0.95rem]">
+          <li class="flex gap-3"><span class="mt-1.5 inline-block size-2 shrink-0 rounded-full bg-ink" aria-hidden="true"></span><span>Sé el costo marginal hasta el final de D−2.</span></li>
+          <li class="flex gap-3"><span class="mt-1.5 inline-block size-2 shrink-0 rounded-full bg-ink" aria-hidden="true"></span><span>Sé el calendario, los feriados y los pronósticos de clima publicados antes de esa hora.</span></li>
+          <li class="flex gap-3 text-muted"><span class="mt-1.5 inline-block size-2 shrink-0 rounded-full border border-dashed border-muted" aria-hidden="true"></span><span>No sé nada del precio de D−1 ni de D.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </Section>
+
+  <Section title="Walk-forward: avanzar un día a la vez" id="walk-forward" note="Como si estuviera en vivo, pero sobre el pasado.">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="prose-site max-w-[62ch] text-[1.0625rem] leading-relaxed lg:col-span-6">
+        <p>
+          Para medir cómo le habría ido a mi estrategia en un año, no la entreno con todo el año y después miro. Avanzo día por día:
+          para decidir el día D uso solo lo que había antes de la compuerta, decido, liquido con el precio real y paso al día siguiente.
+        </p>
+        <p>
+          La batería arrastra lo que de verdad hizo: si ayer terminó medio cargada, hoy parte medio cargada. Así el resultado del backtest
+          es el que habría tenido operando, con sus errores incluidos.
+        </p>
+      </div>
+      <figure class="min-w-0 self-start rounded-sm border border-line bg-raised p-5 lg:col-span-6" aria-label="Esquema del walk-forward: en cada fila se usa el pasado, se decide un día y el futuro queda oculto.">
+        <div class="space-y-3" aria-hidden="true">
+          {[0, 1, 2].map((r) => (
+            <div class="flex items-center gap-3">
+              <span class="num w-12 shrink-0 text-xs text-muted">día {r + 1}</span>
+              <div class="grid flex-1 gap-1" style={`grid-template-columns:repeat(${DAYS},minmax(0,1fr))`}>
+                {Array.from({ length: DAYS }, (_, i) => {
+                  const d = 8 + r;
+                  const cls = i < d - 1 ? 'bg-line-strong' : i === d - 1 ? 'border border-dashed border-line-strong' : i === d ? 'bg-accent' : 'border border-line';
+                  return <span class:list={['block h-5 rounded-[1px]', cls]}></span>;
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+          <li class="flex items-center gap-2"><span class="inline-block size-3 rounded-[1px] bg-line-strong"></span>Lo que uso</li>
+          <li class="flex items-center gap-2"><span class="inline-block size-3 rounded-[1px] border border-dashed border-line-strong"></span>Día de la compuerta (sin precio)</li>
+          <li class="flex items-center gap-2"><span class="inline-block size-3 rounded-[1px] bg-accent"></span>El día que decido</li>
+          <li class="flex items-center gap-2"><span class="inline-block size-3 rounded-[1px] border border-line"></span>Oculto</li>
+        </ul>
+      </figure>
+    </div>
+  </Section>
+
+  <Section title="El registro sellado" id="registro" note="El plan queda escrito antes de que exista el precio.">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="prose-site max-w-[62ch] text-[1.0625rem] leading-relaxed lg:col-span-7">
+        <p>
+          Todos los días a las 07:17, antes de la compuerta, un workflow de GitHub pronostica los precios de mañana, resuelve el plan
+          de la batería y lo guarda en <code>predictions/bess/AAAA-MM-DD.json</code> junto con la versión exacta del código y del modelo.
+          Hace commit y push antes de que exista el precio.
+        </p>
+        <p>
+          Otro workflow liquida el plan al día siguiente con el costo marginal en línea (provisorio) y cerca de 18 días después con el
+          definitivo. Un commit tiene fecha y no se puede reescribir sin que se note: cualquiera puede comprobar que el plan es anterior al resultado.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 self-start lg:col-span-5">
+        <a class="btn-main" href={PREDICTIONS_URL}>Ver los planes sellados en GitHub <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn-quiet min-h-12" href={`${href('baterias')}#registro`}>Ver el registro en la página de baterías</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="La prueba final, mirada una sola vez" id="prueba" note="Particiones fijadas antes de descargar los precios.">
+    <div class="prose-site max-w-[62ch] text-[1.0625rem] leading-relaxed">
+      <p>
+        Separo los años antes de mirar los datos. Con los primeros ajusto; con la validación elijo; y la prueba final, 2025, la abro
+        <strong class="font-medium">una sola vez</strong>, con el candidato congelado. Si después de ver la prueba cambiara algo y volviera a medir,
+        el número ya no sería una prueba: sería otro ajuste.
+      </p>
+      <p>
+        La réplica de 2026 se abre en el mismo acto y con el mismo candidato, sin reajustar nada. Antes de abrirlas solo reviso que los
+        datos estén completos (filas por día, huecos, duplicados) y dejo constancia de cada mirada.
+      </p>
+    </div>
+    <figure class="mt-8 min-w-0" aria-label="Línea de tiempo de las particiones: ajuste 2018 a 2022, validación hasta marzo de 2024, validación que decide hasta diciembre de 2024, prueba final 2025 y réplica 2026.">
+      <div class="flex h-14 w-full overflow-hidden rounded-sm border border-line" aria-hidden="true">
+        {parts.map((p) => (
+          <div style={`width:${(p.months / total) * 100}%`}
+            class:list={['h-full border-r border-bg last:border-r-0',
+              p.tone === 'fit' ? 'bg-line' : p.tone === 'val' ? 'bg-line-strong' : p.tone === 'decide' ? 'bg-muted' : 'bg-accent']}></div>
+        ))}
+      </div>
+      <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3 lg:grid-cols-5">
+        {parts.map((p) => (
+          <li class="border-t border-line pt-2">
+            <span class="font-medium">{p.k}</span>
+            <span class="num block text-xs text-muted">{p.span}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  </Section>
+
+  <Section title="Auditorías independientes" id="auditorias" note="Quien construye no es quien aprueba.">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="prose-site max-w-[62ch] text-[1.0625rem] leading-relaxed lg:col-span-7">
+        <p>
+          Ninguna cifra llega a esta web sin una revisión aparte que busca fugas de información, errores de cálculo y frases que digan más
+          de lo que el número permite. Revisa también el HTML ya publicado, porque un número puede estar bien en el código y mal en la página.
+        </p>
+        <p>
+          Antes de cada experimento escribo la hipótesis, la métrica y la frase que publicaría si sale mal. Así no puedo acomodar el
+          resultado después: si la cadena de contrastes falla en el primero, se detiene ahí y lo digo.
+        </p>
+      </div>
+      <aside class="self-start rounded-sm border border-line bg-raised p-5 lg:col-span-5" aria-label="Un ejemplo de por qué importa">
+        <p class="eyebrow">Un ejemplo con el chat de baterías</p>
+        <dl class="mt-4 grid grid-cols-2 gap-4">
+          <div><dt class="text-sm text-muted">Preguntas que escribí yo</dt><dd class="num mt-1 text-[1.75rem] leading-none">{own != null ? pct(own) : '—'}</dd></div>
+          <div><dt class="text-sm text-muted">Set ciego, otro autor</dt><dd class="num mt-1 text-[1.75rem] leading-none text-accent">{blind != null ? pct(blind) : '—'}</dd></div>
+        </dl>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Exactitud del traductor por reglas, por pregunta. Con mis propias preguntas, que escribí junto con las reglas, el número sale inflado;
+          con preguntas de alguien que no vio el código, baja. El ciego es el que cuenta.
+        </p>
+      </aside>
+    </div>
+  </Section>
+
+  <Section title="Qué es el decision-focused learning" id="dfl" note="Entrenar el pronóstico con el costo de la decisión.">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="prose-site max-w-[62ch] text-[1.0625rem] leading-relaxed lg:col-span-7">
+        <p>
+          Un pronóstico normal se entrena para equivocarse poco en el precio. Pero a la batería no le importa el precio exacto: le importa
+          saber <em>qué horas</em> son las más baratas y cuáles las más caras. Un pronóstico puede errar el nivel por 20 dólares y aun así ordenar
+          bien las horas, y entonces la decisión es casi la misma que con el precio real.
+        </p>
+        <p>
+          El decision-focused learning entrena el pronóstico con lo que cuesta la decisión que produce: cuánta plata se pierde frente al techo
+          (el <em>regret</em>). Uso una mezcla del error de siempre y de una pérdida de decisión llamada SPO+.
+        </p>
+        <p>
+          Para que la comparación sea justa la mido contra una gemela: la misma arquitectura, los mismos datos y las mismas semillas, entrenada
+          solo con el error de precio. Escribí antes la vara: el regret tiene que bajar al menos un 10 %. Si no baja, lo publico así.
+        </p>
+      </div>
+      <figure class="min-w-0 self-start rounded-sm border border-line bg-raised p-5 lg:col-span-5" aria-label="Esquema: dos pronósticos con un error medio parecido; uno ordena bien las horas y el otro no.">
+        <svg viewBox="0 0 320 170" class="h-auto w-full" aria-hidden="true">
+          <text x="0" y="12" font-size="12" fill="var(--muted)">Precio real y dos pronósticos (esquema)</text>
+          <path d="M0 60 L40 62 L80 120 L120 140 L160 138 L200 90 L240 34 L280 30 L320 52" fill="none" stroke="var(--ink)" stroke-width="2" />
+          <path d="M0 80 L40 82 L80 140 L120 158 L160 156 L200 110 L240 54 L280 50 L320 72" fill="none" stroke="var(--c-discharge)" stroke-width="1.75" stroke-dasharray="5 4" />
+          <path d="M0 64 L40 100 L80 98 L120 120 L160 100 L200 70 L240 72 L280 46 L320 70" fill="none" stroke="var(--c-charge)" stroke-width="1.75" stroke-dasharray="2 3" />
+        </svg>
+        <ul class="mt-3 space-y-1.5 text-sm text-muted">
+          <li class="flex items-center gap-2"><span class="inline-block h-0.5 w-4 bg-ink"></span>Precio real</li>
+          <li class="flex items-center gap-2"><span class="inline-block w-4 border-t-2 border-dashed border-discharge"></span>Error medio parecido; ordena bien las horas</li>
+          <li class="flex items-center gap-2"><span class="inline-block w-4 border-t-2 border-dotted border-charge"></span>Error medio parecido; desordena el pico</li>
+        </ul>
+      </figure>
+    </div>
+    <div class="mt-16 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-[60ch] text-muted">Todo el código, los tests y las fichas de cada experimento están en <a class="link" href={REPO_URL}>el repositorio</a>.</p>
+      <a class="btn-main self-start sm:self-auto" href={href('baterias')}>Ver el optimizador de baterías <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </Section>
+</Base>

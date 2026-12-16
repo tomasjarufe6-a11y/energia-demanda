@@ -96,7 +96,7 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
     <p class="eyebrow mb-4">Baterías · optimización con costos marginales del SEN</p>
     <h1 class="max-w-[22ch] text-[2.25rem] leading-[1.05] md:text-[3.5rem]">Cuánta plata hay en mover energía de una hora a otra.</h1>
     <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:items-start">
-      <div class="max-w-[62ch] border-l-2 border-accent pl-5" data-headline>
+      <div class="max-w-[62ch] border-t-2 border-accent pt-5" data-headline>
         {h ? (
           <p class="text-[1.25rem] leading-snug md:text-[1.5rem]">
             Si una batería de <span class="num">{unit(h.battery.power_mw, 'MW')}</span> hubiera podido decidir sola en {headYear}{' '}
@@ -117,7 +117,7 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
           Es un margen bruto, antes de inversión, operación, consumos auxiliares y cargos.
         </p>
       </div>
-      <aside class="rounded-sm border border-line p-4" data-replica aria-label="Réplica 2026">
+      <aside class="rounded-sm border border-line bg-raised p-5" data-replica aria-label="Réplica 2026">
         <p class="eyebrow">Réplica 2026</p>
         <p class="mt-3"><Hole label="— % pendiente" /></p>
         <p class="mt-3 text-sm leading-snug text-muted">El mismo cálculo con los precios de 2026, un mercado con muchas más baterías y un spread más chico.</p>
@@ -135,40 +135,67 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
 
   <!-- 2. Un día en la vida -->
   <Section title="Un día en la vida de una batería" id="dia" note="Precio arriba, carga y descarga al medio, nivel abajo. Las tres franjas comparten la hora.">
-    <div data-day data-src="days.json" class="rounded-sm border border-line bg-raised p-3 md:p-5">
-      <div data-day-controls class="flex flex-col gap-3 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between">
-        <div class="flex flex-wrap items-end gap-3">
-          <button type="button" class="btn-quiet min-w-36" data-play aria-pressed="false">
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5v9l8-4.5z" fill="currentColor" /></svg>
-            <span data-play-label>Reproducir</span>
+    <div data-day data-src="days.json" class="rounded-sm border border-line bg-raised">
+      <div data-day-controls class="grid gap-4 border-b border-line p-4 md:p-5 lg:grid-cols-12 lg:items-end">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end lg:col-span-6">
+          <button type="button" class="btn-main shrink-0 sm:min-w-44" data-play aria-pressed="false">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" data-play-icon><path d="M2 1.5v9l8-4.5z" fill="currentColor" /></svg>
+            <span data-play-label>Reproducir el día</span>
           </button>
-          <label class="w-40">
-            <span class="field-label">Fecha</span>
-            <input type="date" class="input num" data-date />
-          </label>
-          <label class="min-w-48 flex-1">
-            <span class="field-label">Hora</span>
-            <input type="range" class="range" min="0" max="23" step="1" value="23" data-hour aria-label="Hora del día" />
-          </label>
+          <div class="min-w-0 flex-1">
+            <label class="field-label -mb-1" for="day-hour">Hora del día</label>
+            <input id="day-hour" type="range" class="range" min="0" max="23" step="1" value="23" data-hour />
+          </div>
         </div>
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Saltar a un día">
-          {jumpButtons.map((j) => <button type="button" class="btn-quiet" data-jump={j.k} aria-pressed="false">{j.label}</button>)}
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-[10rem_1fr] lg:col-span-6">
+          <div class="col-span-2 sm:col-span-1">
+            <label class="field-label" for="day-date">Fecha</label>
+            <input id="day-date" type="date" class="input num" data-date />
+          </div>
+          <div class="col-span-2 grid grid-cols-2 gap-2 sm:col-span-1 sm:grid-cols-4 sm:self-end" role="group" aria-label="Saltar a un día">
+            {jumpButtons.map((j) => <button type="button" class="btn-quiet px-2" data-jump={j.k} aria-pressed="false">{j.label}</button>)}
+          </div>
         </div>
       </div>
-      <p class="num mt-4 min-h-6 text-sm" data-readout aria-hidden="true"></p>
-      <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted" aria-hidden="true">
-        <li class="flex items-center gap-2"><span class="inline-block h-0.5 w-4 bg-ink"></span>Precio real</li>
-        <li class="flex items-center gap-2"><span class="inline-block w-4 border-t-[1.5px] border-dashed border-muted"></span>Pronóstico con que decidí</li>
-        <li class="flex items-center gap-2"><span class="inline-block size-2.5 rounded-[1px] bg-discharge"></span>Descarga (vende)</li>
-        <li class="flex items-center gap-2"><span class="inline-block size-2.5 rounded-[1px] bg-charge"></span>Carga (compra)</li>
-        <li class="flex items-center gap-2"><span class="inline-block h-2.5 w-4 rounded-[1px] bg-soc opacity-40"></span>Nivel de carga</li>
-      </ul>
-      <div class="day-box mt-2" data-day-chart role="img" aria-label="Un día de la batería: precio, carga y descarga, y nivel de carga por hora.">
-        <p class="flex h-full items-center justify-center text-sm text-muted" data-chart-fallback>Cargando el día…</p>
+
+      <div class="grid gap-4 border-b border-line p-4 md:grid-cols-12 md:items-center md:p-5" data-now aria-hidden="true">
+        <div class="flex items-baseline gap-4 md:col-span-4">
+          <p class="num text-[2.75rem] leading-none tracking-tight md:text-[3.5rem]" data-now-hour>—</p>
+          <p class="num rounded-sm border px-2 py-1 text-sm" data-now-act>—</p>
+        </div>
+        <div class="grid grid-cols-[auto_1fr] gap-6 md:col-span-8 md:grid-cols-[1fr_2fr]">
+          <div>
+            <p class="text-sm text-muted">Precio real</p>
+            <p class="num mt-1 text-xl" data-now-price>—</p>
+          </div>
+          <div>
+            <p class="flex justify-between text-sm text-muted"><span>Batería</span><span class="num text-ink" data-now-soc>—</span></p>
+            <div class="mt-2 flex items-center gap-1">
+              <div class="relative h-7 flex-1 overflow-hidden rounded-[3px] border-2 border-ink/80 p-[3px]">
+                <div class="cell-fill h-full rounded-[1px] bg-soc" style="width:0" data-now-cell></div>
+              </div>
+              <span class="h-3 w-1.5 rounded-r-[2px] bg-ink/80"></span>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="sr-only" aria-live="polite" data-live></p>
-      <p class="mt-2 min-h-5 text-sm text-muted" data-why></p>
-      <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-4 text-sm sm:grid-cols-3 lg:grid-cols-6">
+
+      <div class="p-3 md:p-5">
+        <p class="sr-only" data-readout aria-hidden="true"></p>
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted" aria-hidden="true">
+          <li class="flex items-center gap-2"><span class="inline-block h-0.5 w-4 bg-ink"></span>Precio real</li>
+          <li class="flex items-center gap-2"><span class="inline-block w-4 border-t-[1.5px] border-dashed border-muted"></span>Pronóstico con que decidí</li>
+          <li class="flex items-center gap-2"><span class="inline-block size-2.5 rounded-[1px] bg-discharge"></span>Descarga (vende)</li>
+          <li class="flex items-center gap-2"><span class="inline-block size-2.5 rounded-[1px] bg-charge"></span>Carga (compra)</li>
+          <li class="flex items-center gap-2"><span class="inline-block h-2.5 w-4 rounded-[1px] bg-soc opacity-40"></span>Nivel de carga</li>
+        </ul>
+        <div class="day-box mt-2" data-day-chart role="img" aria-label="Un día de la batería: precio, carga y descarga, y nivel de carga por hora.">
+          <p class="flex h-full items-center justify-center text-sm text-muted" data-chart-fallback>Cargando el día…</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-live></p>
+        <p class="mt-2 min-h-5 text-sm text-muted" data-why></p>
+      </div>
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line p-4 text-sm sm:grid-cols-3 md:p-5 lg:grid-cols-6">
         <div><dt class="text-muted">Día · batería</dt><dd class="num mt-1"><span data-acc="date">—</span><br /><span class="text-muted" data-acc="battery"></span></dd></div>
         <div><dt class="text-muted">Compré por</dt><dd class="num mt-1 text-base" data-acc="bought">—</dd></div>
         <div><dt class="text-muted">Vendí por</dt><dd class="num mt-1 text-base" data-acc="sold">—</dd></div>
@@ -184,25 +211,25 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
     {simCfg ? (
       <>
       <form data-sim data-cfg={JSON.stringify(simCfg)} class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" novalidate>
-        <fieldset class="space-y-5">
+        <fieldset class="space-y-6">
           <legend class="sr-only">Parámetros de la batería</legend>
-          <label class="block">
-            <span class="field-label flex justify-between"><span>Potencia</span><output class="num text-ink" data-out="power"></output></span>
-            <input class="range" type="range" name="power" min="1" max={MAX_SELF_DISPATCH_MW} step="1" />
-            <span class="mt-1 block text-xs text-muted" data-power-note>Sobre 9 MW no hay autodespacho y la batería empezaría a mover el precio. Por eso el simulador llega hasta 9 MW y también muestra el resultado por MW.</span>
-          </label>
-          <label class="block">
-            <span class="field-label flex justify-between"><span>Duración</span><output class="num text-ink" data-out="duration"></output></span>
-            <input class="range" type="range" name="duration" min="1" max="8" step="1" data-sim-duration />
-          </label>
-          <label class="block">
-            <span class="field-label flex justify-between"><Term id="eficiencia" /><output class="num text-ink" data-out="rte"></output></span>
-            <input class="range" type="range" name="rte" min="70" max="95" step="1" />
-          </label>
-          <label class="block">
-            <span class="field-label flex justify-between"><Term id="desgaste" /><output class="num text-ink" data-out="wear"></output></span>
-            <input class="range" type="range" name="wear" min="0" max="50" step="1" />
-          </label>
+          <div>
+            <div class="flex items-baseline justify-between gap-3"><label class="text-[0.95rem] font-medium" for="sim-power">Potencia</label><output class="num text-lg" for="sim-power" data-out="power"></output></div>
+            <input id="sim-power" class="range" type="range" name="power" min="1" max={MAX_SELF_DISPATCH_MW} step="1" />
+            <p class="text-xs leading-relaxed text-muted" data-power-note>Sobre 9 MW no hay autodespacho y la batería empezaría a mover el precio. Por eso el simulador llega hasta 9 MW y también muestra el resultado por MW.</p>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between gap-3"><label class="text-[0.95rem] font-medium" for="sim-duration">Duración</label><output class="num text-lg" for="sim-duration" data-out="duration"></output></div>
+            <input id="sim-duration" class="range" type="range" name="duration" min="1" max="8" step="1" data-sim-duration />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between gap-3"><span class="text-[0.95rem] font-medium"><label for="sim-rte">Eficiencia</label><Term id="eficiencia" label="" /></span><output class="num text-lg" for="sim-rte" data-out="rte"></output></div>
+            <input id="sim-rte" class="range" type="range" name="rte" min="70" max="95" step="1" />
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between gap-3"><span class="text-[0.95rem] font-medium"><label for="sim-wear">Desgaste</label><Term id="desgaste" label="" /></span><output class="num text-lg" for="sim-wear" data-out="wear"></output></div>
+            <input id="sim-wear" class="range" type="range" name="wear" min="0" max="50" step="1" />
+          </div>
           <div class="grid grid-cols-2 gap-3">
             <label class="block">
               <span class="field-label">Barra</span>
@@ -222,12 +249,26 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
             {unit(CONFIRMATORY.power_mw, 'MW')} / {unit(CONFIRMATORY.power_mw * CONFIRMATORY.duration_h, 'MWh')}, {pct(CONFIRMATORY.rte)} de eficiencia,{' '}
             {unit(CONFIRMATORY.wear_usd_mwh, 'US$/MWh')} de desgaste y la prueba de {CONFIRMATORY.year}. Las demás barras y combinaciones son descriptivas.
           </p>
-          <button type="button" class="btn-quiet" data-reset>Volver al caso base</button>
+          <button type="button" class="btn-quiet" data-reset>Volver a la batería base</button>
+          <div class="sticky bottom-3 z-10 flex items-baseline justify-between gap-3 rounded-sm border border-line-strong bg-raised/95 px-4 py-3 backdrop-blur lg:hidden" aria-hidden="true" data-sim-peek>
+            <span class="text-sm text-muted">Del techo <span class="num ml-1 text-xl text-accent" data-res="capture">—</span></span>
+            <span class="num text-sm"><span data-res="margin-mw">—</span> <span class="text-muted">/MW·año</span></span>
+          </div>
         </fieldset>
 
-        <div class="flex flex-col rounded-sm border border-line bg-raised p-5 md:p-6" aria-live="polite">
-          <p class="num mb-4 self-start rounded-sm border border-dashed border-line-strong px-2 py-1 text-xs" data-res="config">—</p>
-          <p class="text-[1.125rem] leading-relaxed md:text-[1.25rem]">
+        <div class="flex flex-col rounded-sm border border-line bg-raised p-5 md:p-7 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
+          <p class="num mb-5 self-start rounded-sm border border-dashed border-line-strong px-2 py-1 text-xs" data-res="config">—</p>
+          <div class="grid grid-cols-2 gap-6 border-b border-line pb-6" aria-hidden="true">
+            <div>
+              <p class="text-sm text-muted">Del techo</p>
+              <p class="num mt-1 text-[2.75rem] leading-none tracking-tight text-accent md:text-[4rem]" data-res="capture">—</p>
+            </div>
+            <div>
+              <p class="text-sm text-muted">Margen por MW al año</p>
+              <p class="num mt-1 text-[1.375rem] leading-none tracking-tight md:text-[2.5rem]" data-res="margin-mw">—</p>
+            </div>
+          </div>
+          <p class="mt-6 text-[1.0625rem] leading-relaxed md:text-[1.125rem]">
             Con <output class="num" data-out="energy"></output>, el margen de mi estrategia sería{' '}
             <strong class="num font-medium" data-res="margin">—</strong> al año, el{' '}
             <strong class="num font-medium text-accent" data-res="capture">—</strong> del <Term id="techo" label="techo" />: el margen de alguien que conociera los precios de antemano.
@@ -239,7 +280,6 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
             <div class="num mt-1 flex justify-between text-xs text-muted"><span>0 %</span><span>techo</span></div>
           </div>
           <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5">
-            <div><dt class="text-sm text-muted">Margen por MW al año</dt><dd class="num mt-1 text-xl" data-res="margin-mw">—</dd></div>
             <div><dt class="text-sm text-muted">Techo por MW al año</dt><dd class="num mt-1 text-xl" data-res="ceiling-mw">—</dd></div>
             <div><dt class="text-sm text-muted">Ciclos al año</dt><dd class="num mt-1 text-xl" data-res="cycles">—</dd></div>
           </dl>
@@ -304,10 +344,10 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
             <p class="mt-3 text-sm text-muted">Toca un día para verlo arriba, hora a hora.</p>
           </div>
           <ol class="divide-y divide-line border-y border-line">
-            {cum.costly_days.map((c, i) => (
+            {cum.costly_days.map((c) => (
               <li>
                 <button type="button" class="flex min-h-12 w-full items-center justify-between gap-4 py-2 text-left transition-colors hover:text-accent" data-open-day={c.date}>
-                  <span class="flex items-baseline gap-3"><span class="num text-xs text-muted">{i + 1}</span><span>{dayLabel(c.date)}</span></span>
+                  <span>{dayLabel(c.date)}</span>
                   <span class="num text-sm">{showCumNumbers ? `${usd(c.cost_usd_mw)}/MW` : <Hole label="costo pendiente" />}</span>
                 </button>
               </li>
@@ -336,6 +376,11 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
                 <p class="mt-2 min-h-5 text-sm" data-guess-out aria-live="polite"></p>
               </div>
             )}
+            {qq.chart && qq.predict && (
+              <p class="mt-4 flex min-h-24 items-center justify-center rounded-sm border border-dashed border-line-strong px-4 text-center text-sm text-muted" data-reveal-hint>
+                Elige una respuesta para ver el gráfico.
+              </p>
+            )}
             {qq.chart && (
               <div class:list={['mt-4', qq.predict && 'hidden']} data-reveal>
                 <div class="mini-box" data-bess-chart="mini" data-payload={JSON.stringify(qq.chart)} role="img" aria-label={`${qq.question} (${qq.chart.unit})`}>
@@ -347,7 +392,7 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
             <div class="mt-4 flex flex-1 flex-col justify-end gap-3 border-t border-line pt-4">
               <p class="text-[0.95rem]">{qq.answer && questions.data?.meta.audited && !questions.data.meta.synthetic ? qq.answer : <Hole label="respuesta pendiente de auditoría" />}</p>
               {qq.params && simCfg && (
-                <button type="button" class="link self-start text-sm" data-simulate={JSON.stringify(qq.params)}>Abrir en el simulador</button>
+                <button type="button" class="link inline-flex min-h-11 items-center self-start text-sm" data-simulate={JSON.stringify(qq.params)}>Abrir en el simulador</button>
               )}
             </div>
           </article>
@@ -403,13 +448,14 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
     <div class="divide-y divide-line border-y border-line" data-assumptions>
       {assumptions.map((a) => (
         <details class="assume group">
-          <summary class="flex min-h-14 cursor-pointer flex-col justify-center gap-1 py-3 md:flex-row md:items-center md:justify-between md:gap-6">
-            <span class="flex items-center gap-3 text-[1.0625rem]">
-              <span class="inline-block text-muted transition-transform group-open:rotate-90" aria-hidden="true">›</span>{a.t}
+          <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 transition-colors hover:text-accent">
+            <span class="flex min-w-0 flex-col gap-1 md:flex-row md:items-baseline md:gap-6">
+              <span class="text-[1.0625rem]">{a.t}</span>
+              <span class="num text-sm text-muted">{a.v} · <span class="text-ink">{a.dir}</span></span>
             </span>
-            <span class="num pl-6 text-sm text-muted md:pl-0 md:text-right">{a.v} · <span class="text-ink">{a.dir}</span></span>
+            <span class="inline-block shrink-0 text-lg text-muted transition-transform group-open:rotate-90" aria-hidden="true">›</span>
           </summary>
-          <div class="max-w-[68ch] pb-5 pl-6">
+          <div class="max-w-[68ch] pb-5">
             <p class="leading-relaxed">{a.d}</p>
             <p class="mt-2 text-sm text-muted">Fuente: {a.src}</p>
           </div>
@@ -424,14 +470,15 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
           Cifras publicadas de % del techo capturado en otros mercados. <strong class="font-medium text-ink">No son comparables entre sí</strong>{' '}
           ni con la mía: cambian el mercado, la duración, las pérdidas y lo que se cuenta como ingreso. No las uso como vara numérica.
         </p>
-        <div class="mt-4 overflow-x-auto rounded-sm border border-line">
-          <table class="data-table">
-            <thead><tr><th>Referencia</th><th>Qué mide</th><th class="r">% del techo</th></tr></thead>
-            <tbody>
-              {references.map((r) => <tr><td class="min-w-40">{r.r}</td><td class="min-w-56 text-muted">{r.what}</td><td class="r num whitespace-nowrap">{r.v}</td></tr>)}
-            </tbody>
-          </table>
-        </div>
+        <dl class="mt-4 divide-y divide-line border-y border-line">
+          {references.map((r) => (
+            <div class="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:gap-x-6">
+              <dt class="font-medium">{r.r}</dt>
+              <dd class="num text-sm sm:row-span-2 sm:text-right">{r.v}</dd>
+              <dd class="text-sm text-muted">{r.what}</dd>
+            </div>
+          ))}
+        </dl>
         <p class="mt-3 text-sm text-muted">Para Chile, no encontré ningún % del techo publicado (búsqueda del 2026-12-15).</p>
       </div>
       <div class="min-w-0" data-glossary>
@@ -471,6 +518,7 @@ const glossaryIds = ['cmg', 'techo', 'captura', 'regret', 'compuerta'];
         box.querySelectorAll('[data-guess]').forEach((x) => x.setAttribute('aria-pressed', String(x === g)));
         if (out) out.textContent = `Elegiste "${g.dataset.guess}". El gráfico muestra la carga media por hora.`;
         reveal?.classList.remove('hidden');
+        card?.querySelector('[data-reveal-hint]')?.remove();
         window.dispatchEvent(new Event('resize'));
       }));
     });

@@ -1,0 +1,67 @@
+---
+// Diagrama propio del flujo de cada día: compuerta → plan → sello → liquidación → auditoría.
+// Dos dibujos del mismo SVG: horizontal desde md y vertical en el teléfono. Un pulso recorre la
+// línea tres veces y se detiene (nada con prefers-reduced-motion).
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
+const steps = [
+  { k: 'Compuerta', when: '08:00 · D−1', d1: 'Corto la información:', d2: 'solo lo que ya se sabía.' },
+  { k: 'Plan', when: '07:17 · D−1', d1: 'Pronóstico de precios', d2: 'y programa lineal.' },
+  { k: 'Sello', when: 'commit · D−1', d1: 'El plan queda en GitHub', d2: 'antes de que exista el precio.' },
+  { k: 'Liquidación', when: 'D+1 · D+18', d1: 'Mido el plan contra', d2: 'el precio real.' },
+  { k: 'Auditoría', when: 'antes de publicar', d1: 'Otra revisión busca', d2: 'fugas y errores.' },
+];
+const accent = (i: number) => i === 2;
+
+// Horizontal
+const HW = 1200, bw = 212, gap = (HW - bw * 5) / 4, bh = 124, by = 40;
+const hx = (i: number) => i * (bw + gap);
+const hPath = `M${bw},${by + bh / 2} L${HW - bw},${by + bh / 2}`;
+// Vertical
+const VW = 340, vh = 92, vgap = 30, vx = 44;
+const vy = (i: number) => 8 + i * (vh + vgap);
+const VH = vy(5) - vgap + 8;
+const vPath = `M22,${vy(0) + vh / 2} L22,${vy(4) + vh / 2}`;
+---
+<figure class:list={['min-w-0', !compact && 'rounded-sm border border-line bg-raised p-4 md:p-6']} data-flow>
+  <svg viewBox={`0 0 ${HW} ${by + bh + 34}`} class="hidden h-auto w-full md:block" role="img"
+    aria-label="Flujo de cada día: compuerta a las 08:00 del día anterior, plan, sello en un commit, liquidación con el precio real y auditoría antes de publicar.">
+    <line x1="0" x2={HW} y1="14" y2="14" stroke="var(--line)" />
+    <text x="0" y="30" class="num" font-size="12" fill="var(--muted)">día anterior (D−1): decido sin ver el precio</text>
+    <text x={hx(3)} y="30" class="num" font-size="12" fill="var(--muted)">después: mido</text>
+    <line x1={hx(3) - gap / 2} x2={hx(3) - gap / 2} y1="6" y2={by + bh + 14} stroke="var(--line-strong)" stroke-dasharray="3 4" />
+    <path d={hPath} stroke="var(--line-strong)" stroke-width="1.5" fill="none" />
+    <path d={hPath} stroke="var(--accent)" stroke-width="2.5" fill="none" pathLength="1000" class="flow-pulse" stroke-linecap="round" />
+    {steps.map((s, i) => (
+      <g transform={`translate(${hx(i)},${by})`}>
+        <rect width={bw} height={bh} rx="2" fill="var(--raised)" stroke={accent(i) ? 'var(--accent)' : 'var(--line-strong)'} stroke-width={accent(i) ? 1.5 : 1} />
+        <text x="16" y="28" class="num" font-size="12" fill="var(--muted)">{`0${i + 1} · ${s.when}`}</text>
+        <text x="16" y="58" font-size="21" font-weight="500" fill="var(--ink)">{s.k}</text>
+        <text x="16" y="86" font-size="14" fill="var(--muted)">{s.d1}</text>
+        <text x="16" y="106" font-size="14" fill="var(--muted)">{s.d2}</text>
+      </g>
+    ))}
+    {[0, 1, 2, 3].map((i) => (
+      <path d={`M${hx(i) + bw + gap / 2 - 5},${by + bh / 2 - 5} l5,5 l-5,5`} fill="none" stroke="var(--muted)" stroke-width="1.5" />
+    ))}
+  </svg>
+
+  <svg viewBox={`0 0 ${VW} ${VH}`} class="block h-auto w-full md:hidden" role="img"
+    aria-label="Flujo de cada día: compuerta, plan, sello, liquidación y auditoría.">
+    <path d={vPath} stroke="var(--line-strong)" stroke-width="1.5" fill="none" />
+    <path d={vPath} stroke="var(--accent)" stroke-width="2.5" fill="none" pathLength="1000" class="flow-pulse" stroke-linecap="round" />
+    {steps.map((s, i) => (
+      <g>
+        <circle cx="22" cy={vy(i) + vh / 2} r="6" fill="var(--raised)" stroke={accent(i) ? 'var(--accent)' : 'var(--muted)'} stroke-width="1.5" />
+        <g transform={`translate(${vx},${vy(i)})`}>
+          <rect width={VW - vx - 1} height={vh} rx="2" fill="var(--raised)" stroke={accent(i) ? 'var(--accent)' : 'var(--line-strong)'} />
+          <text x="12" y="22" class="num" font-size="11" fill="var(--muted)">{`0${i + 1} · ${s.when}`}</text>
+          <text x="12" y="43" font-size="17" font-weight="500" fill="var(--ink)">{s.k}</text>
+          <text x="12" y="64" font-size="13" fill="var(--muted)">{s.d1}</text>
+          <text x="12" y="81" font-size="13" fill="var(--muted)">{s.d2}</text>
+        </g>
+      </g>
+    ))}
+  </svg>
+</figure>

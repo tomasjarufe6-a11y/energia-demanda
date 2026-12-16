@@ -30,6 +30,7 @@ const PAGES = [
   { slug: 'baterias/', name: 'baterias' },
   { slug: 'demanda/', name: 'demanda' },
   { slug: 'futbol/', name: 'futbol' },
+  { slug: 'metodo/', name: 'metodo' },
 ];
 
 let browser;
@@ -68,6 +69,22 @@ try {
     check('portada: 3 tarjetas con hueco "pendiente de auditoría"', cards === 3 && holes === 3, `${cards} tarjetas, ${holes} huecos`);
     const method = await page.locator('#metodo li').count();
     check('portada: bloque "Cómo sé que no me engaño" con 6 reglas', method === 6, String(method));
+    check('portada: diagrama del flujo y curva sintética rotulada', (await page.locator('#metodo [data-flow] svg').count()) === 2
+      && /datos sintéticos/i.test(await page.locator('[data-miniday]').innerText()));
+    check('portada: acción principal en el primer pantallazo', await page.locator('section.hero .btn-main').first().isVisible());
+    await page.close();
+  }
+
+  // 2b) Método: la página explica las seis piezas y enlaza el registro sellado.
+  {
+    const page = await browser.newPage();
+    await page.goto(BASE + 'metodo/', { waitUntil: 'networkidle' });
+    const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id));
+    const need = ['compuerta', 'walk-forward', 'registro', 'prueba', 'auditorias', 'dfl'];
+    check('método: compuerta, walk-forward, registro, prueba final, auditorías y DFL', need.every((n) => ids.includes(n)), ids.join(','));
+    const pred = await page.locator('a[href*="predictions/bess"]').count();
+    check('método: enlace a predictions/bess en GitHub', pred >= 1, String(pred));
+    check('método: diagrama del flujo en SVG', (await page.locator('[data-flow] svg').count()) === 2);
     await page.close();
   }
 
@@ -123,13 +140,13 @@ try {
     // Simulador: esperar el exacto, mover la duración y ver que cambie el valor.
     await page.locator('#simulador').scrollIntoViewIfNeeded();
     await page.waitForSelector('[data-sim][data-mode="exact"]', { timeout: 20000 });
-    const m0 = await page.locator('[data-res="margin-mw"]').innerText();
+    const m0 = await page.locator('[data-res="margin-mw"]').last().innerText();
     const modeText = await page.locator('[data-res="mode"]').innerText();
     await page.locator('[data-sim-duration]').evaluate((el) => { el.value = '2'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.waitForFunction(() => document.querySelector('[data-sim]')?.dataset.mode === 'approx' || true);
-    const mApprox = await page.locator('[data-res="margin-mw"]').innerText();
+    const mApprox = await page.locator('[data-res="margin-mw"]').last().innerText();
     await page.waitForSelector('[data-sim][data-mode="exact"]', { timeout: 20000 });
-    const m1 = await page.locator('[data-res="margin-mw"]').innerText();
+    const m1 = await page.locator('[data-res="margin-mw"]').last().innerText();
     check('baterías: el simulador responde al mover la barra', m0 !== m1, `${m0} → ${mApprox} → ${m1}`);
     check('baterías: valor exacto con YALPS en el Worker', /programas lineales/.test(modeText), modeText);
     const pmax = await page.locator('[data-sim] input[name="power"]').getAttribute('max');
@@ -157,6 +174,8 @@ try {
     check('C7: etiquetado "interfaz en lenguaje natural al optimizador", no "agente"', /interfaz en lenguaje natural al optimizador/i.test(await ask.innerText()) && !/\bagente\b/i.test(await ask.innerText()));
     const rulesRow = await page.locator('[data-eval="rules"]').innerText();
     check('C7: muestra la exactitud medida de las reglas', /\d+(,\d)? %/.test(rulesRow), rulesRow.replace(/\s+/g, ' '));
+    const blindRow = await page.locator('[data-eval="rules-blind"]').innerText();
+    check('C7: muestra la exactitud del set ciego (75 %) y por qué difiere', /75,0 %/.test(blindRow) && /Por qué difieren/.test(await page.locator('[data-ask-evals]').innerText()), blindRow.replace(/\s+/g, ' '));
     await page.click('[data-ask-example]');
     await page.waitForSelector('[data-ask][data-state="done"]', { timeout: 25000 });
     const sim = await page.evaluate(() => {
@@ -170,7 +189,7 @@ try {
     const chipBus = await page.locator('[data-chip="bus"]').inputValue();
     check('C7: chips con los parámetros interpretados', chipPower === '5' && chipBus === sim.bus, `${chipPower} · ${chipBus}`);
     const text = await page.locator('[data-ask-text]').innerText();
-    const margin = await page.locator('[data-res="margin"]').innerText();
+    const margin = await page.locator('[data-res="margin"]').last().innerText();
     check('C7: el texto lo rellena el navegador con los números del simulador, sin marcadores crudos',
       !/\{\{|\}\}/.test(text) && text.includes(margin) && margin !== '—', `${text.slice(0, 120)} | margen ${margin}`);
     check('C7: el estado del simulador queda en la URL', page.url().includes('s_power=5') && page.url().includes('s_duration=2'), page.url());
@@ -216,6 +235,9 @@ try {
       const ctx = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme: theme });
       await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch { /* nada */ } }, theme);
       const page = await ctx.newPage();
+      const errs = [];
+      page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+      page.on('pageerror', (e) => errs.push(String(e)));
       for (const p of PAGES) {
         await page.goto(BASE + p.slug, { waitUntil: 'networkidle' });
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); } window.scrollTo(0, 0); });
@@ -226,11 +248,26 @@ try {
         await page.waitForTimeout(700);
         await page.addStyleTag({ content: 'header.sticky{position:static}' }); // la cabecera fija se repite en capturas de página completa
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-        if (width === 390) check(`${p.name} ${theme} 390: sin desborde horizontal`, !overflow);
+        check(`${p.name} ${theme} ${width}: sin desborde horizontal`, !overflow);
         await page.screenshot({ path: `${OUT}/${p.name}-${width}-${theme}.png`, fullPage: true });
       }
+      check(`${theme} ${width}: sin errores de consola`, errs.length === 0, errs.slice(0, 3).join(' | '));
       await ctx.close();
     }
+  }
+
+  // 5) Movimiento reducido: el día no se anima y "Reproducir" avanza de a una hora.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto(BASE + 'baterias/', { waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-day][data-ready="true"]', { timeout: 15000 });
+    const label = await page.locator('[data-play-label]').innerText();
+    await page.click('[data-play]');
+    const h = await page.locator('[data-hour]').inputValue();
+    check('movimiento reducido: avanza de a 1 hora', /Avanzar 1 hora/.test(label) && h === '0', `${label} · hora ${h}`);
+    await page.locator('[data-day]').screenshot({ path: `${OUT}/dia-390-reduced.png` });
+    await ctx.close();
   }
   console.log(`capturas en ${OUT}/`);
 } catch (e) {
