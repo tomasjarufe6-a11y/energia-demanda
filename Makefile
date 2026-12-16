@@ -31,6 +31,9 @@ bess-prepare: ## C01: selección en la validación que decide (precios de Crucer
 	$(PY) scripts/bess_prices_dev.py
 	$(PY) -m energia.bess.confirm prepare --prices data/interim/bess/crucero_dev.parquet --column cmg
 
+bess-constancia: ## C01: tests de bess en verde + techo HiGHS = YALPS (30 días de desarrollo)
+	$(PY) scripts/bess_constancia.py
+
 bess-eval: ## Backtest walk-forward de C3 (por ahora sobre un año sintético)
 	$(PY) -m energia.bess.backtest --synthetic
 

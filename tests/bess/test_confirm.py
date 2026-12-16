@@ -189,6 +189,7 @@ def stub_runs(monkeypatch):
 
     fake.kw = {}
     monkeypatch.setattr(cf, "run_period", fake)
+    monkeypatch.setattr(cf, "online_history", lambda p, o, a, b: (None, {"version": "online"}))
     return fake
 
 
@@ -230,6 +231,7 @@ def test_confirm_strict_fails_if_a_strategy_is_missing(monkeypatch):
         return m, m["S0"]
 
     monkeypatch.setattr(cf, "run_period", fake)
+    monkeypatch.setattr(cf, "online_history", lambda p, o, a, b: (None, {"version": "online"}))
     with pytest.raises(KeyError, match="S4g"):
         cf.confirm(pd.Series(dtype=float), (), _frozen(
             {"Bronce": "2025", "Plata": "2025", "Oro": "2025"}), [], tests_green=True,
@@ -334,3 +336,17 @@ def test_load_prices_shape(tmp_path):
     df.to_parquet(p)
     with pytest.raises(ValueError):
         _load_prices(str(p), "cmg")
+
+
+def test_online_history_splices_and_requires_coverage():
+    idx = pd.date_range("2024-11-01", "2025-01-31 23:00", freq="h", tz="America/Santiago")
+    real = pd.Series(1.0, index=idx)
+    with pytest.raises(cf.ConfirmError, match="necesita"):
+        cf.online_history(real, None, date(2024, 12, 1), date(2025, 1, 31))
+    online = pd.Series(2.0, index=idx[idx >= pd.Timestamp("2024-12-01", tz="America/Santiago")])
+    hist, meta = cf.online_history(real, online, date(2024, 12, 1), date(2025, 1, 31))
+    assert (hist[hist.index < online.index.min()] == 1.0).all()
+    assert (hist[online.index] == 2.0).all() and meta["coverage"] == 1.0
+    with pytest.raises(cf.ConfirmError, match="cubre"):
+        cf.online_history(real, online.iloc[: len(online) // 2], date(2024, 12, 1),
+                          date(2025, 1, 31))

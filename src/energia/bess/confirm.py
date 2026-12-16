@@ -278,6 +278,7 @@ class Settings:
     s4_grid: tuple[S4Config, ...] | None = None
     lags: str = "online"  # "online" o "noise"
     noise_sd: float | None = None
+    online_prices: pd.Series | None = None  # CMg en línea de la barra (rezagos con lags="online")
 
 
 def _dfl_from_frozen(d: Mapping, base: DFLConfig, hooks) -> DFLForecaster:
@@ -437,6 +438,33 @@ def _strategies(frozen: Mapping, hooks, st: Settings) -> dict[str, object]:
         "S4g": _dfl_from_frozen(frozen["s4g"], st.dfl_base, hooks),
         "S5": _dfl_from_frozen(frozen["s5"], st.dfl_base, hooks),
     }
+
+
+ONLINE_LEAD_DAYS = 35  # historia en línea mínima antes de la prueba (la ventana de S3/S4 más corta)
+ONLINE_MIN_COVERAGE = 0.99
+
+
+def online_history(
+    prices: pd.Series, online: pd.Series | None, start: date, end: date
+) -> tuple[pd.Series, dict]:
+    """Rezagos con el CMg en línea (C01, adenda 1: "si hay CMg en línea para 2025–2026, decide
+    la corrida con esos rezagos"). Empalma: en línea donde existe, definitivo antes. Exige
+    cobertura ≥ 99 % de las horas de [start, end]; si no, falla (nunca cae en silencio a los
+    definitivos, que son el sesgo optimista que la revisión pidió evitar)."""
+    if online is None or online.empty:
+        raise ConfirmError("lags='online' necesita la serie del CMg en línea (--online-prices)")
+    online = online.astype(float).sort_index()
+    online = online[~online.index.duplicated(keep="last")]
+    idx = prices.index[(prices.index.date >= start) & (prices.index.date <= end)]
+    cov = float(idx.isin(online.index).mean()) if len(idx) else 0.0
+    if cov < ONLINE_MIN_COVERAGE:
+        raise ConfirmError(f"el CMg en línea cubre {cov:.1%} de las horas de {start}→{end}"
+                           f" (mínimo {ONLINE_MIN_COVERAGE:.0%})")
+    hist = prices.astype(float).copy()
+    common = hist.index.intersection(online.index)
+    hist.loc[common] = online.loc[common]
+    return hist, {"version": "online", "coverage": cov, "online_from": str(online.index.min()),
+                  "online_hours_used": int(len(common))}
 
 
 def run_period(
@@ -629,7 +657,10 @@ def confirm(
              "S5": "S5", "S0": "S0"}
     lags = {"version": "online"}
     hist = None
-    if st.lags == "noise":
+    if st.lags == "online":
+        hist, lags = online_history(prices, st.online_prices, t0 - timedelta(days=ONLINE_LEAD_DAYS),
+                                    r1)
+    elif st.lags == "noise":
         if st.noise_sd is None:
             raise ConfirmError("lags='noise' necesita noise_sd (ruido de revisión medido)")
         noisy = revision_noise(prices, st.noise_sd, t0)
@@ -640,7 +671,7 @@ def confirm(
         lags = {"version": f"noise_{ver}", "capture_S4_clean": c_clean,
                 "capture_S4_noise": c_noise, "noise_sd": st.noise_sd, "seed": NOISE_SEED}
         hist = noisy if ver == "noise" else None
-    elif st.lags != "online":
+    else:
         raise ConfirmError(f"lags desconocido: {st.lags!r}")
     raw_t, s0r_t = run_period(prices, hooks, frozen, t0, t1, st, hist)
     raw_r, s0r_r = run_period(prices, hooks, frozen, r0, r1, st, hist)
@@ -874,6 +905,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     ap.add_argument("--run-tests", action="store_true", help="corre los tests antes de abrir")
     ap.add_argument("--lags", choices=("online", "noise"), default="online")
     ap.add_argument("--noise-sd", type=float, default=None)
+    ap.add_argument("--online-prices", help="parquet del CMg en línea de la barra (lags=online)")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -883,7 +915,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     if args.stage is None or not args.prices:
         ap.print_help()
         return
-    st = Settings(lags=args.lags, noise_sd=args.noise_sd)
+    online = _load_prices(args.online_prices, args.column) if args.online_prices else None
+    st = Settings(lags=args.lags, noise_sd=args.noise_sd, online_prices=online)
     if args.stage == "run":
         require_phrase()  # antes de cargar nada
     prices, hooks = _load_prices(args.prices, args.column), _load_hooks(args.hook)
