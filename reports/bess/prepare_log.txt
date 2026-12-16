@@ -1,0 +1,14 @@
+uv run python scripts/bess_prices_dev.py
+D:\mpred\energia-demanda\data\interim\bess\crucero_dev.parquet: 61368 horas, 2018-01-01 00:00:00-03:00 -> 2024-12-31 23:00:00-03:00
+uv run python -m energia.bess.confirm prepare --prices data/interim/bess/crucero_dev.parquet --column cmg
+escrito D:\mpred\energia-demanda\reports\bess\C01_congelado.json; completar en la ficha:
+- SHA del código congelado: 0e3c35c756385db34bf5b2f09ea372881de7ac95
+- SHA de la versión de B usada (o "ingenuo semanal"): <SHA o ingenuo semanal>
+- S4 elegido: mean
+- k de S3: 2
+- λ, L2 y lr de S5; L2 y lr de S4g: S5 λ 1.114, L2 0.01543, lr 0.01; S4g L2 0.006606, lr 0.05
+- b de Politis-White por contraste y bloque principal: S3-S1b 20.29, S4-S3 16.18, S5-S4g 14.32; principal 21
+- SE_val y MDE por contraste; muestra de Plata y de Oro (2025 o agrupado): S3-S1b: SE 0.0126, MDE 0.03156; S4-S3: SE 0.00966, MDE 0.02419; S5/S4g: SE 0.04915, MDE 0.1231; Plata pooled, Oro pooled
+- Lista de exclusiones EAF/ENS 2025–2026 (fechas y fuente): <fechas y fuente>
+- Versión de los rezagos (en línea, o ruido inyectado / sin ruido): <en línea | ruido inyectado / sin ruido>
+- Revisión única de umbrales (C.10), si la hubo, con su razón: ninguna

@@ -1,7 +1,7 @@
 # Bitácora — energia-demanda
 
 ## Estado actual
-- **Leer primero `docs/SESION_SIGUIENTE.md`** (traspaso del 2026-12-15).
+- **Leer primero `docs/SESION_SIGUIENTE.md`** (traspaso del 2026-12-16).
 - **Proyecto B** (demanda): B2–B5 hechos. Abierto: la serie que evalúa el Coordinador. Los retiros R + L + L_D tienen el nivel correcto, pero el MAPE oficial no se reproduce con el v4 ni con la programada v2 (otra emisión). Sin fichas de experimento todavía.
 - **Proyecto C** (baterías): todo construido y probado con datos sintéticos. 281 tests rápidos en verde; CI en verde.
   - C0: investigación + PLAN v4.1 + revisión estadística incorporada.
@@ -22,6 +22,22 @@
   5. Elegir la licencia del repo (no hay LICENSE).
 
 ## Registro
+
+### 2026-12-16 — C01: selección hecha; bloqueada en el CMg en línea
+- `cmg_hourly.parquet` cubre 2018-01 → 2026-12-06 en las 8 barras (solo huecos de 1 h por cambio de hora).
+- Adenda 3 de C01, con commit antes de la selección: TimesFM fuera de S4; S4, S4g y S5 **sin ganchos** (Single Runs
+  empieza el 2024-03-14, no hay B walk-forward y el vivo no produce ganchos).
+- Selección (`make bess-prepare`, precios recortados a 2024): S4 = promedio LEAR+LightGBM; k de S3 = 2; S5 λ 1,114;
+  bloque principal 21; Plata y Oro en el agrupado 2025–2026 (MDE S4−S3 2,4 puntos; S5/S4g 0,12).
+  `reports/bess/C01_congelado.json`.
+- Exclusiones EAF/ENS ≥ 500 MWh: 12 eventos, 41 días, desde los PDF de los EAF del CEN (la API de ENS devuelve
+  vacío). `data/reference/bess_exclusiones_eaf.csv`.
+- **Corrección:** `lags=online` usaba en silencio los precios definitivos como rezagos. Ahora exige y empalma el CMg
+  en línea. El CMg en línea existe en la API desde ~dic-2024, pero sin filtro por barra (≈ 6.300 llamadas); falta que
+  Tomás lo exporte del widget web (2024–2026) a `data/raw/coordinador/cmg_online_web/`.
+- Constancia nueva (`make bess-constancia`): 315 tests en verde; HiGHS = YALPS con dif. rel. máx. 4,7e-9 en 30 días.
+- `check_mirada`: la apertura exige la entrada `bess-prueba` en `reports/miradas.json` con commit.
+- Vivo: GitHub no disparó los cron del 16-12; plan del 17-12 tardío. Agregué dos cron de respaldo.
 
 ### 2026-12-15 (noche, 2) — Vivo encendido, historia de CMg y descargas con interruptor
 - **Vivo de C encendido** con el sí explícito de Tomás. Llave de despliegue (escritura) en `energia-datos`, secret

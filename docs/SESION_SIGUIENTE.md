@@ -1,6 +1,6 @@
 # Próxima sesión — empezar aquí
 
-Escrito el 2026-12-15, al cerrar. Abrir Claude Code **dentro de `D:\MPRED\energia-demanda`**: si se abre en
+Escrito el 2026-12-15, al cerrar; pasos actualizados el 2026-12-16. Abrir Claude Code **dentro de `D:\MPRED\energia-demanda`**: si se abre en
 `D:\MPRED`, los agentes de `.claude/agents/` no cargan. Leer después `docs/BITACORA.md` (estado actual) y
 `PLAN.md` (fuente de verdad, v4.1; el Proyecto C está al final).
 
@@ -34,20 +34,28 @@ Escrito el 2026-12-15, al cerrar. Abrir Claude Code **dentro de `D:\MPRED\energi
 - La única etapa pendiente es la **demanda v2** (Proyecto B): ~1.705 de ~3.270 días.
 - El CMg ya no se baja por v2.
 
-## Siguientes pasos, en orden
-1. `make bess-data` → revisar que `cmg_hourly.parquet` cubra 2018-01 → 2026-12 sin huecos grandes; `make bess-data-report`; commit.
-2. **TimesFM:** la evaluación quedó interrumpida. Hay un adaptador sin revisar en `src/energia/bess/forecast/timesfm_adapter.py` (su test se salta si no está instalado). Antes de correr la selección, decidir y **escribir en la ficha C01** si TimesFM entra como candidato de S4. La evidencia (informes bess/05 y 06) dice que los modelos fundacionales empatan y no ganan.
-3. **Selección en la validación que decide (2024-03-15 → 2024-12-31):**
-   - k de S3, S4 entre {LEAR, LightGBM, promedio} × {ganchos sí/no}, y λ y early stopping de S4g/S5;
-   - Politis-White y potencia;
-   - completar las "Anotaciones previas" de C01, más la lista de exclusiones EAF/ENS con criterio ciego a precios;
-   - commit.
-4. Congelar el SHA, auditar fugas (`auditor-leakage`, fable) y revisar (`revisor-estadistico`, fable).
-5. Abrir la prueba final de C (2025) y la réplica (2026-01 → 2026-11) **una sola vez**: `BESS_FINAL_TEST="MIRO LA PRUEBA FINAL DE BATERIAS UNA SOLA VEZ" uv run python -m energia.bess.confirm run`. Después, la auditoría posterior y la ficha cerrada.
-6. Exportar la web con cifras reales auditadas (`python -m energia.bess.export --audit-report …`), revisar el HTML con el auditor y publicar (`pages.yml`, manual).
-7. Revisar cada mañana que el sello del vivo haya salido: `predictions/bess/AAAA-MM-DD.json`, sin `tardio`.
+## Siguientes pasos, en orden (actualizado 2026-12-16)
+Hecho el 2026-12-16: datos unidos, adenda 3 (TimesFM fuera, sin ganchos), selección (`reports/bess/C01_congelado.json`),
+exclusiones EAF, `check_mirada`, constancia HiGHS/YALPS y rezagos en línea de verdad. Ver la bitácora.
+
+1. **Bloqueo (Tomás):** exportar del widget "Costo Marginal en Línea" del CEN (frecuencia horaria, 8 barras) los años
+   2024, 2025 y 2026 a `data/raw/coordinador/cmg_online_web/`. Luego `make bess-online` (debe cubrir ≥ 99 % de
+   2024-11-27 → 2026-11-30; si no, anotar en la ficha y usar la regla del ruido con `noise_sd` medido en 2024-12).
+2. Completar las "Anotaciones previas" de C01 con las líneas que imprimió `bess-prepare` (están en
+   `reports/bess/prepare_log.txt`), más: SHA de B = "ninguno (S4 sin ganchos, adenda 3)"; exclusiones = las 41 fechas
+   de `data/reference/bess_exclusiones_eaf.csv` (fuente: EAF del CEN); rezagos = "en línea". Commit.
+3. Auditar fugas (`auditor-leakage`) y revisar (`revisor-estadistico`) sobre ese SHA.
+4. Registrar la mirada `bess-prueba` en `reports/miradas.json`, commit y push. `make bess-constancia` en ese HEAD (no se
+   commitea antes de correr: su SHA debe ser HEAD).
+5. Abrir una sola vez:
+   `BESS_FINAL_TEST="MIRO LA PRUEBA FINAL DE BATERIAS UNA SOLA VEZ" uv run python scripts/bess_prices_dev.py --apertura`
+   y luego `... uv run python -m energia.bess.confirm run --prices data/interim/bess/crucero_full.parquet --column cmg
+   --lags online --online-prices data/interim/bess/crucero_online.parquet`. Después, auditoría posterior y ficha cerrada.
+6. Exportar la web con cifras auditadas y publicar (`pages.yml`, manual).
+7. Revisar cada mañana el sello del vivo (`predictions/bess/AAAA-MM-DD.json`, sin `tardio`). Primer sello que cuenta:
+   2026-12-18.
 8. B: ficha con la serie de retiros contra el v4.
-9. Verificación final (sección 8 de `D:\MPRED\SESION_ENERGIA.md`) con varios revisores en paralelo.
+9. Verificación final (sección 8 de `D:\MPRED\SESION_ENERGIA.md`).
 
 ## Avisos
 - `git push` con la cuenta activa de `gh` (barberiatst) falla: usar el token de tomasjarufe6-a11y (ver la memoria `git-push-cuenta`).
