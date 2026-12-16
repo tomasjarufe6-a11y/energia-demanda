@@ -198,6 +198,29 @@ el SHA congelado.
 - la reproducción HiGHS/YALPS se acredita con `reports/bess/C01_constancia.json`, generado por el test que compara ambos solvers;
 - pendiente antes de abrir: que `confirm.run` verifique `reports/miradas.json` y que el cargador de datos reales tenga un test de forma (sin estadísticas de precios de 2025 en adelante).
 
+**Adenda 3 (2026-12-16, antes de correr la selección y antes de mirar precios de la validación que decide):**
+- **TimesFM no entra como candidato de S4.** El conjunto sigue siendo {LEAR, LightGBM, promedio} × {ganchos sí/no}.
+  Razones: (1) los informes `bess/05` y `bess/06` concluyen que los modelos fundacionales empatan con LEAR/LightGBM en
+  precios eléctricos y no ganan; (2) sumar un candidato agranda la selección (más grados de libertad sobre 292 días)
+  sin ganancia esperada; (3) su adaptador (`forecast/timesfm_adapter.py`) no tiene revisión ni test con el modelo
+  instalado.
+- Si se corre, será **después** de cerrar la ficha, como análisis exploratorio rotulado, sin medalla ni efecto en el vivo.
+- **S4 queda sin ganchos:** el conjunto pasa a {LEAR, LightGBM, promedio}. Al verificarlo (sin mirar precios):
+  - el archivo de Single Runs ECMWF empieza el 2024-03-14: no cubre el ajuste 2018–2022, y un modelo entrenado sin el
+    gancho no puede usarlo en la validación;
+  - no hay pronósticos de demanda de B emitidos walk-forward para 2018–2024 (B no está congelado), y usar demanda
+    observada violaría B3;
+  - el vivo (`live.py`) no produce ganchos, así que una S4 con ganchos no se podría operar.
+  - Con esto, S4g y S5 también van sin ganchos. Los ganchos pasan a un experimento futuro (C02) cuando exista historia
+    de Single Runs y de B suficiente.
+- La selección (`confirm prepare`) recibe solo precios de Crucero 220 recortados al 2024-12-31: el proceso no ve ningún
+  precio de 2025 en adelante.
+- Pendientes de la adenda 2, resueltos: `confirm run` exige una única entrada con el tramo `bess-prueba` en
+  `reports/miradas.json`, ya con commit (`check_mirada`); el cargador de precios reales tiene test de forma
+  (`test_load_prices_shape`).
+- **Exclusiones:** el recurso `energia-no-suministrada` de la API devuelve vacío (incluso el 25-02-2025), así que la
+  lista sale de los informes de falla (EAF) publicados por el CEN, buscados sin mirar precios.
+
 ### Anotaciones previas a la apertura (se completan una vez, con commit antes de abrir)
 - SHA del código congelado:
 - SHA de la versión de B usada (o "ingenuo semanal"):

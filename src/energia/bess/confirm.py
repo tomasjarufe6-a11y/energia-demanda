@@ -71,7 +71,7 @@ from energia.bess.evaluation import (
 )
 from energia.bess.forecast.dfl import DFLConfig, DFLForecaster, select_twins
 from energia.bess.forecast.features import ExogenousForecast
-from energia.bess.s4 import S4, S4Config, select_s3_k, select_s4, twin_backtest_regret
+from energia.bess.s4 import S4, S4_GRID, S4Config, select_s3_k, select_s4, twin_backtest_regret
 from energia.bess.strategies import Oracle, SeasonalNaive, SimpleRule
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -81,6 +81,8 @@ RESULT = REPORTS / "C01_resultado.json"
 FROZEN = REPORTS / "C01_congelado.json"
 CONSTANCIA = REPORTS / "C01_constancia.json"
 SYN_RESULT = REPORTS / "C01_resultado_sintetico.json"
+MIRADAS = ROOT / "reports" / "miradas.json"
+MIRADA_TRAMO = "bess-prueba"
 
 ROLES_ALL = ("S0", "S1b", "S3", "S4", "S4g", "S5")
 ANNOTATIONS_HEADER = "### Anotaciones previas a la apertura"
@@ -209,6 +211,24 @@ def parse_exclusions(text: str) -> list[date]:
     return sorted({date.fromisoformat(m) for m in re.findall(r"\d{4}-\d{2}-\d{2}", text)})
 
 
+def check_mirada(path: Path = MIRADAS, *, check_git: bool = True) -> dict:
+    """La apertura exige una entrada en `miradas.json` con el tramo `bess-prueba`, registrada
+    y con commit antes de calcular nada (regla del registro de miradas)."""
+    if not path.exists():
+        raise ConfirmError(f"falta {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    hits = [m for m in data.get("miradas", []) if MIRADA_TRAMO in m.get("tramos", [])]
+    if len(hits) != 1:
+        raise ConfirmError(f"miradas.json debe tener exactamente una entrada con '{MIRADA_TRAMO}'"
+                           f" (tiene {len(hits)})")
+    if check_git:
+        r = subprocess.run(["git", "status", "--porcelain", "--", str(path)], cwd=ROOT,
+                           capture_output=True, text=True)
+        if r.returncode != 0 or r.stdout.strip():
+            raise ConfirmError("miradas.json tiene cambios sin commit: registrar la mirada primero")
+    return hits[0]
+
+
 def check_preconditions(
     constancia: Path = CONSTANCIA, *, run_tests: bool = False, git_sha: str | None = None
 ) -> dict:
@@ -283,6 +303,14 @@ def _s4_config(label: str) -> S4Config:
 # ================================================================ etapa 1: validación
 
 
+def s4_grid(st: Settings, hooks: Sequence[ExogenousForecast]) -> tuple[S4Config, ...]:
+    """Grilla de S4: la de `Settings`, o la del código; sin ganchos entregados, solo "sin ganchos"
+    (adenda 3 de C01: no hay ganchos fuera de muestra que cubran el ajuste)."""
+    if st.s4_grid:
+        return tuple(st.s4_grid)
+    return S4_GRID if hooks else tuple(c for c in S4_GRID if not c.hooks)
+
+
 def prepare(
     prices: pd.Series,
     hooks: Sequence[ExogenousForecast],
@@ -294,7 +322,7 @@ def prepare(
     b, a0, a1 = st.battery, *periods.decide
     win = periods.decide
     k, tab_k, m_k = select_s3_k(prices, b, a0, a1, ks=st.s3_ks, window=win, solver=st.solver)
-    grid_kw = {"grid": st.s4_grid} if st.s4_grid else {}
+    grid_kw = {"grid": s4_grid(st, hooks)}
     s4cfg, tab_s4, m_s4 = select_s4(
         prices, b, a0, a1, hooks, window=win, lear_kwargs=st.lear_kwargs,
         lgbm_kwargs=st.lgbm_kwargs, solver=st.solver, **grid_kw,
@@ -723,6 +751,8 @@ def open_and_run(
             raise ConfirmError(f"{out} ya existe: una mirada por versión")
     elif out == RESULT:
         raise ConfirmError("el ensayo sintético nunca escribe el resultado real")
+    if not synthetic:
+        check_mirada()
     git_sha = None if synthetic else code_fingerprint()["git_sha"]
     pre = check_preconditions(constancia, run_tests=run_tests, git_sha=git_sha)
     ann = read_annotations(ficha.read_text(encoding="utf-8"))

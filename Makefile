@@ -27,6 +27,10 @@ bess-data: ## CMg: une exportaciones web + v4 en data/interim/bess/cmg_hourly.pa
 bess-data-report: ## CMg: reporte de calidad en reports/bess/data_report.md
 	$(PY) -m energia.bess.data_report
 
+bess-prepare: ## C01: selección en la validación que decide (precios de Crucero recortados a 2024)
+	$(PY) scripts/bess_prices_dev.py
+	$(PY) -m energia.bess.confirm prepare --prices data/interim/bess/crucero_dev.parquet --column cmg
+
 bess-eval: ## Backtest walk-forward de C3 (por ahora sobre un año sintético)
 	$(PY) -m energia.bess.backtest --synthetic
 

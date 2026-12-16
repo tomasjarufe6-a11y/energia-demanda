@@ -288,3 +288,49 @@ def test_synthetic_run_end_to_end(tmp_path):
     assert saved["wording"]
     assert saved["blocks"][0] == saved["prepare"]["main_block"]
     assert saved["lags"]["version"].startswith("noise_")
+
+
+def test_s4_grid_without_hooks_drops_hook_configs():
+    from energia.bess.confirm import Settings, s4_grid
+    from energia.bess.s4 import S4_GRID
+
+    g = s4_grid(Settings(), ())
+    assert {c.label for c in g} == {"lear", "lgbm", "mean"}
+    assert s4_grid(Settings(), ("x",)) == S4_GRID
+
+
+def test_check_mirada(tmp_path):
+    import json as _json
+
+    import pytest
+
+    from energia.bess.confirm import ConfirmError, check_mirada
+
+    p = tmp_path / "miradas.json"
+    with pytest.raises(ConfirmError):
+        check_mirada(p, check_git=False)
+    p.write_text(_json.dumps({"miradas": [{"id": "R1", "tramos": ["test"]}]}), encoding="utf-8")
+    with pytest.raises(ConfirmError):
+        check_mirada(p, check_git=False)
+    p.write_text(_json.dumps({"miradas": [{"id": "C1", "tramos": ["bess-prueba"]}]}),
+                 encoding="utf-8")
+    assert check_mirada(p, check_git=False)["id"] == "C1"
+
+
+def test_load_prices_shape(tmp_path):
+    import pandas as pd
+    import pytest
+
+    from energia.bess.confirm import _load_prices
+
+    idx = pd.date_range("2024-12-30", periods=48, freq="h", tz="America/Santiago")
+    df = pd.DataFrame({"cmg": range(48)}, index=idx[::-1])
+    df.index.name = "ts_local_inicio"
+    p = tmp_path / "p.parquet"
+    df.to_parquet(p)
+    s = _load_prices(str(p), "cmg")
+    assert s.index.is_monotonic_increasing and s.dtype == float and len(s) == 48
+    df.index = df.index.tz_localize(None)
+    df.to_parquet(p)
+    with pytest.raises(ValueError):
+        _load_prices(str(p), "cmg")
