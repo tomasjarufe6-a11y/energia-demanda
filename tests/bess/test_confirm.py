@@ -50,11 +50,19 @@ def test_rename_columns_to_roles_and_fail_if_missing():
 # ---------------------------------------------------------------- anotaciones
 
 
-def test_real_ficha_annotations_are_read_and_still_empty():
+def test_real_ficha_annotations_are_filled_and_match_frozen():
     ann = cf.read_annotations(cf.FICHA.read_text(encoding="utf-8"))
     assert len(ann) == 11 and "S4 elegido" in ann
-    with pytest.raises(cf.ConfirmError, match="vacías"):
-        cf.check_annotations(ann)
+    cf.check_annotations(ann)
+    cf.check_lags_annotation(ann, "online")
+    exl = cf._find(ann, "Lista de exclusiones")
+    cf.check_exclusions_match(cf.parse_exclusions(exl), cf.exclusions_from_csv())
+    if cf.FROZEN.exists():
+        import json
+
+        frozen = json.loads(cf.FROZEN.read_text(encoding="utf-8"))
+        cf.check_annotations_match(ann, frozen)
+        cf.check_frozen_annotation(ann, cf.FROZEN, frozen)
 
 
 def test_filled_annotations_pass_and_match_frozen():
@@ -121,8 +129,8 @@ def test_open_and_run_refuses_without_phrase_or_twice(monkeypatch, tmp_path):
     monkeypatch.delenv("BESS_FINAL_TEST")
     with pytest.raises(cf.ConfirmError, match="nunca escribe el resultado real"):
         cf.open_and_run(pd.Series(dtype=float), (), synthetic=True)
-    # la ficha real (anotaciones vacías) no deja abrir
-    with pytest.raises(cf.ConfirmError, match="vacías"):
+    # con la ficha real ya anotada, lo siguiente que exige es la serie en línea
+    with pytest.raises(cf.ConfirmError, match="online-prices"):
         cf.open_and_run(pd.Series(dtype=float), (), synthetic=True, out=tmp_path / "s.json",
                         constancia=_constancia(tmp_path))
 

@@ -281,17 +281,17 @@ el SHA congelado.
 - "SHA del código congelado" se anota con los dos: el de la selección (0e3c35c) y el de la apertura.
 
 ### Anotaciones previas a la apertura (se completan una vez, con commit antes de abrir)
-- SHA del código congelado:
-- SHA de la versión de B usada (o "ingenuo semanal"):
-- S4 elegido:
-- k de S3:
-- λ, L2 y lr de S5; L2 y lr de S4g:
-- b de Politis-White por contraste y bloque principal:
-- SE_val y MDE por contraste; muestra de Plata y de Oro (2025 o agrupado):
-- Lista de exclusiones EAF/ENS 2025–2026 (fechas y fuente):
-- Versión de los rezagos (en línea, o ruido inyectado / sin ruido):
-- Revisión única de umbrales (C.10), si la hubo, con su razón:
-- sha256 de C01_congelado.json:
+- SHA del código congelado: selección 0e3c35c756385db34bf5b2f09ea372881de7ac95; apertura: el commit que registra la mirada `bess-prueba` en reports/miradas.json (queda escrito en C01_abierta.json y C01_resultado.json, y debe coincidir con la constancia)
+- SHA de la versión de B usada (o "ingenuo semanal"): ninguna (S4 sin ganchos de demanda; adenda 3)
+- S4 elegido: mean
+- k de S3: 2
+- λ, L2 y lr de S5; L2 y lr de S4g: S5 λ 1.114, L2 0.01543, lr 0.01; S4g L2 0.006606, lr 0.05
+- b de Politis-White por contraste y bloque principal: S3-S1b 20.29, S4-S3 16.18, S5-S4g 14.32; principal 21
+- SE_val y MDE por contraste; muestra de Plata y de Oro (2025 o agrupado): S3-S1b: SE 0.0126, MDE 0.03156; S4-S3: SE 0.00966, MDE 0.02419; S5/S4g: SE 0.04915, MDE 0.1231; Plata pooled, Oro pooled
+- Lista de exclusiones EAF/ENS 2025–2026 (fechas y fuente): 2025-01-11, 2025-01-12, 2025-01-13, 2025-01-14, 2025-01-15, 2025-01-16, 2025-02-25, 2025-02-26, 2025-03-14, 2025-03-15, 2025-03-16, 2025-10-23, 2025-10-24, 2025-10-25, 2025-11-22, 2026-01-23, 2026-07-01, 2026-07-02, 2026-07-03, 2026-07-18, 2026-07-19, 2026-07-20, 2026-07-21, 2026-07-22, 2026-07-23, 2026-07-24, 2026-07-25, 2026-07-26, 2026-07-27, 2026-07-28, 2026-07-29, 2026-07-30, 2026-07-31, 2026-08-13, 2026-08-14, 2026-08-15, 2026-08-16, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20 (41 días, 12 eventos; fuente: informes EAF del Coordinador, uno por evento, en data/reference/bess_exclusiones_eaf.csv y docs/investigacion/bess/eaf/)
+- Versión de los rezagos (en línea, o ruido inyectado / sin ruido): en línea (API v4 `costo-marginal-online`, versión "EN LINEA", no la exportación web; alineación horaria verificada en desarrollo, mejor desfase 0 h)
+- Revisión única de umbrales (C.10), si la hubo, con su razón: ninguna
+- sha256 de C01_congelado.json: ee5fa28febf36b47a4b53e4feb6e167e823102de0f0e1afa5587a5c43e125055
 
 ---
 
