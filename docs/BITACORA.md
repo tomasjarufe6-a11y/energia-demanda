@@ -22,6 +22,19 @@
 
 ## Registro
 
+### 2026-12-15 (noche, 2) — Vivo encendido, historia de CMg y descargas con interruptor
+- **Vivo de C encendido** con el sí explícito de Tomás. Llave de despliegue (escritura) en `energia-datos`, secret
+  `DATA_REPO_KEY`, variables `DATA_REPO` y `BESS_LIVE_ENABLED=true`. La llave se borró del disco. El almacén se
+  sembró con la exportación web (CMg real horario, 8 barras, 2024-07-15 → 2026-12-06). `LIVE_START = 2026-12-17`.
+  Se dispara una corrida de prueba (tardía, no cuenta). Licencia MIT. La carta al CEN queda descartada por ahora (Tomás).
+- **CMg histórico:** el widget web solo tiene datos desde el 2024-07-15 (se bajaron 2024, 2025 y 2026 desde Chrome).
+  La v2 viene ordenada por id de barra, así que con desfases se bajan 8 barras con ~7 llamadas por día (los ids se verificaron con
+  `infotecnica/barras`). Energía Abierta: enlace expirado. Seguridad: la v2 devuelve la clave en `next`; el caché
+  ahora la enmascara (test), y no quedó en ningún archivo ni en el historial de git.
+- **Interruptor de descargas:** `make descargas-estado | descargas-parar | descargas-seguir` (`scripts/descargas.ps1`). Todo es
+  reanudable. El orden es CMg 2023–24 → CMg 2018–22 (de lo más reciente hacia atrás) → demanda v2. Se detuvo una descarga
+  de demanda duplicada que había quedado corriendo.
+
 
 ### 2026-12-15 (noche) — Proyecto C construido de punta a punta con datos sintéticos
 - **Revisión del diseño de C** (fable, "acepta con reservas"): 4 bloqueantes y 11 importantes incorporados al PLAN:

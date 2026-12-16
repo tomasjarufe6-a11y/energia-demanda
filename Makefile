@@ -29,3 +29,14 @@ bess-data-report: ## CMg: reporte de calidad en reports/bess/data_report.md
 
 bess-eval: ## Backtest walk-forward de C3 (por ahora sobre un año sintético)
 	$(PY) -m energia.bess.backtest --synthetic
+
+PS := powershell -NoProfile -ExecutionPolicy Bypass -File scripts/descargas.ps1
+
+descargas-estado: ## Estado de las descargas largas del Coordinador
+	$(PS) estado
+
+descargas-parar: ## Detiene las descargas (no se pierde nada)
+	$(PS) parar
+
+descargas-seguir: ## Retoma las descargas donde quedaron (CMg 2023–24, CMg 2018–22, demanda v2)
+	$(PS) seguir
