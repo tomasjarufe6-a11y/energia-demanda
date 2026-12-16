@@ -74,8 +74,10 @@ REFERENCIA = "QUILLOTA______220"
 QUARTER_COLS = ["barra", "ts_local_inicio", "ts_utc", "cmg_usd_mwh", "version", "descargado_el"]
 HOURLY_COLS = ["barra", "ts_local_inicio", "ts_utc", "cmg_usd_mwh", "n_cuartos", "version",
                "fuente", "descargado_el"]
-# Prioridad en los solapes: web (Real Definitivo) > v4 real > v2 > v4 en línea > CNE.
-FUENTE_PRIORIDAD = {"web": 0, "v4_real": 1, "v2": 2, "v4_online": 3, "cne": 4}
+# Prioridad en los solapes: web (Real Definitivo) > v4 real > CEN Definitivo mensual = v2 >
+# v4 en línea > CNE. `cen_def` y v2 son la misma versión ("def"); si difieren, se avisa.
+FUENTE_PRIORIDAD = {"web": 0, "v4_real": 1, "cen_def": 2, "v2": 2, "v4_online": 3, "cne": 4}
+DEF_V2_TOL = 1e-6  # USD/MWh
 V2_DIR = INTERIM_DIR / "cmg_v2"
 CNE_PATH = INTERIM_DIR / "cmg_cne_hourly.parquet"
 
@@ -489,13 +491,25 @@ def parse_web_export(path: str | Path) -> pd.DataFrame:
 # --------------------------------------------------------------------------------------------
 
 
+def compare_equal_priority(hist: pd.DataFrame, a: str = "cen_def", b: str = "v2",
+                           tol: float = DEF_V2_TOL) -> pd.DataFrame:
+    """Horas (barra, ts_utc) donde `a` y `b` (misma prioridad) difieren en más de `tol`."""
+    x = hist.loc[hist["fuente"] == a, ["barra", "ts_utc", "cmg_usd_mwh"]]
+    y = hist.loc[hist["fuente"] == b, ["barra", "ts_utc", "cmg_usd_mwh"]]
+    m = x.merge(y, on=["barra", "ts_utc"], suffixes=(f"_{a}", f"_{b}"))
+    m["dif"] = (m[f"cmg_usd_mwh_{a}"] - m[f"cmg_usd_mwh_{b}"]).abs()
+    return m[m["dif"] > tol]
+
+
 def build_history(web_dir: Path = RAW_WEB_DIR, interim_dir: Path = INTERIM_DIR,
                   out_path: Path | None = None, v2_dir: Path | None = None,
-                  cne_path: Path | None = None) -> pd.DataFrame:
-    """Une exportaciones web, v4 (real y en línea), v2 y CNE en `cmg_hourly.parquet`.
+                  cne_path: Path | None = None, def_dir: Path | None = None) -> pd.DataFrame:
+    """Une exportaciones web, v4 (real y en línea), CEN Definitivo mensual, v2 y CNE en
+    `cmg_hourly.parquet`.
 
-    Prioridad por (barra, ts_utc): `FUENTE_PRIORIDAD` (web > v4 real > v2 > v4 en línea >
-    CNE). Solo une y ordena: no calcula estadísticas de precios.
+    Prioridad por (barra, ts_utc): `FUENTE_PRIORIDAD` (web > v4 real > CEN Definitivo = v2 >
+    v4 en línea > CNE). Entre `cen_def` y v2 gana `cen_def` y, si difieren, se avisa. Solo une
+    y ordena: no calcula estadísticas de precios.
     """
     out_path = Path(out_path or Path(interim_dir) / "cmg_hourly.parquet")
     parts: list[pd.DataFrame] = []
@@ -517,6 +531,12 @@ def build_history(web_dir: Path = RAW_WEB_DIR, interim_dir: Path = INTERIM_DIR,
     if not v2.empty:
         log.info("v2: %d filas horarias", len(v2))
         parts.append(v2)
+    from energia.ingest import cmg_def
+
+    cdef = cmg_def.load_hourly(Path(def_dir) if def_dir else Path(interim_dir) / "cmg_def")
+    if not cdef.empty:
+        log.info("CEN Definitivo: %d filas horarias", len(cdef))
+        parts.append(cdef)
     cne = Path(cne_path) if cne_path else Path(interim_dir) / CNE_PATH.name
     if cne.exists():
         parts.append(pd.read_parquet(cne))
@@ -526,9 +546,16 @@ def build_history(web_dir: Path = RAW_WEB_DIR, interim_dir: Path = INTERIM_DIR,
     else:
         hist = pd.concat(parts, ignore_index=True)
         hist["ts_utc"] = pd.to_datetime(hist["ts_utc"], utc=True)
+        difs = compare_equal_priority(hist)
+        if not difs.empty:
+            log.warning("CEN Definitivo y v2 difieren en %d horas (máx %.4f USD/MWh; ej. %s %s)",
+                        len(difs), difs["dif"].max(), difs.iloc[0]["barra"],
+                        difs.iloc[0]["ts_utc"])
         hist["_p"] = hist["fuente"].map(FUENTE_PRIORIDAD).fillna(9)
-        hist = (hist.sort_values(["barra", "ts_utc", "_p"])
-                .drop_duplicates(["barra", "ts_utc"], keep="first").drop(columns="_p"))
+        # Empate cen_def/v2 (misma prioridad): desempata `_q` a favor de cen_def.
+        hist["_q"] = (hist["fuente"] != "cen_def").astype(int)
+        hist = (hist.sort_values(["barra", "ts_utc", "_p", "_q"], kind="stable")
+                .drop_duplicates(["barra", "ts_utc"], keep="first").drop(columns=["_p", "_q"]))
         hist["ts_local_inicio"] = hist["ts_utc"].dt.tz_convert(TZ_LOCAL)
         hist["n_cuartos"] = hist["n_cuartos"].astype("Int64")
         hist = hist[HOURLY_COLS].reset_index(drop=True)

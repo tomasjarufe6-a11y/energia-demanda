@@ -1,6 +1,7 @@
 # Bitácora — energia-demanda
 
 ## Estado actual
+- **Leer primero `docs/SESION_SIGUIENTE.md`** (traspaso del 2026-12-15).
 - **Proyecto B** (demanda): B2–B5 hechos. Abierto: la serie que evalúa el Coordinador. Los retiros R + L + L_D tienen el nivel correcto, pero el MAPE oficial no se reproduce con el v4 ni con la programada v2 (otra emisión). Sin fichas de experimento todavía.
 - **Proyecto C** (baterías): todo construido y probado con datos sintéticos. 281 tests rápidos en verde; CI en verde.
   - C0: investigación + PLAN v4.1 + revisión estadística incorporada.

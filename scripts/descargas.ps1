@@ -7,10 +7,11 @@ Descargas largas del Coordinador (reanudables): parar, seguir y ver el estado.
 
 Cada descarga anota lo que ya bajó (caché por día y data/interim/bess/cmg_v2/_estado.jsonl), así que
 "parar" no pierde nada y "seguir" retoma donde quedó. "seguir" lanza un corredor en segundo plano
-que corre en orden (prioridad del Proyecto C primero):
-  1. CMg v2 2023-01-01 → 2024-07-14 (8 barras)
-  2. CMg v2 2018-01-01 → 2022-12-31 (8 barras; va de lo más reciente hacia atrás)
-  3. Demanda v2 (real y programada) 2018 → hoy
+con una sola etapa:
+  1. Demanda v2 (real y programada) 2018 → hoy
+El CMg 2018-01 → 2024-07-14 ya no se baja por v2: viene completo de los archivos mensuales
+"Costo Marginal Definitivo" del CEN (`energia.ingest.cmg_def`, ≈ 6 min, idéntico a v2; ver
+docs/investigacion/bess/09-cmg-historico-rapido.md). `cmg_v2` queda para controles puntuales.
 Si ya hay una descarga corriendo, el corredor espera a que termine antes de empezar.
 #>
 param([Parameter(Mandatory = $true)][ValidateSet("estado", "parar", "seguir", "correr")][string]$Accion)
@@ -61,10 +62,9 @@ switch ($Accion) {
         Set-Location $Repo
         # Espera a que terminen descargas lanzadas antes (fuera del corredor).
         while (@(Get-Descargas | Where-Object CommandLine -notmatch 'correr').Count -gt 0) { Start-Sleep -Seconds 60 }
+        # La coma evita que PowerShell aplane la lista cuando queda una sola etapa.
         $etapas = @(
-            @("energia.ingest.cmg_v2", "--start", "2023-01-01", "--end", "2024-07-14", "--max-calls", "20000"),
-            @("energia.ingest.cmg_v2", "--start", "2018-01-01", "--end", "2022-12-31", "--max-calls", "20000"),
-            @("energia.ingest.coordinador_v2", "--start", "2018-01-01", "--end", (Get-Date).AddDays(-1).ToString("yyyy-MM-dd"))
+            ,@("energia.ingest.coordinador_v2", "--start", "2018-01-01", "--end", (Get-Date).AddDays(-1).ToString("yyyy-MM-dd"))
         )
         foreach ($e in $etapas) {
             "$(Get-Date -Format s) inicio: $($e -join ' ')" | Add-Content $Log
