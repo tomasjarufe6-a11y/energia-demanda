@@ -9,8 +9,12 @@ name: bess-plan
 # Cron fuera de la hora en punto (GitHub atrasa los de :00):
 #   09:07 UTC = 06:07 en verano (UTC−3) / 05:07 en invierno (UTC−4)
 #   10:37 UTC = 07:37 en verano / 06:37 en invierno — respaldo: no re-sella si el sello existe
+# 2026-12-16: GitHub no disparó ningún cron ese día; se agregan dos intentos antes (07:41 y 08:23
+# UTC). Son idempotentes: el primero que sella gana y los demás terminan en "ya_existe".
 on:
   schedule:
+    - cron: "41 7 * * *"
+    - cron: "23 8 * * *"
     - cron: "7 9 * * *"
     - cron: "37 10 * * *"
   workflow_dispatch:
