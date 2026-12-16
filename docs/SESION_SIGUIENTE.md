@@ -41,12 +41,20 @@ exclusiones EAF, `check_mirada`, constancia HiGHS/YALPS y rezagos en línea de v
 1. **Bloqueo (Tomás):** exportar del widget "Costo Marginal en Línea" del CEN (frecuencia horaria, 8 barras) los años
    2024, 2025 y 2026 a `data/raw/coordinador/cmg_online_web/`. Luego `make bess-online` (debe cubrir ≥ 99 % de
    2024-11-27 → 2026-11-30; si no, anotar en la ficha y usar la regla del ruido con `noise_sd` medido en 2024-12).
-2. Completar las "Anotaciones previas" de C01 con las líneas que imprimió `bess-prepare` (están en
-   `reports/bess/prepare_log.txt`), más: SHA de B = "ninguno (S4 sin ganchos, adenda 3)"; exclusiones = las 41 fechas
-   de `data/reference/bess_exclusiones_eaf.csv` (fuente: EAF del CEN); rezagos = "en línea". Commit.
-3. Auditar fugas (`auditor-leakage`) y revisar (`revisor-estadistico`) sobre ese SHA.
-4. Registrar la mirada `bess-prueba` en `reports/miradas.json`, commit y push. `make bess-constancia` en ese HEAD (no se
-   commitea antes de correr: su SHA debe ser HEAD).
+2. Completar las "Anotaciones previas" de C01 (11 líneas) con lo que imprimió `bess-prepare`
+   (`reports/bess/prepare_log.txt`), más:
+   - SHA del código: los dos, el de la selección (0e3c35c) y el de la apertura;
+   - SHA de B: "ninguno (S4 sin ganchos, adenda 3)";
+   - exclusiones: **las 41 fechas una por una** (la corrida las compara con el CSV; un rango falla) y la fuente;
+   - rezagos: "en línea" (debe calzar con `--lags online`);
+   - sha256 de `reports/bess/C01_congelado.json`;
+   - la línea de SE/MDE debe contener "Plata pooled, Oro pooled".
+   Actualizar `test_real_ficha_annotations_are_read_and_still_empty` (dejará de estar vacía). Commit.
+3. Las revisiones pre-apertura ya se hicieron (2026-12-16): estadística "acepta con reservas" (adenda 4) y auditoría
+   de fugas "no apto todavía" sin fuga (adenda 5, todo corregido salvo el CMg en línea). Antes de abrir, pedir una
+   segunda pasada corta del auditor sobre el SHA final.
+4. Registrar la mirada `bess-prueba` en `reports/miradas.json`, commit y push; luego `make bess-constancia` en ese
+   HEAD (la constancia no se commitea antes de correr: su SHA debe ser HEAD).
 5. Abrir una sola vez:
    `BESS_FINAL_TEST="MIRO LA PRUEBA FINAL DE BATERIAS UNA SOLA VEZ" uv run python scripts/bess_prices_dev.py --apertura`
    y luego `... uv run python -m energia.bess.confirm run --prices data/interim/bess/crucero_full.parquet --column cmg
