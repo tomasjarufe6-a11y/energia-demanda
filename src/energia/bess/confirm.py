@@ -508,6 +508,16 @@ def _pts(c) -> tuple[str, str]:
     return _n(100 * c["estimate"]), f"[{_n(100 * c['lo'])}, {_n(100 * c['hi'])}]"
 
 
+def _vs_naive(d: Mapping, x: str, ic: str) -> str:
+    """Frase honesta de S4 − S3 cuando el nivel cae por otro motivo (p. ej., el 80 %)."""
+    if d["lo"] > 0:
+        extra = "" if d["estimate"] >= 0.02 else ", menos de los 2 puntos de la meta"
+        return f"mejora en {x} puntos {ic}{extra}"
+    if d["hi"] < 0:
+        return f"el ingenuo fue mejor ({x} puntos, IC {ic})"
+    return f"no se distingue ({x} puntos, IC {ic})"
+
+
 def render_wording(v: Verdict, figs: Mapping, *, pooled_label: str = "2025–2026") -> str:
     """Redacción por código de motivo (textos de la ficha y de la adenda, escritos antes)."""
     lv = {x.name: x for x in v.levels}
@@ -521,6 +531,7 @@ def render_wording(v: Verdict, figs: Mapping, *, pooled_label: str = "2025–202
     y = _n(100 * (1 - rr["estimate"]))
     ic_y = f"[{_n(100 * (1 - rr['hi']))}, {_n(100 * (1 - rr['lo']))}]"
     xr, ic_r = _n(rr["estimate"], 3), f"[{_n(rr['lo'], 3)}, {_n(rr['hi'], 3)}]"
+    m31 = _n(100 * figs["mde"]["S3-S1b"])
     m43 = _n(100 * figs["mde"]["S4-S3"])
     mr = _n(figs["mde"]["S5/S4g"], 3)
 
@@ -529,9 +540,10 @@ def render_wording(v: Verdict, figs: Mapping, *, pooled_label: str = "2025–202
         return {
             "tests_red": "no se abre la prueba: los tests de C.5.11 o la reproducción del "
                          "techo HiGHS/YALPS no están en verde",
-            "ci_includes_zero": "en 2025 un pronóstico ingenuo no le gana a una regla fija "
-                                "recalibrada: la forma solar del precio es tan repetitiva que "
-                                "la regla captura casi lo mismo",
+            "ci_includes_zero": f"en 2025 un pronóstico ingenuo no se distingue de una regla "
+                                f"fija recalibrada ({x} puntos, IC {ic}; MDE {m31}); "
+                                f"posiblemente porque la forma solar del precio es tan "
+                                f"repetitiva que la regla captura casi lo mismo",
             "ci_negative": f"en 2025 la regla fija recalibrada le ganó al pronóstico ingenuo "
                            f"por {_n(-100 * d31['estimate'])} puntos "
                            f"[{_n(-100 * d31['hi'])}, {_n(-100 * d31['lo'])}]",
@@ -543,8 +555,8 @@ def render_wording(v: Verdict, figs: Mapping, *, pooled_label: str = "2025–202
         per = period(p)
         one = "con un año de prueba" if p.sample != SAMPLE_POOLED else f"en {per}"
         return {
-            "pct80": f"mi pronóstico mejora al ingenuo en {x43} puntos {ic43}, pero la captura "
-                     f"total ({z} %) queda bajo el 80 % que me puse como meta",
+            "pct80": f"la captura total de mi pronóstico ({z} %) queda bajo el 80 % que me "
+                     f"puse como meta; frente al ingenuo estacional, {_vs_naive(d43, x43, ic43)}",
             "ci_includes_zero": f"{one} no se distingue mi pronóstico del ingenuo estacional "
                                 f"({x43} puntos, IC {ic43}; MDE {m43})",
             "ci_negative": f"el ingenuo estacional fue mejor que mi pronóstico ({x43} puntos, "
@@ -573,8 +585,11 @@ def render_wording(v: Verdict, figs: Mapping, *, pooled_label: str = "2025–202
                                    f"puse como meta",
             "ratio_ci_above_1": f"entrenar con la pérdida de la decisión aumentó el regret "
                                 f"(cociente {xr}, IC {ic_r})",
-            "s5_below_s4_1pt": f"S5 le gana a su gemela (cociente {xr} {ic_r}), pero captura "
-                               f"{w} puntos menos que S4; el vivo sigue con S4",
+            "s5_below_s4_1pt": (f"S5 le gana a su gemela (cociente {xr} {ic_r}), pero captura "
+                                if rr["hi"] < 1 and rr["estimate"] <= 0.90 else
+                                f"S5 frente a su gemela: cociente {xr} (IC {ic_r}; MDE {mr}); "
+                                f"además S5 captura ")
+                               + f"{w} puntos menos que S4; el vivo sigue con S4",
             "limit": f"entrenar con la pérdida de la decisión: no se distingue (límite) "
                      f"(cociente {xr}, IC {ic_r})",
         }[o.reason]
@@ -598,6 +613,9 @@ def render_wording(v: Verdict, figs: Mapping, *, pooled_label: str = "2025–202
         if x.discrepancy:
             parts.append(f"{x.name}: el esquema principal no pasa y algún esquema de robustez "
                          f"sí; el nivel no se alcanza")
+    if any(x.passed and x.sample == SAMPLE_POOLED for x in (p, o)):
+        parts.append(f"Plata y Oro se juzgan en {pooled_label}: el agrupado ya usa 2026, así que "
+                     "para esos niveles no hay réplica independiente; publico las cifras por año")
     if any(x.descriptive for x in v.levels):
         parts.append("Los contrastes posteriores al primer nivel no alcanzado se publican como "
                      "descriptivos: cifra e IC, sin 'significativo', sin medalla y sin decidir "
@@ -636,6 +654,14 @@ def _level_json(lv) -> dict:
         "conditions_met": lv.conditions_met, "discrepancy": lv.discrepancy,
         "wording": lv.wording, "evidence": lv.evidence,
     })
+
+
+def mde_for_samples(frozen: Mapping, frames: Mapping[str, pd.DataFrame]) -> dict:
+    """MDE con el n de la muestra que juzga cada nivel (365 en 2025 o ~658 en el agrupado),
+    a partir del SE_val congelado. Las frases del agrupado citan este, no el de 365 días."""
+    se, n_val = frozen["se_val"], int(frozen["n_val"])
+    lv = {"S3-S1b": "Bronce", "S4-S3": "Plata", "S5/S4g": "Oro"}
+    return {c: mde_test(se[c], n_val=n_val, n_test=len(frames[lv[c]])) for c in lv}
 
 
 def confirm(
@@ -699,7 +725,7 @@ def confirm(
         "capture_S4": lvs["Plata"].evidence["capture_S4"],
         "regret_ratio": _ci(lvs["Oro"].evidence["regret_ratio"]),
         "gap_S5_S4": lvs["Oro"].evidence["gap_S5_S4"],
-        "mde": frozen["mde"],
+        "mde": mde_for_samples(frozen, level_frames(ex)),
     }
     text = render_wording(v_sin, figs)
     n_ex = len(test) - len(apply_exclusions(test, ex)) + len(rep) - len(apply_exclusions(rep, ex))

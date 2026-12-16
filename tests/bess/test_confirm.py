@@ -175,6 +175,7 @@ def _period_margins(start, end, seed, s3=0.88, s4=0.93, s4g=0.92, s5=0.95):
 def _frozen(samples):
     return {"k_s3": 4, "s4": "lear", "s4g": {}, "s5": {}, "main_block": 7,
             "blocks": [7, 14, 28], "mde": {"S3-S1b": 0.01, "S4-S3": 0.03, "S5/S4g": 0.2},
+            "se_val": {"S3-S1b": 0.004, "S4-S3": 0.01, "S5/S4g": 0.07}, "n_val": 292,
             "samples": samples}
 
 
@@ -246,7 +247,7 @@ def _figs(v):
         "capture_S4": lv["Plata"].evidence["capture_S4"],
         "regret_ratio": cf._ci(lv["Oro"].evidence["regret_ratio"]),
         "gap_S5_S4": lv["Oro"].evidence["gap_S5_S4"],
-        "mde": {"S4-S3": 0.03, "S5/S4g": 0.2},
+        "mde": {"S3-S1b": 0.01, "S4-S3": 0.03, "S5/S4g": 0.2},
     }
 
 
@@ -350,3 +351,22 @@ def test_online_history_splices_and_requires_coverage():
     with pytest.raises(cf.ConfirmError, match="cubre"):
         cf.online_history(real, online.iloc[: len(online) // 2], date(2024, 12, 1),
                           date(2025, 1, 31))
+
+
+def test_vs_naive_never_claims_an_improvement_it_did_not_show():
+    assert cf._vs_naive({"estimate": 0.03, "lo": 0.01, "hi": 0.05}, "3", "[1, 5]").startswith(
+        "mejora")
+    assert "menos de los 2 puntos" in cf._vs_naive({"estimate": 0.01, "lo": 0.002, "hi": 0.02},
+                                                   "1", "[0,2, 2]")
+    assert cf._vs_naive({"estimate": 0.01, "lo": -0.01, "hi": 0.03}, "1", "[-1, 3]").startswith(
+        "no se distingue")
+    assert cf._vs_naive({"estimate": -0.03, "lo": -0.05, "hi": -0.01}, "-3", "[-5, -1]"
+                        ).startswith("el ingenuo fue mejor")
+
+
+def test_mde_for_samples_uses_sample_size():
+    fr = {"se_val": {"S3-S1b": 0.01, "S4-S3": 0.01, "S5/S4g": 0.05}, "n_val": 292}
+    frames = {"Bronce": pd.DataFrame(index=range(365)), "Plata": pd.DataFrame(index=range(658)),
+              "Oro": pd.DataFrame(index=range(658))}
+    m = cf.mde_for_samples(fr, frames)
+    assert m["S4-S3"] < m["S3-S1b"]  # más días, MDE menor

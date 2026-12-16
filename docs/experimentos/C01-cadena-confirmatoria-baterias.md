@@ -3,7 +3,10 @@
 - Escrita: 2026-12-15 20:30 (America/Santiago), antes de descargar o mirar ningún precio real de CMg de 2018–2024 y
   sin estadísticas de 2025 en adelante. El commit + push de esta ficha es la prueba.
 - Fase: C3–C4 (diseño); se juzga al abrir la prueba final de C.
-- Estado: diseño revisado (acepta con reservas; adenda del 2026-12-15 incorpora todas las correcciones; falta el código)
+- Estado: código hecho, selección hecha (`reports/bess/C01_congelado.json`), revisión pre-apertura "acepta con reservas"
+  (adenda 4); falta el CMg en línea, las anotaciones previas y la apertura.
+- Nota sobre horas: las horas nominales de esta ficha y de las adendas 1 y 2 ("20:30", "22:00", "23:30") son posteriores a
+  sus commits (19:29, 19:33 y 20:13 del 2026-12-15). Valen las horas de los commits.
 
 ## Hipótesis
 Decidir el día anterior con un pronóstico de precios captura más valor de arbitraje que una regla fija, y entrenar
@@ -230,6 +233,30 @@ el SHA congelado.
     todos modos y "con" se publica.
   - Límite conocido: los EAF de fallas del 23 al 30-11-2026 no estaban publicados el 2026-12-16; la lista de la
     réplica queda cerrada sin ellos. Faltan además 14 EAF sin PDF y 2 PDF dañados, sin indicios de ENS ≥ 500 MWh.
+
+**Adenda 4 (2026-12-16, revisión estadística pre-apertura "acepta con reservas"; antes de mirar 2025–2026):**
+- Redacciones corregidas para que ninguna diga más de lo que muestran las cifras:
+  - Plata que falla por el 80 %: la parte "frente al ingenuo" se redacta según el IC de S4 − S3 (mejora, mejora menos
+    de 2 puntos, no se distingue o el ingenuo fue mejor), en vez de afirmar siempre una mejora (`_vs_naive`).
+  - Oro con S5 más de 1 punto bajo S4: "S5 le gana a su gemela" solo si el cociente cumple (≤ 0,90 con límite superior
+    < 1); si no, se da el cociente con su IC y MDE.
+  - Bronce con IC que incluye el cero: con cifra, IC y MDE, y la explicación solar pasa a "posiblemente".
+  - Las frases citan el MDE con el n de la muestra que juzga cada nivel (365 días o el agrupado), no el de 365 días
+    (`mde_for_samples`).
+  - Si Plata u Oro se juzgan en el agrupado: se agrega que esos niveles no tienen réplica independiente y se publican
+    las cifras por año.
+- HC4 se redacta en la web y el informe como "pronóstico solo con precios y calendario" (adenda 3: sin ganchos).
+- La huella del código (`modules_sha256`) cubre ahora todos los módulos que deciden la corrida (split, s4, evaluation,
+  blocklen, confirm, features, lear, gbm, dfl), no solo 5.
+- Cambios de `confirm.py` entre la selección (0e3c35c) y la apertura: rezagos en línea, constancia, `check_mirada`,
+  redacciones y MDE por muestra. Ninguno toca `prepare` ni lo que eligió.
+- Si el CMg en línea no alcanza el 99 % de cobertura, rige la regla del ruido con `noise_sd` medido como la desviación
+  relativa en línea → definitivo **en 2024-12** (desarrollo) y se anota antes de abrir.
+- Reservas aceptadas sin cambio: DM con L = 7 (solo robustez; se publica además un DM con L = 21 como descriptivo si
+  hay tiempo, sin efecto en niveles); Bronce sin cláusula de potencia (MDE 3,2 puntos, dentro del efecto esperado);
+  la potencia de cada medalla en su umbral es ≤ 50 %; SE_val medido con rezagos definitivos (MDE algo optimista).
+- En la validación que decide, S3 quedó 0,7 puntos bajo S1b y el cociente S5/S4g ≈ 1,03: lo más probable es que la
+  cadena se detenga en Bronce. **No se cambia nada por esto.**
 
 ### Anotaciones previas a la apertura (se completan una vez, con commit antes de abrir)
 - SHA del código congelado:

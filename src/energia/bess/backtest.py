@@ -45,7 +45,12 @@ from energia.bess.strategies import (
 
 Solver = Literal["pyomo", "linprog"]
 Refit = Literal["once", "monthly"]
-_CODE_FILES = ("backtest.py", "strategies.py", "optimizer.py", "battery.py", "contracts.py")
+_CODE_FILES = (
+    "backtest.py", "strategies.py", "optimizer.py", "battery.py", "contracts.py",
+    # C01: todo lo que decide la corrida confirmatoria (revisión pre-apertura, B4)
+    "split.py", "s4.py", "evaluation.py", "blocklen.py", "confirm.py",
+    "forecast/features.py", "forecast/lear.py", "forecast/gbm.py", "forecast/dfl.py",
+)
 
 
 # ---------------------------------------------------------------- metadatos
