@@ -1,0 +1,219 @@
+{
+ "proyecto": "C",
+ "dia": "2026-12-17",
+ "tipo": "provisoria",
+ "fuente_precios": "costo-marginal-online/v4",
+ "versiones": [
+  "EN LINEA"
+ ],
+ "liquidado_el": "2026-12-18T18:59:08Z",
+ "sellado": false,
+ "plan_emitido_el": "2026-12-16T19:57:37Z",
+ "bateria": {
+  "power_mw": 9.0,
+  "duration_h": 4.0,
+  "rte": 0.85,
+  "wear_usd_per_mwh": 10.0,
+  "soc_min_frac": 0.0,
+  "soc_max_frac": 1.0
+ },
+ "barras": {
+  "TARAPACA______220": {
+   "techo_usd": 1613.76,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": 1470.41,
+     "margen_plan_propio_usd": 1470.41,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.911173
+    },
+    "S2": {
+     "margen_usd": 1470.41,
+     "margen_plan_propio_usd": 1321.13,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.911173
+    },
+    "S1b": {
+     "margen_usd": 1470.41,
+     "margen_plan_propio_usd": 1599.33,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.911173
+    }
+   }
+  },
+  "CRUCERO_______220": {
+   "techo_usd": 1537.45,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": 1276.97,
+     "margen_plan_propio_usd": 1276.97,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.830576
+    },
+    "S2": {
+     "margen_usd": 1276.97,
+     "margen_plan_propio_usd": 1074.97,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.830576
+    },
+    "S1b": {
+     "margen_usd": 1276.97,
+     "margen_plan_propio_usd": 1528.73,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.830576
+    }
+   }
+  },
+  "ATACAMA_______220": {
+   "techo_usd": 1564.65,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": 1297.7,
+     "margen_plan_propio_usd": 1297.7,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.829386
+    },
+    "S2": {
+     "margen_usd": 1297.7,
+     "margen_plan_propio_usd": 1092.9,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.829386
+    },
+    "S1b": {
+     "margen_usd": 1297.7,
+     "margen_plan_propio_usd": 1556.9,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.829386
+    }
+   }
+  },
+  "CARDONES______220": {
+   "techo_usd": 1487.87,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": 1192.21,
+     "margen_plan_propio_usd": 1192.21,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.801286
+    },
+    "S2": {
+     "margen_usd": 1192.21,
+     "margen_plan_propio_usd": 1169.22,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.801286
+    },
+    "S1b": {
+     "margen_usd": 1192.21,
+     "margen_plan_propio_usd": 1482.04,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.801286
+    }
+   }
+  },
+  "P.AZUCAR______220": {
+   "techo_usd": 1474.81,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": 1356.6,
+     "margen_plan_propio_usd": 1356.6,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.919851
+    },
+    "S2": {
+     "margen_usd": 1356.6,
+     "margen_plan_propio_usd": 1151.08,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.919851
+    },
+    "S1b": {
+     "margen_usd": 1356.6,
+     "margen_plan_propio_usd": 1465.78,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.919851
+    }
+   }
+  },
+  "QUILLOTA______220": {
+   "techo_usd": 1697.86,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": 1352.21,
+     "margen_plan_propio_usd": 1352.21,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.796421
+    },
+    "S2": {
+     "margen_usd": 1352.21,
+     "margen_plan_propio_usd": 1156.05,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.796421
+    },
+    "S1b": {
+     "margen_usd": 1352.21,
+     "margen_plan_propio_usd": 272.39,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.796421
+    }
+   }
+  },
+  "CHARRUA_______220": {
+   "techo_usd": 2057.33,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": 621.43,
+     "margen_plan_propio_usd": 621.43,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.302055
+    },
+    "S2": {
+     "margen_usd": 621.43,
+     "margen_plan_propio_usd": 607.72,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.302055
+    },
+    "S1b": {
+     "margen_usd": 621.43,
+     "margen_plan_propio_usd": -983.7,
+     "liquidado_con": "S3(k=4)",
+     "captura": 0.302055
+    }
+   }
+  },
+  "P.MONTT_______220": {
+   "techo_usd": 10461.82,
+   "horas_rellenadas": 0,
+   "estrategias": {
+    "S3(k=4)": {
+     "margen_usd": -582.98,
+     "margen_plan_propio_usd": -582.98,
+     "liquidado_con": "S3(k=4)",
+     "captura": -0.055725
+    },
+    "S2": {
+     "margen_usd": -582.98,
+     "margen_plan_propio_usd": -482.01,
+     "liquidado_con": "S3(k=4)",
+     "captura": -0.055725
+    },
+    "S1b": {
+     "margen_usd": -582.98,
+     "margen_plan_propio_usd": 8977.68,
+     "liquidado_con": "S3(k=4)",
+     "captura": -0.055725
+    }
+   }
+  }
+ },
+ "codigo": {
+  "git_sha": "84cbfe257963dcbb33f36e5b679f0f5b59fd5312",
+  "modules_sha256": "2aef834e0f29a7380bf10418434cc2c8db9db1b625d32200fee528e8881e8f55",
+  "live_sha256": "2282b54dc7a03a545d950406321c78a09905c847d1e86a42e9a40ce417352bcd"
+ }
+}
